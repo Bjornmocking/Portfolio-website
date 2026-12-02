@@ -558,13 +558,93 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
     {
       id: 6,
       number: 6,
-      title: 'Sprint 6: Nog niet gestart',
-      period: 'Week 11 – Week 12',
-      theme: 'Wordt ingevuld zodra deze sprint van start gaat.',
-      summary: 'Deze sprint moet nog beginnen. Er is nog niets om te laten zien.',
-      stories: [],
-      evidenceLinks: [],
+      title: 'Sprint 6: AVG en klantgegevens, AI in mijn werk en een demo van de zoeklijst-app',
+      period: '19 november t/m 2 december 2026',
+      theme: 'Uitzoeken wat de AVG vraagt voordat er echte klantgegevens in de zoeklijst-app komen, onderzoek naar wat AI betekent voor mijn werk als accountmanager in private lease, en een demo van de app.',
+      summary:
+        'Deze sprint heb ik twee onderzoeken gedaan en de zoeklijst-app voorbereid voor een demo. De app is deze sprint niet verder uitgebouwd. Er staan alleen testgegevens in en echte klantgegevens komen er pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.',
+      stories: [
+        {
+          id: 's6-story-1',
+          anchor: 'zoeklijst-demo',
+          type: 'user',
+          title: 'Zoeklijst-app: demo voor de Show & Grow',
+          summary:
+            'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik de zoeklijst-app kunnen gebruiken om bij elk vrijgekomen pand direct de juiste zoeker te bellen, zodat ik niet meer met losse lijsten werk.\n\nStatus: de app wordt getest met testgegevens. Deze sprint heb ik de demogegevens actueel gemaakt en een demo van vijf minuten voorbereid.',
+          details:
+            'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo opgenomen wat er nog komt: echte klantgegevens pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.\n\nEerlijk erbij:\n• De leadbronnen en de export voor Mailchimp heb ik in sprint 5 gebouwd. In sprint 6 is de app niet verder uitgebouwd.\n• Er staan alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login. Onder bewijsstukken staan links naar het zoekformulier en de zoeklijst.',
+        },
+        {
+          id: 's6-story-2',
+          anchor: 'avg',
+          type: 'research',
+          title: 'AVG en AI bij een zoeklijst-app met klantgegevens',
+          outcomes: ['LU3'],
+          outcomesPrefix: 'Past bij',
+          summary:
+            'Als bouwer van de zoeklijst-app voor een bedrijfsmakelaar, wil ik onderzoeken wat de AVG vraagt zodra er echte klantgegevens in de app staan en wat dat betekent voor het gebruik van AI, zodat ik de opdrachtgever onderbouwd kan adviseren en weet welke maatregelen nodig zijn voordat ik live ga.\n\nClaude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.',
+          details:
+            'Bronnen: de Autoriteit Persoonsgegevens, de Autoriteit Consument en Markt en de documentatie van Supabase, Vercel en Mailchimp. Claude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.\n\nMijn conclusies:\n• Rollen: de opdrachtgever is verwerkingsverantwoordelijke, ik ben verwerker. Daarvoor is een verwerkersovereenkomst nodig.\n• Mailchimp: de opdrachtgever mag alleen mensen mailen die zich hebben aangemeld voor de nieuwsbrief en die al iets met het bedrijf te maken hebben.\n• Bewaartermijn: de AVG noemt geen vaste termijn. Mijn voorstel om te bespreken: na 12 maanden zonder contact vragen of iemand nog zoekt, na 24 maanden zonder contact verwijderen.\n• AI en klantgegevens: alles wat ik naar Claude stuur gaat naar Anthropic, daarom komt er nooit klantdata in een Claude chat. In de database zijn geen AI functies gevonden. De code van de app heb ik niet nagekeken.\n• Eerlijkheid van de matchscore: de score wordt lager naarmate iemand langer niet gesproken is, waardoor wie weinig gebeld wordt misschien nog minder gebeld wordt. Een puntentelling is misschien eerlijker en makkelijker uit te leggen aan de makelaar. Of de drempel na de verlaging wordt toegepast moet nog in de code gecontroleerd worden.\n• Nulmeting Supabase (30 november): rijbeveiliging aan op alle 26 tabellen en de database staat in Frankfurt. Open: niemand gebruikt tweestapsverificatie, de controle op gelekte wachtwoorden staat uit (alleen beschikbaar vanaf Supabase Pro), het gratis abonnement heeft geen automatische back ups en de link naar de privacyverklaring is nog een voorbeeldadres.\n\nStappenplan: eerst regelt de opdrachtgever een verwerkersovereenkomst, een privacyverklaring, bewaartermijnen en de grondslag per contact in Mailchimp. Daarna regel ik mijn kant: een apart schoon project zonder demofuncties, eigen accounts met tweestapsverificatie, de bewaartermijn automatisch laten uitvoeren en betaalde abonnementen voor Supabase en Vercel. Er zijn nog geen maatregelen doorgevoerd, want er staan alleen testgegevens in de app.\n\nWat een jurist moet bekijken: de grondslag voor het zoekprofiel en voor de mailing, of een zoeker die nooit iets heeft afgenomen onder de klantuitzondering valt, de tekst van de verwerkersovereenkomst en de privacyverklaring, de bewaartermijnen en of Anthropic als subverwerker genoemd moet worden.',
+        },
+        {
+          id: 's6-story-3',
+          anchor: 'ai-in-mijn-werk',
+          type: 'research',
+          title: 'AI in het werk van een accountmanager in private lease',
+          outcomes: ['LU1'],
+          outcomesPrefix: 'Past bij',
+          summary:
+            'Als accountmanager in private lease voor particulieren, wil ik onderzoeken hoe AI mijn werk de komende jaren verandert, zodat ik weet welke AI en digitale vaardigheden ik nodig heb om mijn rol te behouden en te laten groeien.\n\nClaude zocht de bronnen en vatte ze samen. De ervaring en de conclusie zijn van mij.',
+          details:
+            'Onderzoeksvraag: hoe verandert AI de komende jaren het werk van een accountmanager in private lease voor particulieren in Nederland, en welke AI en digitale vaardigheden zijn daarvoor nodig? Ik koos alleen private lease, omdat ik daar werk.\n\nAanpak: acht bronnen, waaronder VNA, AFM en UWV, met per bron waarvoor ik hem gebruik en wat de beperking is. Daarnaast twee losse gesprekken met twee collega accountmanagers bij Justlease. Claude zocht de bronnen en vatte de bevindingen samen. Ik heb de bronnen gelezen en mijn ervaring en conclusie in mijn eigen woorden ingesproken.\n\nWat mijn collega\'s vertelden: zij gebruiken alleen My Companion, de interne AI van Justlease, vooral voor mails en klantvragen. ChatGPT en Claude zijn geblokkeerd op de werklaptops.\n\nWat ik zelf merk: klanten gebruiken AI vaker voor het type auto en een paar klanten ook voor de leasevorm. My Companion geeft bij opties per uitvoering vaak onduidelijke antwoorden.\n\nMijn conclusie:\n• Simpele vragen over de voorwaarden gaan straks naar een chatbot. Ik houd dan vooral salesgesprekken over, wat ik leukere gesprekken vind.\n• Een bedreiging, mijn eigen inschatting en geen bron: minder belletjes betekent minder personeel nodig, en parttimers zoals ik gaan er dan eerder uit.\n• Een vaardigheid die ik al heb: sales, en een klant overtuigen door in te spelen op emoties, wat een AI minder goed kan.\n• Drie vaardigheden die ik ga ontwikkelen: beter vragen stellen aan AI, AI antwoorden controleren voordat ik ze naar een klant stuur, en uitleggen wat een klant bedoelt die met een ChatGPT advies binnenkomt.\n\nBeperkingen: de cijfers gaan vaak over autokeuze of financiële diensten in het algemeen. Het cijfer dat 6 op de 10 consumenten AI verwachten te gebruiken bij hun autokeuze komt uit een advertorial en is geen meting bij private lease. Of Justlease AI bij acceptatie gebruikt heb ik niet onderzocht.',
+        },
+      ],
+      evidenceLinks: [
+        {
+          id: 's6-ev-1',
+          title: 'AVG en AI bij de zoeklijst-app: onderzoeksverslag',
+          url: 'https://claude.ai/artifact/DiPgJqGftsn321iT3DE9Wr',
+          type: 'document',
+          description: 'Het onderzoeksverslag bij story 2.',
+        },
+        {
+          id: 's6-ev-2',
+          title: 'AI en het werk van een accountmanager in private lease',
+          url: 'https://claude.ai/artifact/KmZVHex188e5HgkYxPHJzT',
+          type: 'document',
+          description: 'Het onderzoeksverslag bij story 3.',
+        },
+        {
+          id: 's6-ev-3',
+          title: 'Zoeklijst-app: zoekformulier voor klanten',
+          url: 'https://zoeklijst-app.vercel.app/zoekformulier/jb-retail',
+          type: 'app',
+          description: 'Het openbare formulier waarin klanten zelf hun wensen invullen.',
+        },
+        {
+          id: 's6-ev-4',
+          title: 'Zoeklijst-app: de zoeklijst van vandaag',
+          url: 'https://zoeklijst-app.vercel.app/vandaag',
+          type: 'app',
+          description: 'De zoeklijst in de app, voor de makelaar.',
+        },
+      ],
       demonstratedOutcomes: [],
+      submittedOutcomes: ['LU1', 'LU3', 'LU5'],
+      adjustment: {
+        title: 'Zelf bijgestuurd',
+        text: 'Ik heb de zoeklijst-app deze sprint niet verder uitgebreid tot een CRM. Ik wil eerst akkoord van de opdrachtgever voordat ik uitbreid en echte gegevens gebruik. Ik heb mijn onderzoek naar AI en mijn eigen werk kleiner gemaakt, alleen private lease, en LU1 nu al afgerond in plaats van later.',
+        outcomes: ['LU5'],
+      },
+      assessmentNote:
+        'Ingediend voor de Show & Grow van 2 december. De niveaus van deze sprint zijn nog niet beoordeeld.',
+      reflection: {
+        learned:
+          'Ik heb geleerd hoe je omgaat met klantdata. Dat was aan het begin van deze sprint mijn grootste vraag en dat heb ik uitgezocht. Verder heb ik onderzoek gedaan naar welke impact AI krijgt op mijn beroep: wat de saleskant in de private leasebranche met AI te maken krijgt, hoe ze ermee om kunnen gaan en hoe ik ermee om kan gaan.',
+        keep: 'In deze sprint behoud ik wat ik met klantdata doe: hoe ik die op een veilige manier ga verzamelen, bewaren en gebruiken.',
+        change:
+          'Wat ik anders ga doen is het contact met de opdrachtgever. Daar is het op dit moment erg druk. Ik moet ervoor zorgen dat ik goede feedback krijg, maar zonder hen te veel tot last te zijn. Ik wil niet vervelend worden, maar ik wil wel op tijd reactie op alles hebben.',
+      },
     },
     {
       id: 7,
