@@ -1,14 +1,14 @@
 import profilePhoto from '../assets/linkedin-profielfoto.jpg';
 import { LearningOutcome, PortfolioData, LearningOutcomeId } from '../types';
 
-// Stand after sprint 5 (Show & Grow, 18 November 2026).
+// Stand after sprint 6 (Show & Grow, 2 December 2026).
 // After each sprint only update these numbers; totals are calculated from them.
 export const OUTCOME_PROGRESS: Record<LearningOutcomeId, { achieved: number; required: number }> = {
-  LU1: { achieved: 1, required: 2 },
+  LU1: { achieved: 2, required: 2 },
   LU2: { achieved: 4, required: 4 },
-  LU3: { achieved: 2, required: 2 },
+  LU3: { achieved: 3, required: 2 },
   LU4: { achieved: 5, required: 4 },
-  LU5: { achieved: 4, required: 6 },
+  LU5: { achieved: 5, required: 6 },
 };
 
 /** Minimum total of "voldoende" assessments for "Boven niveau". */
@@ -629,15 +629,14 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           description: 'De zoeklijst in de app, voor de makelaar.',
         },
       ],
-      demonstratedOutcomes: [],
-      submittedOutcomes: ['LU1', 'LU3', 'LU5'],
+      demonstratedOutcomes: ['LU1', 'LU3', 'LU5'],
       adjustment: {
         title: 'Zelf bijgestuurd',
         text: 'Ik heb de zoeklijst-app deze sprint niet verder uitgebreid tot een CRM. Ik wil eerst akkoord van de opdrachtgever voordat ik uitbreid en echte gegevens gebruik. Ik heb mijn onderzoek naar AI en mijn eigen werk kleiner gemaakt, alleen private lease, en LU1 nu al afgerond in plaats van later.',
         outcomes: ['LU5'],
       },
       assessmentNote:
-        'Ingediend voor de Show & Grow van 2 december. De niveaus van deze sprint zijn nog niet beoordeeld.',
+        'Beoordeeld op de Show & Grow van 2 december: LU1, LU3 en LU5 voldoende. Feedback van Gert: bij LU1 dieper onderzoek en interviews gedaan naar de impact van AI. Bij LU3 laat ik zien wat de AVG betekent voor de oplossing en dat tweestapsverificatie nodig is, en is goed uitgelegd dat persoonsgegevens verwijderd moeten worden. Bij LU5 is het goed dat ik na het bouwen naar de AVG en opnieuw naar de impact van AI op mijn beroep ben gaan kijken, en dat ik steeds een goed plan laat zien om nieuwe learnings op te pakken.',
       reflection: {
         learned:
           'Ik heb geleerd hoe je omgaat met klantdata. Dat was aan het begin van deze sprint mijn grootste vraag en dat heb ik uitgezocht. Verder heb ik onderzoek gedaan naar welke impact AI krijgt op mijn beroep: wat de saleskant in de private leasebranche met AI te maken krijgt, hoe ze ermee om kunnen gaan en hoe ik ermee om kan gaan.',
