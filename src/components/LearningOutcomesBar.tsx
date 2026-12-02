@@ -68,7 +68,7 @@ export const LearningOutcomesBar: React.FC<LearningOutcomesBarProps> = ({
         >
           <div className="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 className="text-xl font-bold text-stone-900">Voortgang per leeruitkomst</h3>
-            <p className="text-sm text-stone-700">Stand na sprint 5, aantal keer voldoende beoordeeld</p>
+            <p className="text-sm text-stone-700">Stand na sprint 6, aantal keer voldoende beoordeeld</p>
           </div>
 
           <ul className="space-y-3">
