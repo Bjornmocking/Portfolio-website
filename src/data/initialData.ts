@@ -467,7 +467,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
             'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik bij een vrijgekomen pand direct zien welke zoekende bedrijven erbij passen, met een matchscore, zodat ik sneller de juiste klant bel en geen kansen op de zoeklijst mis.\n\nStatus: testfase. De makelaar en zijn collega testen deze week, hun feedback verwerk ik in sprint 6.',
           screenshotPlaceholder: 'Screenshots volgen. Ik lever ze later aan, met verzonnen data.',
           details:
-            'Probleem: de zoeklijst in Excel, het CRM en Mailchimp liepen door elkaar.\n\nWat er staat:\n• Een app met zoekers en panden en een matchscore van 0 tot 100.\n• Bestemming is een harde eis. Daarna telt oppervlakte 35 punten, budget 35 en gebied 30, met een marge per kenmerk.\n• De lijst staat op kansscore: de matchscore keer een factor voor hoe recent er contact was.\n• Een zoekformulier waarin klanten zelf hun wensen invullen. De makelaar beoordeelt het eerst.\n• Een overzicht van nieuwe zoekers die nog in Mailchimp moeten.\n• Een klantkaart met status en contactmomenten.\n• Inloggen per gebruiker.\n\nTechniek, in één zin:\n• Next.js: het framework waarmee de app als website is gebouwd.\n• Vercel: de dienst die de app online zet.\n• Supabase (Postgres) in een EU-regio (Frankfurt): de database en het inloggen, met de gegevens in Frankfurt.\n• Row Level Security (RLS): een regel in de database waardoor een gebruiker alleen de gegevens van het eigen kantoor ziet, aan op alle tabellen.\n• Database-functies (RPC): kleine functies in de database die het openbare formulier aanroept, zodat dat formulier niet zelf in de tabellen schrijft.\n• PLAN.md: het plan waarop Claude Code de app in fases bouwde.\n\nHoe: ik deed de intake met de makelaar via een vriend die er werkt. De matchregels hebben we samen afgestemd, daarna is de app gebouwd. Claude Code schreef de code, ik was opdrachtgever, product owner en tester.\n\nEerlijk erbij:\n• De controle op gelekte wachtwoorden staat nog uit.\n• De AVG afwegingen staan gepland voor sprint 6: verwerkersovereenkomst, bewaartermijn, Mailchimp en welke data met AI in aanraking komt.\n\nDe klant blijft anoniem en er staan geen echte klantgegevens op deze site. Onder bewijsstukken staan links naar het zoekformulier en de zoeklijst van de app.',
+            'Probleem: de zoeklijst in Excel, het CRM en Mailchimp liepen door elkaar.\n\nWat er staat:\n• Een app met zoekers en panden en een matchscore van 0 tot 100.\n• Bestemming is een harde eis. Daarna telt oppervlakte 35 punten, budget 35 en gebied 30, met een marge per kenmerk.\n• De lijst staat op kansscore: de matchscore keer een factor voor hoe recent er contact was.\n• Een zoekformulier waarin klanten zelf hun wensen invullen. De makelaar beoordeelt het eerst.\n• Een overzicht van nieuwe zoekers die nog in Mailchimp moeten.\n• Een klantkaart met status en contactmomenten.\n• Inloggen per gebruiker.\n\nTechniek, in één zin:\n• Next.js: het framework waarmee de app als website is gebouwd.\n• Vercel: de dienst die de app online zet.\n• Supabase (Postgres) in een EU-regio (Frankfurt): de database en het inloggen, met de gegevens in Frankfurt.\n• Row Level Security (RLS): een regel in de database waardoor een gebruiker alleen de gegevens van het eigen kantoor ziet, aan op alle tabellen.\n• Database-functies (RPC): kleine functies in de database die het openbare formulier aanroept, zodat dat formulier niet zelf in de tabellen schrijft.\n• PLAN.md: het plan waarop Claude Code de app in fases bouwde.\n\nHoe: ik deed de intake met de makelaar via een vriend die er werkt. De matchregels hebben we samen afgestemd, daarna is de app gebouwd. Claude Code schreef de code, ik was opdrachtgever, product owner en tester.\n\nEerlijk erbij:\n• De controle op gelekte wachtwoorden staat nog uit.\n• De AVG afwegingen staan gepland voor sprint 6: verwerkersovereenkomst, bewaartermijn, Mailchimp en welke data met AI in aanraking komt.\n\nDe klant blijft anoniem en er staan geen echte klantgegevens op deze site. Onder bewijsstukken staat een link naar de zoeklijst van de app.',
         },
         {
           id: 's5-story-2',
@@ -582,7 +582,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           summary:
             'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik de zoeklijst-app kunnen gebruiken om bij elk vrijgekomen pand direct de juiste zoeker te bellen, zodat ik niet meer met losse lijsten werk.\n\nStatus: de app wordt getest met testgegevens. Deze sprint heb ik de demogegevens actueel gemaakt en een demo van vijf minuten voorbereid.',
           details:
-            'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo opgenomen wat er nog komt: echte klantgegevens pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.\n\nEerlijk erbij:\n• De leadbronnen en de export voor Mailchimp heb ik in sprint 5 gebouwd. In sprint 6 is de app niet verder uitgebouwd.\n• Er staan alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login. Onder bewijsstukken staan links naar het zoekformulier en de zoeklijst.',
+            'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo opgenomen wat er nog komt: echte klantgegevens pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.\n\nEerlijk erbij:\n• De leadbronnen en de export voor Mailchimp heb ik in sprint 5 gebouwd. In sprint 6 is de app niet verder uitgebouwd.\n• Er staan alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login. Onder bewijsstukken staat een link naar de zoeklijst.',
         },
         {
           id: 's6-story-2',
@@ -638,6 +638,11 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
         text: 'Ik heb de zoeklijst-app deze sprint niet verder uitgebreid tot een CRM. Ik wil eerst akkoord van de opdrachtgever voordat ik uitbreid en echte gegevens gebruik. Ik heb mijn onderzoek naar AI en mijn eigen werk kleiner gemaakt, alleen private lease, en LU1 nu al afgerond in plaats van later.',
         outcomes: ['LU5'],
       },
+      outcomeNotes: {
+        LU1: 'Ik heb onderzocht hoe AI de komende jaren mijn werk als accountmanager in private lease verandert. Claude zocht de bronnen en vatte ze samen. Ik las acht bronnen en sprak twee collega accountmanagers.\n\nMijn conclusie: simpele vragen over de voorwaarden gaan straks naar een chatbot en ik houd vooral salesgesprekken over. Een bedreiging is dat er minder personeel nodig is en dat parttimers, zoals ik, er eerder uit gaan. Ik ben goed in sales en kan inspelen op emoties, en dat kan een AI minder goed. Drie vaardigheden ga ik ontwikkelen: beter vragen stellen aan AI, AI antwoorden controleren voordat ik ze naar een klant stuur, en uitleggen wat een klant bedoelt die met een ChatGPT advies binnenkomt.',
+        LU3: 'Ik heb onderzocht wat de AVG vraagt zodra er echte klantgegevens in de app van de makelaar staan en wat dat betekent voor AI. Claude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. De makelaar is de verwerkingsverantwoordelijke en ik ben de verwerker, dus er moet een verwerkersovereenkomst komen. Mijn voorstel is om na 12 maanden zonder contact te vragen of iemand nog zoekt en na 24 maanden te verwijderen.\n\nIk keek ook naar bias. De matchscore wordt lager naarmate iemand langer niet gesproken is, waardoor wie weinig gebeld wordt misschien nog minder gebeld wordt. Tweestapsverificatie voeg ik toe zodra er echte data gebruikt wordt. Ik ben geen jurist, dus een aantal punten laat ik juridisch toetsen. In de app staan nu alleen testgegevens.',
+        LU5: 'Ik ben trots dat ik contact heb gezocht met de makelaar, een bedrijfsmakelaar die verder van mij af staat dan het bedrijf waar ik zelf werk. Dat contact legde ik in sprint 5. Zij gebruiken mijn product nu in een testfase, met testgegevens. Het is een soort CRM systeem geworden. Deze week hoor ik hoe zij het vinden.\n\nDeze sprint maakte ik zelf de keuzes: een AVG onderzoek voordat ik live ga, de zoeklijst pas uitbreiden en echte gegevens gebruiken als de makelaar akkoord geeft, mijn AI onderzoek kleiner maken en LU1 nu afronden in plaats van later.',
+      },
       assessmentNote:
         'Beoordeeld door Gert op 2 december: LU1, LU3 en LU5 voldoende. LU2 en LU4 zijn in deze sprint niet beoordeeld.',
       feedback: [
@@ -670,12 +675,13 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       title: 'Sprint 7: Live met echte klantgegevens',
       period: '1 t/m 15 december 2026',
       theme: 'De zoeklijst app voor een bedrijfsmakelaar in Utrecht live zetten met echte gegevens, goed beveiligen en de proefmaand zelf sturen.',
-      summary: '',
+      summary:
+        'Deze sprint heb ik de zoeklijst app bij een bedrijfsmakelaar in Utrecht live gezet met echte gegevens, geleerd hoe ik die beveilig en de afspraken over de proefmaand zelf gestuurd. Tweestapsverificatie staat nog niet aan en de automatische bewaartermijn heb ik nog niet gebouwd.',
       stories: [
         {
           id: 's7-story-1',
           type: 'user',
-          title: 'Story 1',
+          title: 'Live met echte klantgegevens',
           summary:
             'Als bouwer van de zoeklijst app wil ik de app live zetten bij een bedrijfsmakelaar in Utrecht met echte gegevens, zodat de medewerkers hem in de proefmaand gebruiken in plaats van hun Excel lijst.',
           details:
@@ -684,7 +690,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
         {
           id: 's7-story-2',
           type: 'learning',
-          title: 'Story 2',
+          title: 'Security leren voor echte klantdata',
           summary:
             'Als bouwer van een app met echte klantgegevens wil ik leren hoe ik die beveilig, zodat ik weet wat ik moet regelen voordat de makelaar ermee werkt.',
           details:
@@ -693,7 +699,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
         {
           id: 's7-story-3',
           type: 'user',
-          title: 'Story 3',
+          title: 'De proefmaand zelf sturen',
           summary:
             'Als zelfstandig bouwer wil ik de proefmaand en de afspraken met de makelaar zelf sturen, zodat ze de app betrouwbaar gebruiken en ik weet wat het mij kost.',
           details:
