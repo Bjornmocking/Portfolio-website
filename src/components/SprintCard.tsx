@@ -235,7 +235,7 @@ export const SprintCard: React.FC<SprintCardProps> = ({
                       {key}:
                     </span>
                     <div className="leading-relaxed">
-                      <span className="font-semibold text-stone-900">{lo?.title}:</span> <span className="text-stone-700 font-normal">{note}</span>
+                      <span className="font-semibold text-stone-900">{lo?.title}:</span> <span className="text-stone-700 font-normal whitespace-pre-line">{note}</span>
                     </div>
                   </div>
                 );
