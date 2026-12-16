@@ -612,7 +612,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       evidenceLinks: [
         {
           id: 's6-ev-1',
-          title: 'AVG en AI bij de zoeklijst-app: onderzoeksverslag',
+          title: 'Document: AVG en AI bij de zoeklijst-app',
           url: 'https://claude.ai/artifact/DiPgJqGftsn321iT3DE9Wr',
           type: 'document',
           description: 'Het onderzoeksverslag bij story 2.',
@@ -709,9 +709,15 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       evidenceLinks: [
         {
           id: 's7-ev-1',
-          title: 'Live: zoeklijst app (achter login)',
-          url: 'https://zoeklijst-app.vercel.app',
-          type: 'app',
+          title: 'Document: Beveiliging van de zoeklijst app',
+          url: 'https://claude.ai/artifact/QHkPqRrBqSScfeasXTEapP',
+          type: 'document',
+        },
+        {
+          id: 's7-ev-2',
+          title: 'Document: Hoeveel klanten passen in één Supabase project',
+          url: 'https://claude.ai/artifact/F2r8tQVjnbhytQy3gejAFf',
+          type: 'document',
         },
       ],
       // Not assessed yet: keep empty until the teacher has assessed sprint 7.
