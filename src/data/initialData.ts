@@ -1,14 +1,14 @@
 import profilePhoto from '../assets/linkedin-profielfoto.jpg';
 import { LearningOutcome, PortfolioData, LearningOutcomeId } from '../types';
 
-// Stand after sprint 6 (Show & Grow, 2 December 2026).
+// Stand after sprint 7 (Show & Grow, 16 December 2026).
 // After each sprint only update these numbers; totals are calculated from them.
 export const OUTCOME_PROGRESS: Record<LearningOutcomeId, { achieved: number; required: number }> = {
   LU1: { achieved: 2, required: 2 },
-  LU2: { achieved: 4, required: 4 },
-  LU3: { achieved: 3, required: 2 },
-  LU4: { achieved: 5, required: 4 },
-  LU5: { achieved: 5, required: 6 },
+  LU2: { achieved: 5, required: 4 },
+  LU3: { achieved: 4, required: 2 },
+  LU4: { achieved: 6, required: 4 },
+  LU5: { achieved: 6, required: 6 },
 };
 
 /** Minimum total of "voldoende" assessments for "Boven niveau". */
@@ -720,10 +720,9 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           type: 'document',
         },
       ],
-      // Not assessed yet: keep empty until the teacher has assessed sprint 7.
-      demonstratedOutcomes: [],
+      demonstratedOutcomes: ['LU2', 'LU3', 'LU4', 'LU5'],
       submittedOutcomes: ['LU2', 'LU3', 'LU4', 'LU5'],
-      assessmentNote: 'Show & Grow 16 december 2026.',
+      assessmentNote: 'Beoordeeld door Gert op 16 december: LU2, LU3, LU4 en LU5 voldoende.',
       feedback: [
         {
           date: '09-12-2026 en 14-12-2026',
@@ -731,6 +730,13 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           comment:
             'Enthousiast over de app, er komt een proefmaand met echte gegevens. Wensen: licht en donker modus, makelaarstaal in de teksten en één QR code voor alle borden. Na het eerste gebruik: straten kunnen uitsluiten bij locatie en een optie voor korte huur, zoals een pop-up store. 2FA vinden ze niet nodig, inloggen moet snel blijven.',
           action: 'De kleine wensen die nu al in versie 1 kunnen, pak ik op. Een deel heb ik al verwerkt, zoals straten uitsluiten bij locatie en de optie voor korte huur. De rest doe ik deze week. Grotere wensen, zoals een AI chatbot, komen na de proefmaand in versie 2.',
+        },
+        {
+          date: '16-12-2026',
+          from: 'Docent (Gert), Show & Grow sprint 7',
+          comment:
+            'LU2: Makelaars app is live, nu met echte data. Functionaliteit verder verbeterd. Beoordeling: voldoende. LU3: Echt de diepte in gegaan, benodigd voor de makelaars app. Ook goed gekeken naar security. Beoordeling: voldoende. LU4: Cloudflare Turnstile voor security en dieper gebruik van bestaande tools. Beoordeling: voldoende. LU5: Weer hele mooie voortgang gemaakt en wat gaaf dat je product in productie is gegaan. Beoordeling: voldoende.',
+          action: '',
         },
       ],
       outcomeNotes: {

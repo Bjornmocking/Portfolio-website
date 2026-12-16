@@ -503,12 +503,14 @@ export const SprintCard: React.FC<SprintCardProps> = ({
                     <span>{item.date}</span>
                   </div>
                   <p className="text-base text-stone-700 leading-relaxed font-normal mb-3">{item.comment}</p>
-                  <div className="pl-3 border-l-2 border-teal-300">
-                    <span className="text-sm font-semibold text-teal-800">
-                      Mijn actie
-                    </span>
-                    <p className="text-base text-stone-700 leading-relaxed mt-1">{item.action}</p>
-                  </div>
+                  {item.action && (
+                    <div className="pl-3 border-l-2 border-teal-300">
+                      <span className="text-sm font-semibold text-teal-800">
+                        Mijn actie
+                      </span>
+                      <p className="text-base text-stone-700 leading-relaxed mt-1">{item.action}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
