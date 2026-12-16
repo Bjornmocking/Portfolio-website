@@ -439,10 +439,7 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           description: 'Broncode van Potje Padel. Privé repository.',
         },
       ],
-      demonstratedOutcomes: [],
-      submittedOutcomes: ['LU1', 'LU3', 'LU4', 'LU5'],
-      assessmentNote:
-        'Ingediend voor de Show & Grow van 4 november. De niveaus van deze sprint zijn nog niet beoordeeld.',
+      demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
       reflection: {
         learned:
           'De AI meldde meerdere keren dat iets klaar was terwijl het op mijn iPhone niet werkte. Data die online staat betekent bovendien niet dat je hem mag gebruiken.',
@@ -522,13 +519,6 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           url: 'https://github.com/Bjornmocking/bjorn-dashboard',
           type: 'code',
           description: 'Broncode van het dashboard. Privé repository.',
-        },
-        {
-          id: 's5-ev-2',
-          title: 'Zoeklijst-app: zoekformulier voor klanten',
-          url: 'https://zoeklijst-app.vercel.app/zoekformulier/jb-retail',
-          type: 'app',
-          description: 'Het openbare formulier waarin klanten zelf hun wensen invullen.',
         },
         {
           id: 's5-ev-3',
@@ -633,13 +623,6 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           url: 'https://claude.ai/artifact/KmZVHex188e5HgkYxPHJzT',
           type: 'document',
           description: 'Het onderzoeksverslag bij story 3.',
-        },
-        {
-          id: 's6-ev-3',
-          title: 'Zoeklijst-app: zoekformulier voor klanten',
-          url: 'https://zoeklijst-app.vercel.app/zoekformulier/jb-retail',
-          type: 'app',
-          description: 'Het openbare formulier waarin klanten zelf hun wensen invullen.',
         },
         {
           id: 's6-ev-4',
