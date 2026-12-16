@@ -545,15 +545,35 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
           description: 'Het verslag bij de learning story over tokens.',
         },
       ],
-      demonstratedOutcomes: [],
-      fittingOutcomes: ['LU2', 'LU4', 'LU5'],
+      demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
       adjustment: {
         title: 'Bijgestuurd',
         text: 'Gepland maar niet gedaan en verplaatst: onderzoek met echte belvragen voor de klantchatbot, een biastest en een MCP-server voor Trading 212. Reden: de zoeklijst-app kreeg voorrang. De onboarding-assistent voor Justlease is bewust geparkeerd en staat stil.',
         outcomes: ['LU5'],
       },
-      assessmentNote:
-        'Deze sprint is nog niet ingediend of beoordeeld. Bij de stories staat bij welke leeruitkomsten ze passen.',
+      feedback: [
+        {
+          date: '18-11-2026',
+          from: 'Docent (Gert), Show & Grow sprint 5',
+          comment:
+            'LU2: Persoonlijk dashboard verder uitgebreid en zoeklijst app voor een bedrijfsmakelaar gemaakt met CRM functionaliteit. Indrukwekkend wat ik voor de makelaar heb gemaakt, met straten erin en een belapp erop. Beoordeling: voldoende.',
+          action: 'Ik verwerk de feedback van de makelaar uit de testfase en ga de app verder uitbouwen.',
+        },
+        {
+          date: '18-11-2026',
+          from: 'Docent (Gert), Show & Grow sprint 5',
+          comment:
+            'LU4: Goed geleerd hoe ik beter met tokens omga en mooie resultaten laten zien. Veel nieuwe oplossingen gevonden en gemaakt, met diep gebruik van de mogelijkheden van Claude. Beoordeling: voldoende.',
+          action: 'Ik herhaal de tokenmeting over een paar weken om te zien of het effect blijft staan.',
+        },
+        {
+          date: '18-11-2026',
+          from: 'Docent (Gert), Show & Grow sprint 5',
+          comment:
+            'LU5: Waanzinnig hoge productiviteit. Beoordeling: voldoende.',
+          action: 'Ik houd deze werkwijze vast en let in sprint 6 op de leerdoelen die ik nog moet halen.',
+        },
+      ],
     },
     {
       id: 6,
@@ -637,6 +657,22 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
       },
       assessmentNote:
         'Beoordeeld door Gert op 2 december: LU1, LU3 en LU5 voldoende. LU2 en LU4 zijn in deze sprint niet beoordeeld.',
+      feedback: [
+        {
+          date: '02-12-2026',
+          from: 'Docent (Gert), Show & Grow sprint 6',
+          comment:
+            'LU1: Dieper onderzoek en interviews gedaan naar impact AI. Beoordeling: voldoende. LU3: Laat zien wat de AVG betekent voor de oplossing en dat 2fa nodig is. Ook goed uitgelegd dat persoonsdata verwijderd moet worden. Beoordeling: voldoende.',
+          action: 'Ik voer de AVG maatregelen door, zoals tweestapsverificatie en de automatische bewaartermijn, voordat er echte klantgegevens in de app komen.',
+        },
+        {
+          date: '02-12-2026',
+          from: 'Docent (Gert), Show & Grow sprint 6',
+          comment:
+            'LU5: Goed dat je na het bouwen nu bent gaan kijken naar AVG en opnieuw naar impact AI op je beroep. Laat steeds weer zien een goed plan voor nieuwe learnings op te pakken en te realiseren. Beoordeling: voldoende. Mondeling: goed op weg naar Boven niveau, en volgende sprint kan ik naar security kijken met een learning story.',
+          action: 'Volgende sprint kijk ik naar security en doe ik daar een learning story over.',
+        },
+      ],
       reflection: {
         learned:
           'Ik heb geleerd hoe je omgaat met klantdata. Dat was aan het begin van deze sprint mijn grootste vraag en dat heb ik uitgezocht. Verder heb ik onderzoek gedaan naar welke impact AI krijgt op mijn beroep: wat de saleskant in de private leasebranche met AI te maken krijgt, hoe ze ermee om kunnen gaan en hoe ik ermee om kan gaan.',
@@ -648,13 +684,73 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
     {
       id: 7,
       number: 7,
-      title: 'Sprint 7: Nog niet gestart',
-      period: 'Week 13 – Week 14',
-      theme: 'Wordt ingevuld zodra deze sprint van start gaat.',
-      summary: 'Deze sprint moet nog beginnen. Er is nog niets om te laten zien.',
-      stories: [],
-      evidenceLinks: [],
+      title: 'Sprint 7: Live met echte klantgegevens',
+      period: '1 t/m 15 december 2026',
+      theme: 'De zoeklijst app voor een bedrijfsmakelaar in Utrecht live zetten met echte gegevens, goed beveiligen en de proefmaand zelf sturen.',
+      summary: '',
+      stories: [
+        {
+          id: 's7-story-1',
+          type: 'user',
+          title: 'Story 1',
+          summary:
+            'Als bouwer van de zoeklijst app wil ik de app live zetten bij een bedrijfsmakelaar in Utrecht met echte gegevens, zodat de medewerkers hem in de proefmaand gebruiken in plaats van hun Excel lijst.',
+          details:
+            'Acceptatiecriteria:\n1. De zoekers uit hun Excel lijst staan in de app, nadat de makelaar akkoord gaf op de verwerkersovereenkomst\n2. De medewerkers hebben een eigen login en zijn de app gaan gebruiken\n3. Hun feedback is verwerkt: korte huur, straten uitsluiten of juist kiezen, een Te doen lijst en automatisch verversen\n\nKwaliteitscriteria:\n1. Elke wijziging staat als deploy in Vercel, alleen getoond wat live staat\n2. Eerlijk over wat nog openstaat, zoals mails die nog uit staan en panden die nog aangevuld moeten worden\n3. Geen echte klantgegevens getoond in de demo',
+        },
+        {
+          id: 's7-story-2',
+          type: 'learning',
+          title: 'Story 2',
+          summary:
+            'Als bouwer van een app met echte klantgegevens wil ik leren hoe ik die beveilig, zodat ik weet wat ik moet regelen voordat de makelaar ermee werkt.',
+          details:
+            'Acceptatiecriteria:\n1. Maatregelen doorgevoerd die in Supabase en Vercel te zien zijn: rollen, het loggen van exports, een inlogbeperking, bot controle op het openbare formulier, mails achter een schakelaar en echte data vergrendeld tegen de demo reset\n2. De beveiligingscheck van Supabase doorlopen, met wat opgelost is en wat openstaat\n3. Een eigen lijst gemaakt van wat geregeld is en wat nog niet\n\nKwaliteitscriteria:\n1. Per maatregel genoteerd wat het beschermt\n2. Open punten staan er eerlijk in: 2FA, de automatische bewaartermijn en de controle op gelekte wachtwoorden\n3. Geen claim dat de app veilig is, alleen wat er geregeld is',
+        },
+        {
+          id: 's7-story-3',
+          type: 'user',
+          title: 'Story 3',
+          summary:
+            'Als zelfstandig bouwer wil ik de proefmaand en de afspraken met de makelaar zelf sturen, zodat ze de app betrouwbaar gebruiken en ik weet wat het mij kost.',
+          details:
+            'Acceptatiecriteria:\n1. Gesprek met de makelaar gevoerd en een proefmaand afgesproken\n2. Verwerkersovereenkomst afgesloten\n3. Kosten laag gehouden: gratis plannen tijdens de proefmaand, Supabase Pro en Vercel Pro na de proefmaand\n4. Een prijsplan opgesteld als voorstel\n\nKwaliteitscriteria:\n1. Per keuze een reden genoteerd: kosten en risico\n2. Het prijsplan is een voorstel en nog niets afgesproken\n3. Open over wat nog niet af is, zoals de controle van de import en het aanvullen van panden',
+        },
+      ],
+      evidenceLinks: [
+        {
+          id: 's7-ev-1',
+          title: 'Live: zoeklijst app (achter login)',
+          url: 'https://zoeklijst-app.vercel.app',
+          type: 'app',
+        },
+      ],
+      // Not assessed yet: keep empty until the teacher has assessed sprint 7.
       demonstratedOutcomes: [],
+      submittedOutcomes: ['LU2', 'LU3', 'LU4', 'LU5'],
+      assessmentNote: 'Show & Grow 16 december 2026.',
+      feedback: [
+        {
+          date: '09-12-2026 en 14-12-2026',
+          from: 'Bedrijfsmakelaar in Utrecht, gesprek en eerste gebruik',
+          comment:
+            'Enthousiast over de app, er komt een proefmaand met echte gegevens. Wensen: licht en donker modus, makelaarstaal in de teksten en één QR code voor alle borden. Na het eerste gebruik: straten kunnen uitsluiten bij locatie en een optie voor korte huur, zoals een pop-up store. 2FA vinden ze niet nodig, inloggen moet snel blijven.',
+          action: 'De kleine wensen die nu al in versie 1 kunnen, pak ik op. Een deel heb ik al verwerkt, zoals straten uitsluiten bij locatie en de optie voor korte huur. De rest doe ik deze week. Grotere wensen, zoals een AI chatbot, komen na de proefmaand in versie 2.',
+        },
+      ],
+      outcomeNotes: {
+        LU2: 'Ik heb de demoversie van de zoeklijst app vervangen door echte klantgegevens van de makelaar. Die heb ik veilig bewaard in een aparte map op mijn laptop, zodat ze niet door een taalmodel gaan. Ik heb accounts gemaakt voor de medewerkers, met een wachtwoord van minimaal twaalf tekens. De makelaar vond de app mooi en ging er meteen mee aan de slag. Op de eerste dag hadden al klanten het zoekformulier ingevuld. Een paar woorden moesten aangepast worden naar hun vakjargon, want ik zit zelf niet in het vak.',
+        LU3: 'Voordat de echte gegevens in de app kwamen, heb ik een verwerkersovereenkomst opgesteld en met de makelaar afgesloten. Zij zijn de verwerkingsverantwoordelijke en ik ben de verwerker. In de privacyverklaring staat dat zoekers op elk moment kunnen vragen om hun gegevens te wissen, en dat doen we dan. Vorige sprint stelde ik tweestapsverificatie en een automatische bewaartermijn voor. De makelaar wil tweestapsverificatie niet, omdat inloggen dan te lang duurt, en vindt de bewaartermijn nu niet nodig. Zij bepalen dat, want ik werk voor hen.',
+        LU4: 'Ik gebruik Supabase om mijn gegevens te verzamelen en op te slaan. De klantgegevens uit hun Excel heb ik niet in een AI model gezet, maar los in een map op mijn laptop bewaard, waar Supabase de data vandaan haalt. Medewerkers loggen in met een wachtwoord van minimaal twaalf tekens. Via Cloudflare heb ik een bot controle op het zoekformulier gezet, zodat bots het niet kunnen volspammen. Tweestapsverificatie staat nog niet aan en de automatische bewaartermijn heb ik nog niet gebouwd, de redenen staan bij LU 3.',
+        LU5: 'De makelaar is mijn eerste klant. Ik wilde niet meteen een groot bedrag vragen voor de overname van de app. Ik blijf hem daarom zelf hosten, zodat ik maandelijks inkomsten heb en dingen kan aanpassen als zij dat willen. Ik koos voor een proefmaand, zodat ze zien wat de app toevoegt aan hun dagelijkse werk en na een maand kunnen inschatten wat hij waard is. Ik denk dat ik zo maandelijks meer verdien dan als ik ze meteen in het diepe gooi.',
+      },
+      reflection: {
+        learned:
+          'Ik heb deze sprint geleerd hoe ik veilig omga met echte klantdata en hoe ik een demo app omzet in een werkende app met echte gegevens. Ook heb ik geleerd hoe ik inlogmogelijkheden maak voor de gebruikers van mijn app en hoe ik geld kan ontvangen voor iets wat ik zelf heb gemaakt. En hoe ik een schoolproject omzet in een business idee.',
+        keep: 'In sprint 8 wil ik de app verder uitbreiden, zodat hij helemaal naar wens is voordat de proefmaand eindigt. Ik wil een goede betaalmethode regelen en een KvK aanvragen.',
+        change:
+          'Ik wil tijdens de proefmaand wekelijks contact hebben met de makelaar. De feedback van de week komt op zondagavond, ik werk er maandag aan en dinsdag staat het in de app. Ook na de proefmaand wil ik afspreken dat feedback binnen een week verwerkt is, behalve bij grote uitbreidingen.',
+      },
     },
     {
       id: 8,
