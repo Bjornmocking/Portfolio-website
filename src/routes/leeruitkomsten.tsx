@@ -40,7 +40,7 @@ export default function Leeruitkomsten() {
                   <span className="text-small text-muted">{lo.title}</span>
                 </p>
                 <p className="mt-2 text-h3 font-semibold text-text">
-                  {p.achieved} <span className="text-small font-normal text-subtle">van minimaal {p.required}</span>
+                  {p.achieved} <span className="text-small font-normal text-subtle">{p.achieved === 1 ? 'voldoende' : 'voldoendes'}, minimaal {p.required} nodig</span>
                 </p>
                 <div className="mt-2 h-1.5 overflow-hidden rounded-sm bg-surface-raised" aria-hidden="true">
                   <div className="h-full rounded-sm bg-accent" style={{ width: `${pct}%` }} />
@@ -50,10 +50,12 @@ export default function Leeruitkomsten() {
           })}
         </ul>
         <p className="mt-8 max-w-prose text-text">
-          Totaal {total} van minimaal {ABOVE_LEVEL_MINIMUM} voldoendes voor Boven niveau.{' '}
+          Totaal {total} voldoendes
+          {short > 0 ? `, nog ${short} te gaan voor Boven niveau.` : ', genoeg voor Boven niveau.'}{' '}
           <span className="text-muted">
-            {belowMinimum.length === 0 ? 'Alle minimumeisen per leeruitkomst zijn gehaald' : `Nog onder het minimum: ${belowMinimum.map((p) => p.id).join(', ')}`}
-            {short > 0 ? `, nog ${short} ${short === 1 ? 'voldoende' : 'voldoendes'} te weinig voor Boven niveau.` : ' en het totaal voor Boven niveau is gehaald.'}
+            {belowMinimum.length === 0
+              ? 'Alle minimumeisen per leeruitkomst zijn gehaald.'
+              : `Nog te gaan voor het minimum: ${belowMinimum.map((p) => p.id).join(', ')}.`}
           </span>
         </p>
       </section>

@@ -123,13 +123,16 @@ export default function Home() {
                     {p.achieved}
                     <span className="text-body font-normal text-muted"> van {p.required}</span>
                   </p>
-                  <p className="text-small text-subtle">{p.achieved >= p.required ? 'aangetoond' : 'nog te behalen'}</p>
+                  <p className="text-small text-subtle">{p.achieved >= p.required ? 'aangetoond' : `nog ${p.required - p.achieved} te gaan`}</p>
                 </li>
               ))}
             </ul>
             <p className="mt-8 max-w-prose text-muted">
-              Totaal {total} voldoendes, waar {ABOVE_LEVEL_MINIMUM} nodig zijn voor Boven niveau. Alleen beoordeelde
-              voldoendes tellen mee.
+              Totaal {total} voldoendes
+              {total < ABOVE_LEVEL_MINIMUM
+                ? `, nog ${ABOVE_LEVEL_MINIMUM - total} te gaan voor Boven niveau.`
+                : ', genoeg voor Boven niveau.'}{' '}
+              Alleen beoordeelde voldoendes tellen mee.
             </p>
           </div>
         </Reveal>

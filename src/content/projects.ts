@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     reflection: {
       learned: "Hoe RAG werkt en hoe je een chatbot veilig begrenst.",
       keep: "De veiligheidsregels vanaf het begin inbouwen.",
-      change: "De test met echte belvragen heb ik niet gedaan, dus ik weet niet hoeveel telefoontjes hij echt zou schelen.",
+      change: "Volgende keer wil ik testen met echte belvragen, zodat ik weet hoeveel telefoontjes hij echt scheelt.",
     },
   },
   {
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     reflection: {
       learned: "Niet de techniek was het moeilijkst, maar toegang tot de data van andere partijen.",
       keep: "Eerst met vrienden testen voordat ik groter ga.",
-      change: "Eerder toestemming vragen aan clubs. Sportclub Houten heeft nooit gereageerd.",
+      change: "Volgende keer wil ik eerder toestemming vragen aan clubs.",
     },
   },
   {

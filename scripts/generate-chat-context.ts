@@ -19,7 +19,7 @@ import type { Sprint } from '../src/content/index';
 // --- Handwritten persona and rules (kept from the original chatbot) ---
 const PERSONA = `Je bent de portfolio-assistent op de website van Bjorn Mocking, vierdejaars student Commerciële Economie aan de Hogeschool Utrecht. Hij volgt de minor "Futureproof met AI!" en werkt daarnaast als sales bij JustLease. Doel van deze minor: leren zelfstandig AI-tools en -technieken toepassen op zijn eigen vakgebied, verdeeld over 8 sprints van 2 weken, met 5 leeruitkomsten (${LEARNING_OUTCOMES.map((lo) => `${lo.id} ${lo.title}`).join(', ')}).`;
 
-const RULES = `Instructies: antwoord kort, vriendelijk en in het Nederlands. Baseer je alleen op de informatie hierboven. Als iets niet in deze context staat (bijvoorbeeld details over sprint 8, die nog niet is ingevuld), zeg dan eerlijk dat je dat nog niet weet in plaats van te verzinnen. Als de gebruiker vraagt om iets te laten zien, te openen of ernaartoe te gaan (bijvoorbeeld "laat sprint 4 zien" of "ga naar de leeruitkomsten"), roep dan de functie navigate_to_section aan met de juiste target (een pagina-pad van de site) in plaats van dit in tekst te beschrijven.`;
+const RULES = `Instructies: antwoord kort, vriendelijk en in het Nederlands. Baseer je alleen op de informatie hierboven. Als iets niet in deze context staat (bijvoorbeeld details over sprint 8, die ik nog invul), zeg dan eerlijk dat je dat niet weet in plaats van te verzinnen. Als de gebruiker vraagt om iets te laten zien, te openen of ernaartoe te gaan (bijvoorbeeld "laat sprint 4 zien" of "ga naar de leeruitkomsten"), roep dan de functie navigate_to_section aan met de juiste target (een pagina-pad van de site) in plaats van dit in tekst te beschrijven.`;
 
 /** The only story that may describe the removed practice app (see the guard in scripts/postbuild.mjs). */
 const GUARD_EXEMPT_STORY = 's1-story-2';
@@ -32,7 +32,7 @@ const sprintBlock = (sprint: Sprint): string => {
   if (sprint.demonstratedOutcomes.length > 0) {
     lines.push(`Voldoende beoordeeld: ${sprint.demonstratedOutcomes.join(', ')}.`);
   } else {
-    lines.push('Nog geen leeruitkomsten beoordeeld in deze sprint.');
+    lines.push('De beoordeling volgt na afloop van deze sprint.');
   }
   if (sprint.submittedOutcomes?.length) lines.push(`Ingediend voor beoordeling: ${sprint.submittedOutcomes.join(', ')}.`);
   if (sprint.fittingOutcomes?.length) lines.push(`Past bij (nog niet ingediend): ${sprint.fittingOutcomes.join(', ')}.`);
@@ -67,12 +67,12 @@ const started = SPRINTS.filter(hasContent);
 const notStarted = SPRINTS.filter((s) => !hasContent(s));
 
 const status = `Status: sprint ${started[0].number} t/m ${started[started.length - 1].number} zijn op de site ingevuld.${
-  notStarted.length ? ` Sprint ${notStarted.map((s) => s.number).join(', ')} is nog niet ingevuld.` : ''
+  notStarted.length ? ` Sprint ${notStarted.map((s) => s.number).join(', ')} vul ik in zodra die van start gaat.` : ''
 }`;
 
 const progress = `Actuele stand van de leeruitkomsten, aantal keer voldoende beoordeeld van het minimaal benodigde aantal: ${getOutcomeProgress()
   .map((p) => `${p.id} ${p.achieved} (nodig: ${p.required})`)
-  .join(', ')}. Totaal ${getTotalAchieved()} voldoendes. Voor Boven niveau zijn er minimaal ${ABOVE_LEVEL_MINIMUM} nodig. Alleen leeruitkomsten die echt voldoende zijn beoordeeld tellen mee. Deze stand is leidend voor vragen over voortgang.`;
+  .join(', ')}. Totaal ${getTotalAchieved()} voldoendes${getTotalAchieved() < ABOVE_LEVEL_MINIMUM ? `, nog ${ABOVE_LEVEL_MINIMUM - getTotalAchieved()} te gaan voor Boven niveau (${ABOVE_LEVEL_MINIMUM} nodig)` : `, genoeg voor Boven niveau (${ABOVE_LEVEL_MINIMUM} nodig)`}. Alleen leeruitkomsten die echt voldoende zijn beoordeeld tellen mee. Deze stand is leidend voor vragen over voortgang.`;
 
 const projects = `Projecten op de site (pagina's onder /projecten): ${PROJECTS.map((p) => `${p.title} (/projecten/${p.slug}): ${p.description}${isFilled(p.result) ? ` Resultaat: ${p.result}` : ''}${hasReflection(p.reflection) ? ` Reflectie: ${[['geleerd', p.reflection.learned], ['behouden', p.reflection.keep], ['anders', p.reflection.change]].filter(([, v]) => isFilled(v)).map(([k, v]) => `${k}: ${v}`).join(' ')}` : ''}`).join(' ')}`;
 

@@ -4,7 +4,7 @@ import type { SiteInfo } from './types';
 export const SITE: SiteInfo = {
   name: 'Bjorn Mocking',
   role: 'Commerciële economie, JustLease',
-  subheading: 'Commercieel denken, AI-gedreven bouwen.',
+  subheading: 'Commercieel denken, bouwen met AI.',
   portfolioTitle: 'Portfolio Minor: Futureproof met AI!',
   minorTitle: 'Minor Futureproof met AI (30 EC)',
   introText:

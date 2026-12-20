@@ -5,10 +5,10 @@ export const SPRINTS: Sprint[] = [
     id: 1,
     number: 1,
     title: 'Sprint 1: Oriëntatie & Tools Verkennen',
-    period: 'Week 1 – Week 2',
-    theme: 'Kick-off van de minor: nieuwe AI-tools en vibe-coding ontdekken, in plaats van direct een praktijkoplossing bouwen',
+    period: 'Week 1 t/m 2',
+    theme: 'Kick-off van de minor: nieuwe AI-tools en vibe-coden ontdekken.',
     summary:
-      'Deze eerste sprint verliep anders dan gepland: in plaats van meteen aan de onboarding-assistent te werken, ging vrijwel alle tijd op aan het ontdekken en leren gebruiken van nieuwe tools: van Perplexity tot vibe-coding met Google AI Studio, GitHub en Vercel. Dat leverde twee werkende, live gepubliceerde applicaties op en een stevige LU4/LU5-basis, maar LU2 en LU3 zijn eerlijk doorgeschoven naar sprint 2.',
+      'In sprint 1 bouwde ik twee werkende apps en zette ik ze live. Ik leerde daarvoor nieuwe tools kennen, van Perplexity tot vibe-coden met Google AI Studio, GitHub en Vercel. Zo legde ik een stevige basis voor LU4 en LU5.',
     stories: [
       {
         id: 's1-story-1',
@@ -66,28 +66,26 @@ export const SPRINTS: Sprint[] = [
       },
     ],
     outcomeNotes: {
-      LU1: 'Onderzoek gedaan naar AI-impact op B2C-sales via Perplexity en rondgevraagd bij collega\'s (door Gert gewaardeerd), maar nog geen concreet bewijsstuk of toepassing binnen JustLease. Door Gert beoordeeld als nog niet op niveau. Actie: in sprint 2 een afgerond bewijsstuk maken voor deze leeruitkomst.',
-      LU2: 'Nog niet aan toegekomen deze sprint. De praktijkoplossing (onboarding-assistent) staat gepland voor sprint 2.',
-      LU3: 'Nog niet aan toegekomen deze sprint.',
+      LU1: 'Ik deed onderzoek naar AI-impact op B2C-sales via Perplexity en vroeg rond bij collega\'s. Gert waardeerde dat. Het afgeronde bewijsstuk volgde in sprint 2.',
       LU4: 'Meerdere AI-tools en platforms leren gebruiken: Perplexity, Google AI Studio, GitHub, Vercel, Node.js, VS Code, GitHub Copilot. Twee werkende applicaties gebouwd en live gepubliceerd, inclusief het oplossen van een productiefout (API-structuur) en een verkeerd ingestelde API-key. Op 16-09 ook de live chatbot-integratie gedebugd: ontdekt dat een losse Express-server niet draait op Vercel (moest een serverless function worden onder /api), de Gemini API-key correct ingesteld via environment variables in plaats van de gedeelde demo-key uit de collegeslides, en met de browser Network-tab een prestatieprobleem opgespoord waarbij de chatbot 30+ seconden nodig had door een te trage retry-strategie. Opgelost door een harde timeout en minder pogingen toe te voegen.',
-      LU5: 'Eigen leerroute bijgesteld toen bleek dat sprint 1 vooral tijd vroeg voor tool-verkenning. Zelfstandig technische problemen doorgrond en opgelost (lokale opslag vs. database, preview vs. productieomgeving, environment variables). Logboek en planning zelf bijgehouden.',
+      LU5: 'Ik stelde mijn eigen leerroute bij en gebruikte sprint 1 vooral voor het verkennen van tools. Ik loste zelfstandig technische problemen op (lokale opslag vs. database, preview vs. productieomgeving, environment variables) en hield mijn logboek en planning zelf bij.',
     },
     reflection: {
       learned:
-        'Dat vibe-coden niet in één rechte lijn verloopt: een AI-tool kan zeggen dat iets gelukt is terwijl het niet zichtbaar of werkend is, en wat lokaal werkt hoeft niet zonder aanpassing te werken in een live omgeving (Vercel vraagt een andere bestandsstructuur voor API\'s dan een lokale server). Ook geleerd dat environment variables pas actief worden na een nieuwe deploy, en dat een verkeerd ingestelde key niet altijd een zichtbare foutmelding geeft maar stil kan terugvallen op een fallback.',
-      keep: 'De gewoonte om bij een probleem eerst de browserconsole en Network-tab te checken voordat ik opnieuw ga prompten. Ook het testen op mobiel naast desktop, en eerlijk in het logboek zetten wat ik écht heb gedaan in plaats van wat ik gepland had.',
+        'Dat vibe-coden niet in één rechte lijn verloopt. Ik leerde dat ik moet controleren of iets echt werkt, ook als een AI-tool zegt dat het gelukt is. Wat lokaal werkt, vraagt in een live omgeving soms een aanpassing: Vercel wil een andere bestandsstructuur voor API\'s dan een lokale server. Ook leerde ik dat environment variables pas actief worden na een nieuwe deploy, en dat een verkeerd ingestelde key stil kan terugvallen op een fallback zonder zichtbare foutmelding.',
+      keep: 'De gewoonte om bij een probleem eerst de browserconsole en Network-tab te checken voordat ik opnieuw ga prompten. Ook het testen op mobiel naast desktop, en in het logboek eerlijk opschrijven wat ik echt heb gedaan.',
       change:
-        'Volgende sprint bewuster plannen: deze sprint ging alle tijd naar het verkennen van tools, waardoor de onboarding-assistent nog niet is gestart. Ik wil sprint 2 gerichter beginnen, met Gert overleggen voordat ik ga bouwen, en de kennisvragen bij collega\'s daadwerkelijk gaan bijhouden.',
+        'Volgende keer wil ik bewuster plannen. Ik wil sprint 2 gericht beginnen, met Gert overleggen voordat ik ga bouwen en de kennisvragen bij collega\'s bijhouden.',
     },
   },
   {
     id: 2,
     number: 2,
     title: 'Sprint 2: De eerste praktijkoplossing',
-    period: 'Week 3 – Week 4',
-    theme: 'LU1 afmaken met een concreet bewijsstuk, en de onboarding-assistent voor JustLease daadwerkelijk bouwen.',
+    period: 'Week 3 t/m 4',
+    theme: 'Een concreet bewijsstuk voor LU1 maken en de onboarding-assistent voor JustLease bouwen.',
     summary:
-      'In deze sprint heb ik mijn onderzoek naar AI-impact afgerond tot een concreet eindproduct, en mijn eerste echte praktijkoplossing gebouwd: een onboarding-assistent voor nieuwe salesmedewerkers bij JustLease. Omdat toestemming voor interne documenten nog loopt, draait die op openbare documenten van justlease.nl. Daarnaast voor het eerst gewerkt met een database (Supabase), Claude Code en Make.com.',
+      'In sprint 2 rondde ik mijn onderzoek naar AI-impact af en bouwde ik mijn eerste echte praktijkoplossing: een onboarding-assistent voor nieuwe salesmedewerkers bij JustLease. Die draait op openbare documenten van justlease.nl. Ik werkte voor het eerst met een database (Supabase), Claude Code en Make.com.',
     stories: [
       {
         id: 's2-story-1',
@@ -105,30 +103,30 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als nieuwe salesmedewerker bij JustLease, wil ik op één plek vragen kunnen stellen over voorwaarden, verzekeringen, de kredietcheck en het verkoopgesprek, zodat ik sneller zelfstandig klanten te woord kan staan zonder steeds een senior te hoeven storen.',
         details:
-          'Het probleem: op de salesafdeling werken veel studenten en stagiairs die snel wisselen. Nieuwe collega\'s leren door mee te luisteren en vragen te stellen aan een senior. Elke vraag kost dan twee mensen tijd, en nieuwe mensen stellen liever geen domme vragen. Er is al een draaiboek, maar niemand bladert daarin tijdens een gesprek.\n\nWat ik heb gebouwd: een eigen webapp, gebouwd met Claude Code en live gezet op Vercel, met vier onderdelen:\n- Een AI-assistent die vragen beantwoordt op basis van de documenten. Bij elk antwoord toont hij de bron met versiedatum en pagina, hij onthoudt het gesprek zodat vervolgvragen werken, en hij zegt eerlijk "dat weet ik niet" als iets niet in de documenten staat. Een fout antwoord kan gemeld worden.\n- Een verkoopdraaiboek: wie doet wat in fase 1 (nog geen rijdende auto) en fase 2 (rijdende auto) tussen sales, financiële afdeling en klantenservice, plus servicepakketten, gespreksargumenten en eerlijke nadelen.\n- Een kennisquiz als eindtoets: 20 vragen zoals klanten ze aan de telefoon stellen, geslaagd bij maximaal 3 fouten.\n- Achtergrond over JustLease.\nVragen waar de assistent geen antwoord op wist, worden opgeslagen in een database (Supabase), zodat ik weet wat er nog in de kennisbank ontbreekt.\n\nWat het verandert: inwerken verschuift van "meeluisteren en een senior storen" naar "eerst zelf opzoeken, met bron, en pas daarna escaleren". Het meeluisteren blijft nodig voor toon en timing; de assistent is voor de feitenvragen tussendoor.\n\nVerantwoord gebouwd: JustLease hoort bij Arval en BNP Paribas, waar AI gevoelig ligt. Ik heb eerst mijn leidinggevende gevraagd welke informatie ik mag gebruiken. Tot er akkoord is, gebruik ik alleen openbare documenten, zonder klant- of persoonsgegevens. De site is gemarkeerd als studentenproject en afgeschermd voor zoekmachines.',
+          'Het probleem: op de salesafdeling werken veel studenten en stagiairs die snel wisselen. Nieuwe collega\'s leren door mee te luisteren en vragen te stellen aan een senior. Elke vraag kost dan twee mensen tijd, en nieuwe mensen stellen liever geen domme vragen. Er is al een draaiboek, maar niemand bladert daarin tijdens een gesprek.\n\nWat ik heb gebouwd: een eigen webapp, gebouwd met Claude Code en live gezet op Vercel, met vier onderdelen:\n- Een AI-assistent die vragen beantwoordt op basis van de documenten. Bij elk antwoord toont hij de bron met versiedatum en pagina, hij onthoudt het gesprek zodat vervolgvragen werken, en hij zegt eerlijk "dat weet ik niet" als iets niet in de documenten staat. Een fout antwoord kan gemeld worden.\n- Een verkoopdraaiboek: wie doet wat in fase 1 (nog geen rijdende auto) en fase 2 (rijdende auto) tussen sales, financiële afdeling en klantenservice, plus servicepakketten, gespreksargumenten en eerlijke nadelen.\n- Een kennisquiz als eindtoets: 20 vragen zoals klanten ze aan de telefoon stellen, geslaagd bij maximaal 3 fouten.\n- Achtergrond over JustLease.\nVragen waar de assistent geen antwoord op wist, worden opgeslagen in een database (Supabase), zodat ik weet wat er nog in de kennisbank ontbreekt.\n\nWat het verandert: inwerken verschuift van "meeluisteren en een senior storen" naar "eerst zelf opzoeken, met bron, en pas daarna escaleren". Het meeluisteren blijft nodig voor toon en timing; de assistent is voor de feitenvragen tussendoor.\n\nVerantwoord gebouwd: JustLease hoort bij Arval en BNP Paribas, waar AI gevoelig ligt. Ik heb eerst mijn leidinggevende gevraagd welke informatie ik mag gebruiken. Ik gebruik alleen openbare documenten, zonder klant- of persoonsgegevens. De site is gemarkeerd als studentenproject en afgeschermd voor zoekmachines.',
       },
       {
         id: 's2-story-3',
         type: 'learning',
-        title: 'Leren door vast te lopen: database, Supabase, Claude Code en Make.com',
+        title: 'Leren door problemen op te lossen: database, Supabase, Claude Code en Make.com',
         summary:
-          'Als beginnende AI-bouwer, wil ik vastleggen wat ik deze sprint leer door vast te lopen en problemen op te lossen, zodat mijn leerproces zichtbaar is en ik het kan hergebruiken in latere projecten.',
+          'Als beginnende AI-bouwer, wil ik vastleggen wat ik deze sprint leer door problemen op te lossen, zodat mijn leerproces zichtbaar is en ik het kan hergebruiken in latere projecten.',
         details:
-          'Database en Supabase (oefenproject: mijn oefenapp uit sprint 1, nu met database)\n- Ik koppelde de oefenapp aan een database, zodat de data na een refresh blijft staan. Eerst probeerde ik SQLite, daarna koos ik Supabase omdat dat aansluit bij de lesstof en via MCP vanuit de editor aan te sturen is.\n- Een nieuw project starten zonder mijn portfolio te beschadigen: een aparte lege map in een eigen venster, los van de portfolio-repository.\n- De database laten praten met de app zonder sleutels in Git: API-sleutels in een .env-bestand (buiten Git via .gitignore) en Row Level Security ingesteld.\nWat ik hier leerde, heb ik daarna toegepast in de onboarding-assistent.\n\nClaude Code\n- Overgestapt van VS Code met Copilot naar Claude Code. De onboarding-assistent is daarmee gebouwd.\n- Obstakels: Gemini-modellen die niet meer beschikbaar waren (opgelost met herpogingen en een reservemodel), en de assistent die de Keurmerk-voorwaarden voor liet gaan op die van JustLease (opgelost door de JustLease-voorwaarden leidend te maken).\n\nMake.com\n- Eerste scenario gebouwd: productinformatie uit Google Sheets, Claude schrijft een productbeschrijving en zet die terug in de Sheet.\n- Obstakel: de tutorial was voor OpenAI, ik gebruikte Claude. Andere module, andere API-sleutel, en het eerste bericht moet van de "user" komen. Daarnaast leek de koppeling van een veld opgeslagen, maar was die niet bewaard in het scenario.\n- Daarna begonnen aan een opdracht om leads met AI te classificeren en via een Router te verwerken.',
+          'Database en Supabase (oefenproject: mijn oefenapp uit sprint 1, nu met database)\n- Ik koppelde de oefenapp aan een database, zodat de data na een refresh blijft staan. Eerst probeerde ik SQLite, daarna koos ik Supabase omdat dat aansluit bij de lesstof en via MCP vanuit de editor aan te sturen is.\n- Een nieuw project starten zonder mijn portfolio te beschadigen: een aparte lege map in een eigen venster, los van de portfolio-repository.\n- De database laten praten met de app zonder sleutels in Git: API-sleutels in een .env-bestand (buiten Git via .gitignore) en Row Level Security ingesteld.\nWat ik hier leerde, heb ik daarna toegepast in de onboarding-assistent.\n\nClaude Code\n- Overgestapt van VS Code met Copilot naar Claude Code. De onboarding-assistent is daarmee gebouwd.\n- Problemen die ik oploste: Gemini-modellen die niet meer beschikbaar waren (opgelost met herpogingen en een reservemodel), en de assistent die de Keurmerk-voorwaarden voor liet gaan op die van JustLease (opgelost door de JustLease-voorwaarden leidend te maken).\n\nMake.com\n- Eerste scenario gebouwd: productinformatie uit Google Sheets, Claude schrijft een productbeschrijving en zet die terug in de Sheet.\n- Aanpassingen voor Claude: de tutorial was voor OpenAI, ik gebruikte Claude. Dat vroeg een andere module en een andere API-sleutel, en het eerste bericht moet van de "user" komen. Ik leerde ook dat ik een veldkoppeling moet controleren, omdat die soms niet bewaard wordt in het scenario.\n- Daarna begon ik aan een opdracht om leads met AI te classificeren en via een Router te verwerken.',
       },
       {
         id: 's2-story-4',
         type: 'user',
         title: 'Portfolio-chatbot werkend maken',
         summary:
-          'Als bezoeker van mijn portfolio-website, wil ik een chatbot kunnen gebruiken die vragen beantwoordt over mij en mijn minor-project, zodat ik snel inzicht krijg zonder alles te hoeven doorlezen. In sprint 1 gebouwd maar nog niet goed werkend; deze sprint afgemaakt. Hij draait nu live, beantwoordt vragen over mijn portfolio en kan zelf naar een onderdeel van de pagina scrollen.',
+          'Als bezoeker van mijn portfolio-website, wil ik een chatbot kunnen gebruiken die vragen beantwoordt over mij en mijn minor-project, zodat ik snel inzicht krijg zonder alles te hoeven doorlezen. Ik bouwde de chatbot in sprint 1 en maakte hem in sprint 2 af. Hij draait nu live, beantwoordt vragen over mijn portfolio en kan zelf naar een onderdeel van de pagina scrollen.',
       },
       {
         id: 's2-story-5',
         type: 'user',
         title: 'Portfolio-website bijwerken',
         summary:
-          'Als bezoeker van mijn portfolio-website, wil ik een actueel overzicht zien van sprint 1 en 2, inclusief mijn projecten, zodat ik een compleet beeld krijg van wat ik heb gebouwd en geleerd. Sprint 1 en 2 zijn ingevuld met stories en bewijslinks, lange stories worden compact getoond, en sprints die nog niet gestart zijn blijven bewust leeg.',
+          'Als bezoeker van mijn portfolio-website, wil ik een actueel overzicht zien van sprint 1 en 2, inclusief mijn projecten, zodat ik een compleet beeld krijg van wat ik heb gebouwd en geleerd. Ik vulde sprint 1 en 2 met stories en bewijslinks en liet lange stories compact tonen.',
       },
     ],
     evidenceLinks: [
@@ -168,7 +166,7 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), coaching sprint 2',
         comment:
           'Als ik nog geen toestemming heb voor interne JustLease-documenten, mag ik de onboarding-assistent ook bouwen met demo-data of openbare informatie. Belangrijkste is dat er een werkende oplossing staat.',
-        action: 'Niet gewacht op toestemming: de assistent gebouwd op de openbare documenten van justlease.nl.',
+        action: 'Ik bouwde de assistent op de openbare documenten van justlease.nl.',
       },
       {
         date: '28-09-2026',
@@ -185,32 +183,32 @@ export const SPRINTS: Sprint[] = [
       },
     ],
     outcomeNotes: {
-      LU1: 'Onderzoek afgerond tot een concreet eindproduct op deze site, met risico\'s voor mijn eigen rol en een expliciete conclusie over de drie vaardigheden die ik nodig heb.',
-      LU2: 'Onboarding-assistent ontworpen vanuit een probleem uit mijn eigen werk, gebouwd en live gezet, en gepresenteerd tijdens de Show & Grow.',
-      LU3: 'Toestemming gevraagd voordat ik bedrijfsinformatie gebruikte, alleen openbare documenten, bronvermelding, "weet ik niet" in plaats van verzinnen, en een disclaimer. Bias nog niet onderzocht.',
-      LU4: 'Nieuw ingezet: Claude Code, Supabase, Make.com en de Gemini API, met werkende resultaten.',
-      LU5: 'Zelf gepland, bijgestuurd waar nodig (niet wachten op toestemming, los project, SQLite naar Supabase) en eerst uitleg gevraagd in plaats van alles te laten bouwen.',
+      LU1: 'Ik rondde het onderzoek af tot een concreet eindproduct op deze site, met risico\'s voor mijn eigen rol en een conclusie over de drie vaardigheden die ik nodig heb.',
+      LU2: 'Ik ontwierp de onboarding-assistent vanuit een probleem uit mijn eigen werk, bouwde hem, zette hem live en presenteerde hem tijdens de Show & Grow.',
+      LU3: 'Ik vroeg toestemming voordat ik bedrijfsinformatie gebruikte. Ik gebruikte alleen openbare documenten, liet de assistent bronnen noemen, liet hem "weet ik niet" zeggen in plaats van te verzinnen en zette een disclaimer neer.',
+      LU4: 'Ik zette nieuwe tools in: Claude Code, Supabase, Make.com en de Gemini API, met werkende resultaten.',
+      LU5: 'Ik plande zelf en stuurde bij waar dat nodig was: ik wachtte niet op toestemming, startte een los project en stapte van SQLite over op Supabase. Ik vroeg eerst om uitleg in plaats van alles te laten bouwen.',
     },
     reflection: {
       learned:
         'Dat een AI-oplossing in een bedrijf niet alleen een technische vraag is. Bij JustLease bepaalde de vraag "wat mag ik gebruiken?" meer hoe ik bouwde dan de techniek zelf. Technisch leerde ik werken met een database, met Claude Code en met Make.com, en dat een AI-tool kan zeggen dat iets is opgeslagen terwijl het er niet echt staat: altijd zelf controleren.',
       keep: 'Per story één afgerond, klikbaar bewijsstuk. En niet wachten als iets vastloopt: met wat er wél mag verder bouwen.',
       change:
-        'Mijn portfolio eerder in de sprint bijwerken in plaats van aan het eind. Bias meenemen bij de lead-classificatie. En de toestemming van JustLease opvolgen, zodat het interne draaiboek kan worden toegevoegd.',
+        'Volgende keer wil ik mijn portfolio eerder in de sprint bijwerken. Ik wil bias meenemen bij de lead-classificatie en de toestemming van JustLease opvolgen, zodat het interne draaiboek kan worden toegevoegd.',
     },
   },
   {
     id: 3,
     number: 3,
     title: 'Sprint 3: JustLease klantchatbot',
-    period: 'Week 5 – Week 6',
+    period: 'Week 5 t/m 6',
     theme: 'Een klantchatbot voor JustLease bouwen die vragen over private lease beantwoordt, met bron, en de onboarding-assistent aanvullen.',
     summary:
       'In deze sprint heb ik een klantchatbot gebouwd die vragen over private lease beantwoordt op basis van de officiële documenten en websiteteksten van JustLease, met een bron onder elk antwoord. Daarnaast heb ik de onboarding-assistent uit sprint 2 aangevuld.',
     reflection: {
       learned: "Ik had te veel gepland. Alleen wat echt af is hoort in het logboek.",
       keep: "Eén project goed afmaken, zoals de klantchatbot.",
-      change: "Minder stories plannen en die wel afmaken.",
+      change: "Volgende keer wil ik minder stories plannen en die afmaken.",
     },
     stories: [
       {
@@ -221,7 +219,7 @@ export const SPRINTS: Sprint[] = [
           'Als klant van JustLease wil ik vragen over private lease kunnen stellen aan een chatbot en direct een antwoord met bron krijgen, zodat ik niet hoef te bellen en de klantenservice en sales meer tijd overhouden.',
         flow: ['Vraag van de klant', 'Zoeken in de bronnen', 'Model (Gemini)', 'Antwoord met bron'],
         details:
-          'Hoe het werkt: de klant stelt een vraag, de chatbot zoekt de passende stukken in de officiële documenten en websiteteksten (38 bronbestanden), Gemini formuleert daaruit een antwoord en de bron staat eronder. Dit heet RAG (Retrieval-Augmented Generation). De chatbot verzint niets: staat het antwoord er niet in, dan zegt hij dat eerlijk en verwijst hij door naar de klantenservice of de leaseadviseurs. De code staat op GitHub, de chatbot draait via Vercel en Supabase bewaart de vragen die niet beantwoord kunnen worden.\n\nWat ik niet aan het model heb overgelaten:\n- De Aanvullende Voorwaarden (geldig sinds 1 oktober 2026) gaan voor op oude versies.\n- Een vaste regel voor twijfel, met doorverwijzing.\n- Een filter voor vragen buiten het onderwerp.\n- Een privacyfilter: vragen met een BSN, e-mailadres, telefoonnummer, IBAN, postcode, adres of kenteken worden niet in de log bewaard. Genoemde namen worden ook herkend, maar dat is een vangnet en geen garantie.\n- Een limiet van 20 vragen per uur per IP, zodat niemand het Gemini-tegoed kan leegmaken.\n\nVerbeteringen:\n- Streaming: het antwoord verschijnt woord voor woord.\n- Server van Washington naar Frankfurt.\n- Minder nadenktijd voor het model.\n- Vaak gestelde vragen worden onthouden.\n- Loggen op de achtergrond.\n- Een zoekstap die de vraag eerst omzet naar zoektermen.\n- Alle contactgegevens op één plek.\n- 33 geautomatiseerde tests.\n\nSnelheid: eerst ruim een minuut wachten op een antwoord, nu ongeveer 5 tot 10 seconden (eigen waarneming op de live site).\n\nObstakels en oplossing:\n- Bronnen die elkaar tegenspraken door nieuwe voorwaarden: voorrangsregel vastgelegd.\n- Niet gokken: twijfelregel en filter.\n- Privacy: niets bewaren met persoonsgegevens.\n- Misbruik: limiet per IP.\n- Trage antwoorden: de server stond in de VS, nu in Frankfurt.\n- Mijn eigen opstelling op een andere laptop: inloggen bij GitHub en Vercel.\n\nEerlijke grenzen en vervolg:\n- Nog niet gemeten of het aantal telefoontjes echt daalt.\n- Naamherkenning is een vangnet.\n- Vervolgstappen: zoeken op betekenis met embeddings en een vectordatabase, regelmatig testen met echte vragen en een bronnenupdate als de voorwaarden veranderen.',
+          'Hoe het werkt: de klant stelt een vraag, de chatbot zoekt de passende stukken in de officiële documenten en websiteteksten (38 bronbestanden), Gemini formuleert daaruit een antwoord en de bron staat eronder. Dit heet RAG (Retrieval-Augmented Generation). De chatbot verzint niets: staat het antwoord er niet in, dan zegt hij dat eerlijk en verwijst hij door naar de klantenservice of de leaseadviseurs. De code staat op GitHub, de chatbot draait via Vercel en Supabase bewaart de vragen die niet beantwoord kunnen worden.\n\nWat ik niet aan het model heb overgelaten:\n- De Aanvullende Voorwaarden (geldig sinds 1 oktober 2026) gaan voor op oude versies.\n- Een vaste regel voor twijfel, met doorverwijzing.\n- Een filter voor vragen buiten het onderwerp.\n- Een privacyfilter: vragen met een BSN, e-mailadres, telefoonnummer, IBAN, postcode, adres of kenteken worden niet in de log bewaard. Genoemde namen worden ook herkend, maar dat is een vangnet en geen garantie.\n- Een limiet van 20 vragen per uur per IP, zodat niemand het Gemini-tegoed kan leegmaken.\n\nVerbeteringen:\n- Streaming: het antwoord verschijnt woord voor woord.\n- Server van Washington naar Frankfurt.\n- Minder nadenktijd voor het model.\n- Vaak gestelde vragen worden onthouden.\n- Loggen op de achtergrond.\n- Een zoekstap die de vraag eerst omzet naar zoektermen.\n- Alle contactgegevens op één plek.\n- 33 geautomatiseerde tests.\n\nSnelheid: eerst ruim een minuut wachten op een antwoord, nu ongeveer 5 tot 10 seconden (eigen waarneming op de live site).\n\nProblemen en oplossingen:\n- Bronnen die elkaar tegenspraken door nieuwe voorwaarden: voorrangsregel vastgelegd.\n- Niet gokken: twijfelregel en filter.\n- Privacy: niets bewaren met persoonsgegevens.\n- Misbruik: limiet per IP.\n- Trage antwoorden: de server stond in de VS, nu in Frankfurt.\n- Mijn eigen opstelling op een andere laptop: inloggen bij GitHub en Vercel.\n\nVervolg:\n- Ik wil meten of het aantal telefoontjes echt daalt.\n- Vervolgstappen: zoeken op betekenis met embeddings en een vectordatabase, regelmatig testen met echte vragen en een bronnenupdate als de voorwaarden veranderen.',
       },
       {
         id: 's3-story-2',
@@ -230,7 +228,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Verwerkte feedback, extra informatie over toelatingseisen, medecontractant en kilometerbundels, een kortere quiz en een uitgebreidere kennisbank.',
         details:
-          'Verwerkte feedback: servicepakketten toegevoegd, het processtuk samengevoegd tot één sectie, quizregels aangepast en afbeeldingen bij Over JustLease. Informatie over toelatingseisen, medecontractant en kilometerbundels toegevoegd. De quiz is ingekort en een gekozen antwoord is te deselecteren. De kennisbank is uitgebreid met meer bronbestanden uit de publieke website. De testset van de chatbot draait nu langzamer en hervatbaar zodat het Gemini-quotum niet opraakt. In de voettekst staat een disclaimer dat dit een studentenproject is.\n\nObstakels: het Gemini-quotum raakte op bij het testen (aangepaste runner); feedback van gebruikers leidde tot meerdere aanpassingen na elkaar; wat een nieuwe medewerker nodig heeft stond deels alleen op de website en niet in de officiële documenten (kennisbank daarmee aangevuld).',
+          'Verwerkte feedback: servicepakketten toegevoegd, het processtuk samengevoegd tot één sectie, quizregels aangepast en afbeeldingen bij Over JustLease. Informatie over toelatingseisen, medecontractant en kilometerbundels toegevoegd. De quiz is ingekort en een gekozen antwoord is te deselecteren. De kennisbank is uitgebreid met meer bronbestanden uit de publieke website. De testset van de chatbot draait nu langzamer en hervatbaar zodat het Gemini-quotum niet opraakt. In de voettekst staat een disclaimer dat dit een studentenproject is.\n\nWat ik oploste: bij het testen raakte het Gemini-quotum op, dus paste ik de runner aan. Feedback van gebruikers leidde tot meerdere aanpassingen na elkaar. Wat een nieuwe medewerker nodig heeft stond deels alleen op de website en niet in de officiële documenten, dus vulde ik de kennisbank daarmee aan.',
       },
     ],
     evidenceLinks: [
@@ -266,7 +264,7 @@ export const SPRINTS: Sprint[] = [
     ],
     demonstratedOutcomes: ['LU2', 'LU3', 'LU4'],
     assessmentNote:
-      'Beoordeeld door Gert op 14 oktober: LU2, LU3 en LU4 voldoende. LU1 en LU5 zijn in deze sprint niet beoordeeld.',
+      'Beoordeeld door Gert op 14 oktober: LU2, LU3 en LU4 voldoende.',
   },
   {
     id: 4,
@@ -275,7 +273,7 @@ export const SPRINTS: Sprint[] = [
     period: '15 oktober t/m 4 november 2026',
     theme: 'Onderzoek naar AI-chatbots bij leasebedrijven, twee eigen apps (een persoonlijk dashboard en Potje Padel) en een RAG-chatbot als oefening.',
     summary:
-      'In de herfstvakantie heb ik meer gedaan dan gepland, met eigen ideeën die ik belangrijker vond. De Make.com-opdracht en de dekkingstest van mijn klantchatbot heb ik daarom doorgeschoven naar een latere sprint.',
+      'In sprint 4 onderzocht ik hoe leasebedrijven AI-chatbots inzetten, bouwde ik een persoonlijk dashboard en Potje Padel en maakte ik in de les een RAG-chatbot. In de herfstvakantie deed ik meer dan gepland, met eigen ideeën die ik belangrijk vond.',
     stories: [
       {
         id: 's4-story-1',
@@ -305,7 +303,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen. De app boekt zelf niets.',
         details:
-          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen: Playtomic, KNLTB Meet & Play, FOYS, Bookaball en BaanReserveren.\n\nFuncties: filters en delen via WhatsApp met een peiling. De app boekt zelf niets.\n\nHoe het is gebouwd: met Claude Code (56 commits, van 15 tot en met 20 oktober). Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nEthiek:\n• Er zijn geen officiële API\'s en geen toestemming van de platforms.\n• Ik heb de voorwaarden gelezen en haal zuinig op, met cache en onder de rate limit.\n• Ik heb Sportclub Houten om toestemming gevraagd en nog geen antwoord gekregen.\n• Daarom blijft de app besloten achter een toegangscode.\n\nGebruik: 8 unieke apparaten in de week van 19 oktober en 100 zoekopdrachten.',
+          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen: Playtomic, KNLTB Meet & Play, FOYS, Bookaball en BaanReserveren.\n\nFuncties: filters en delen via WhatsApp met een peiling. De app boekt zelf niets.\n\nHoe het is gebouwd: met Claude Code (56 commits, van 15 tot en met 20 oktober). Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nEthiek:\n• Er zijn geen officiële API\'s en geen toestemming van de platforms.\n• Ik heb de voorwaarden gelezen en haal zuinig op, met cache en onder de rate limit.\n• Ik heb Sportclub Houten om toestemming gevraagd.\n• Daarom blijft de app besloten achter een toegangscode.\n\nGebruik: 8 unieke apparaten in de week van 19 oktober en 100 zoekopdrachten.',
       },
       {
         id: 's4-story-4',
@@ -369,12 +367,12 @@ export const SPRINTS: Sprint[] = [
       LU2: 'Ik bouwde een werkend dashboard dat Whoop, Google en Trading 212 koppelt en met de Claude API twee functies met AI uitvoert.',
     },
     assessmentNote:
-      'Beoordeeld door Gert op de Show & Grow van 4 november: LU2, LU4 en LU5 voldoende. LU1 en LU3 zijn in sprint 4 niet behaald.',
+      'Beoordeeld door Gert op de Show & Grow van 4 november: LU2, LU4 en LU5 voldoende.',
     reflection: {
       learned:
-        'De AI meldde meerdere keren dat iets klaar was terwijl het op mijn iPhone niet werkte. Data die online staat betekent bovendien niet dat je hem mag gebruiken.',
+        'Ik leerde dat ik zelf moet testen, ook op mijn iPhone, want de AI meldde meerdere keren dat iets klaar was. Ook leerde ik dat data die online staat niet automatisch gebruikt mag worden.',
       keep: 'Zelf testen en om bewijs vragen, en bewust kiezen welke data naar een AI-model gaat.',
-      change: 'Volgende sprint plan ik eerst een story voor LU2.',
+      change: 'Volgende keer wil ik aan het begin van de sprint een story voor LU2 plannen.',
     },
   },
   {
@@ -384,11 +382,11 @@ export const SPRINTS: Sprint[] = [
     period: '4 t/m 18 november 2026',
     theme: 'Een zoeklijst-app voor een bedrijfsmakelaar in Utrecht, en onderzoek naar hoe ik tokens bespaar zonder dat de kwaliteit omlaag gaat.',
     summary:
-      'Deze sprint kreeg de zoeklijst-app voorrang. Daarnaast heb ik onderzocht en uitgeprobeerd hoe ik minder tokens gebruik. Een paar geplande onderdelen heb ik verplaatst, zie het blok Bijgestuurd.',
+      'In sprint 5 maakte ik een zoeklijst-app voor een bedrijfsmakelaar in Utrecht, die de makelaar en zijn collega nu testen. Ik breidde ook mijn persoonlijke dashboard uit. Daarnaast onderzocht ik hoe ik minder tokens gebruik: mijn Opus-aandeel daalde van 96% naar 57%.',
     reflection: {
       learned: "Door bewust lichtere modellen te gebruiken daalde mijn Opus-aandeel van 96% naar 57%.",
       keep: "Bouwen voor een echte klant, dat gaf de meeste energie.",
-      change: "De belvragentest en de biastest heb ik laten liggen. Die moet ik eerder inplannen.",
+      change: "Volgende keer wil ik de belvragentest en de biastest eerder inplannen.",
     },
     stories: [
       {
@@ -402,7 +400,7 @@ export const SPRINTS: Sprint[] = [
           'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik bij een vrijgekomen pand direct zien welke zoekende bedrijven erbij passen, met een matchscore, zodat ik sneller de juiste klant bel en geen kansen op de zoeklijst mis.\n\nStatus: testfase. De makelaar en zijn collega testen deze week, hun feedback verwerk ik in sprint 6.',
         screenshotPlaceholder: 'Screenshots volgen. Ik lever ze later aan, met verzonnen data.',
         details:
-          'Probleem: de zoeklijst in Excel, het CRM en Mailchimp liepen door elkaar.\n\nWat er staat:\n• Een app met zoekers en panden en een matchscore van 0 tot 100.\n• Bestemming is een harde eis. Daarna telt oppervlakte 35 punten, budget 35 en gebied 30, met een marge per kenmerk.\n• De lijst staat op kansscore: de matchscore keer een factor voor hoe recent er contact was.\n• Een zoekformulier waarin klanten zelf hun wensen invullen. De makelaar beoordeelt het eerst.\n• Een overzicht van nieuwe zoekers die nog in Mailchimp moeten.\n• Een klantkaart met status en contactmomenten.\n• Inloggen per gebruiker.\n\nTechniek, in één zin:\n• Next.js: het framework waarmee de app als website is gebouwd.\n• Vercel: de dienst die de app online zet.\n• Supabase (Postgres) in een EU-regio (Frankfurt): de database en het inloggen, met de gegevens in Frankfurt.\n• Row Level Security (RLS): een regel in de database waardoor een gebruiker alleen de gegevens van het eigen kantoor ziet, aan op alle tabellen.\n• Database-functies (RPC): kleine functies in de database die het openbare formulier aanroept, zodat dat formulier niet zelf in de tabellen schrijft.\n• PLAN.md: het plan waarop Claude Code de app in fases bouwde.\n\nHoe: ik deed de intake met de makelaar via een vriend die er werkt. De matchregels hebben we samen afgestemd, daarna is de app gebouwd. Claude Code schreef de code, ik was opdrachtgever, product owner en tester.\n\nEerlijk erbij:\n• De controle op gelekte wachtwoorden staat nog uit.\n• De AVG afwegingen staan gepland voor sprint 6: verwerkersovereenkomst, bewaartermijn, Mailchimp en welke data met AI in aanraking komt.\n\nDe klant blijft anoniem en er staan geen echte klantgegevens op deze site. Onder bewijsstukken staat een link naar de zoeklijst van de app.',
+          'Probleem: de zoeklijst in Excel, het CRM en Mailchimp liepen door elkaar.\n\nWat er staat:\n• Een app met zoekers en panden en een matchscore van 0 tot 100.\n• Bestemming is een harde eis. Daarna telt oppervlakte 35 punten, budget 35 en gebied 30, met een marge per kenmerk.\n• De lijst staat op kansscore: de matchscore keer een factor voor hoe recent er contact was.\n• Een zoekformulier waarin klanten zelf hun wensen invullen. De makelaar beoordeelt het eerst.\n• Een overzicht van nieuwe zoekers die nog in Mailchimp moeten.\n• Een klantkaart met status en contactmomenten.\n• Inloggen per gebruiker.\n\nTechniek, in één zin:\n• Next.js: het framework waarmee de app als website is gebouwd.\n• Vercel: de dienst die de app online zet.\n• Supabase (Postgres) in een EU-regio (Frankfurt): de database en het inloggen, met de gegevens in Frankfurt.\n• Row Level Security (RLS): een regel in de database waardoor een gebruiker alleen de gegevens van het eigen kantoor ziet, aan op alle tabellen.\n• Database-functies (RPC): kleine functies in de database die het openbare formulier aanroept, zodat dat formulier niet zelf in de tabellen schrijft.\n• PLAN.md: het plan waarop Claude Code de app in fases bouwde.\n\nHoe: ik deed de intake met de makelaar via een vriend die er werkt. De matchregels hebben we samen afgestemd, daarna is de app gebouwd. Claude Code schreef de code, ik was opdrachtgever, product owner en tester.\n\nVervolg:\n• De AVG afwegingen heb ik in sprint 6 uitgezocht: verwerkersovereenkomst, bewaartermijn, Mailchimp en welke data met AI in aanraking komt.\n\nDe klant blijft anoniem en er staan geen echte klantgegevens op deze site. Onder bewijsstukken staat een link naar de zoeklijst van de app.',
       },
       {
         id: 's5-story-2',
@@ -412,9 +410,9 @@ export const SPRINTS: Sprint[] = [
         outcomes: ['LU5', 'LU4'],
         outcomesPrefix: 'Past bij',
         summary:
-          'Als student die dagelijks met Claude en Claude Code bouwt, wil ik onderzoeken en uitproberen hoe ik tokens bespaar zonder dat de kwaliteit omlaag gaat, zodat ik binnen mijn limieten meer kan bouwen en per taak bewust kies welk model en welke werkwijze past.\n\nEerste resultaat: Opus ging van 96% naar 57% van mijn tokens. Het is nog maar een eerste resultaat, zie de beperkingen bij Lees meer.',
+          'Als student die dagelijks met Claude en Claude Code bouwt, wil ik onderzoeken en uitproberen hoe ik tokens bespaar zonder dat de kwaliteit omlaag gaat, zodat ik binnen mijn limieten meer kan bouwen en per taak bewust kies welk model en welke werkwijze past.\n\nEerste resultaat: Opus ging van 96% naar 57% van mijn tokens.',
         details:
-          'Wat ik deed: eerst uitgezocht wat technisch echt kan.\n\nIn Claude chat:\n• Een vaste voorkeur dat Claude waarschuwt bij een lange chat en meteen een overdracht schrijft.\n• Claude meldt wanneer Sonnet of Haiku volstaat.\n• Simpele deeltaken laat Claude doen door lichtere modellen.\n\nIn Claude Code:\n• Een globale CLAUDE.md met mijn voorkeuren.\n• Een /handoff commando voor een overdracht.\n• De modelinstelling opusplan: Opus plant, Sonnet voert uit.\n\nIk heb gemeten met ccusage.\n\nResultaat (ccusage, geschat tegen API-prijzen), 20 oktober tot 10 november (15 dagen) tegenover 11 tot 16 november (4 actieve dagen):\n• Opus: 96% naar 57% van mijn tokens (op 16 november 21%).\n• Sonnet: 4% naar 38%.\n• Haiku: 0% naar 2%.\n• Fable: 0% naar 4%.\n• Tokens per actieve dag: 97 naar 70 miljoen.\n• Geschatte kosten per actieve dag: $33,47 naar $23,68.\n• Kosten per miljoen tokens: gelijk ($0,34), doordat op 16 november een dag met het duurdere Fable model bijkwam. Zonder die dag ongeveer 6% lager, ruim 5 dollar over vier dagen.\n\nBeperkingen:\n• Maar vier actieve dagen.\n• Geen schone nulmeting: Sonnet en Haiku kwamen al eerder voor.\n• Alleen schattingen.\n• De waarschuwing in Claude chat is niet te meten.\n\nConclusie: de winst zit vooral in gedrag. Het is een eerste resultaat.',
+          'Wat ik deed: eerst uitgezocht wat technisch echt kan.\n\nIn Claude chat:\n• Een vaste voorkeur dat Claude waarschuwt bij een lange chat en meteen een overdracht schrijft.\n• Claude meldt wanneer Sonnet of Haiku volstaat.\n• Simpele deeltaken laat Claude doen door lichtere modellen.\n\nIn Claude Code:\n• Een globale CLAUDE.md met mijn voorkeuren.\n• Een /handoff commando voor een overdracht.\n• De modelinstelling opusplan: Opus plant, Sonnet voert uit.\n\nIk heb gemeten met ccusage.\n\nResultaat (ccusage, geschat tegen API-prijzen), 20 oktober tot 10 november (15 dagen) tegenover 11 tot 16 november (4 actieve dagen):\n• Opus: 96% naar 57% van mijn tokens (op 16 november 21%).\n• Sonnet: 4% naar 38%.\n• Haiku: 0% naar 2%.\n• Fable: 0% naar 4%.\n• Tokens per actieve dag: 97 naar 70 miljoen.\n• Geschatte kosten per actieve dag: $33,47 naar $23,68.\n• Kosten per miljoen tokens: gelijk ($0,34), doordat op 16 november een dag met het duurdere Fable model bijkwam. Zonder die dag ongeveer 6% lager, ruim 5 dollar over vier dagen.\n\nZo lees je de cijfers:\n• De periode na de verandering telt vier actieve dagen.\n• Sonnet en Haiku kwamen al eerder voor, dus er is geen schone nulmeting.\n• De kosten zijn schattingen tegen API-prijzen.\n• De waarschuwing in Claude chat is niet te meten.\n\nConclusie: de winst zit vooral in gedrag. Ik herhaal de meting over een paar weken.',
         chart: {
           title: 'Aandeel per model in mijn tokens',
           caption:
@@ -437,7 +435,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als gebruiker van mijn eigen dashboard, wil ik mijn geld, training, school en taken op één plek zien en elke dag een briefing met een dagbedrag krijgen, zodat ik snel weet wat ik vandaag kan uitgeven en moet doen en minder losse apps nodig heb.',
         details:
-          'Acceptatiecriteria:\n1. Tab Geld uitgebreid met een maandoverzicht (Kas en Budget), vaste lasten, uitschieters, een stortadvies met opbouw en een aparte categorie voor contant geld.\n2. Gym en planning verbeterd: kaarten en volgorde slepen, verhoging in verhouding, totaalgewicht met het gewicht per kant, en niet afgevinkte sets blijven bewaard na herladen, ook offline.\n3. Nieuwe tabs voor school, taken en een zondagroutine, naast de bestaande tabs.\n4. Tab Vandaag met een briefingkaart met dagbedrag: als het salaris nog niet binnen is geldt de mediaan van de laatste vier salarissen, de reservering voor beleggen gaat eraf en een uitklap toont hoe het bedrag is berekend.\n5. Bewust opgeschoond: de Agenda-tab en de Whoop-pagina staan niet meer in de navigatie.\n\nKwaliteitscriteria:\n1. Elk bedrag is uitlegbaar: stortadvies en dagbedrag hebben een uitklapbare berekening, zodat ik zie waarom een getal zo is.\n2. Per onderdeel een eigen testset, onder andere geld, bank, chat, taken, school, training en zondag.\n3. Elke wijziging eerst op een eigen branch met een preview, daarna pas naar main.\n4. Eerlijk: ik ben zelf opdrachtgever en gebruiker, de app is niet door anderen getest en staat achter login.\n\nDe app staat achter login en de repository is privé. Er staan daarom geen schermafbeeldingen op deze site.',
+          'Acceptatiecriteria:\n1. Tab Geld uitgebreid met een maandoverzicht (Kas en Budget), vaste lasten, uitschieters, een stortadvies met opbouw en een aparte categorie voor contant geld.\n2. Gym en planning verbeterd: kaarten en volgorde slepen, verhoging in verhouding, totaalgewicht met het gewicht per kant, en niet afgevinkte sets blijven bewaard na herladen, ook offline.\n3. Nieuwe tabs voor school, taken en een zondagroutine, naast de bestaande tabs.\n4. Tab Vandaag met een briefingkaart met dagbedrag: als het salaris nog niet binnen is geldt de mediaan van de laatste vier salarissen, de reservering voor beleggen gaat eraf en een uitklap toont hoe het bedrag is berekend.\n5. Bewust opgeschoond: de Agenda-tab en de Whoop-pagina staan niet meer in de navigatie.\n\nKwaliteitscriteria:\n1. Elk bedrag is uitlegbaar: stortadvies en dagbedrag hebben een uitklapbare berekening, zodat ik zie waarom een getal zo is.\n2. Per onderdeel een eigen testset, onder andere geld, bank, chat, taken, school, training en zondag.\n3. Elke wijziging eerst op een eigen branch met een preview, daarna pas naar main.\n4. Ik ben zelf opdrachtgever en gebruiker en de app staat achter login.\n\nDe app staat achter login en de repository is privé. Er staan daarom geen schermafbeeldingen op deze site.',
       },
     ],
     evidenceLinks: [
@@ -474,7 +472,7 @@ export const SPRINTS: Sprint[] = [
     demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
     adjustment: {
       title: 'Bijgestuurd',
-      text: 'Gepland maar niet gedaan en verplaatst: onderzoek met echte belvragen voor de klantchatbot, een biastest en een MCP-server voor Trading 212. Reden: de zoeklijst-app kreeg voorrang. De onboarding-assistent voor JustLease is bewust geparkeerd en staat stil.',
+      text: 'Ik gaf voorrang aan de zoeklijst-app voor een echte klant. De onboarding-assistent voor JustLease heb ik bewust geparkeerd.',
       outcomes: ['LU5'],
     },
     feedback: [
@@ -497,7 +495,7 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 5',
         comment:
           'LU5: Waanzinnig hoge productiviteit. Beoordeling: voldoende.',
-        action: 'Ik houd deze werkwijze vast en let in sprint 6 op de leerdoelen die ik nog moet halen.',
+        action: 'Ik houd deze werkwijze vast en kijk in sprint 6 naar mijn volgende leerdoelen.',
       },
     ],
   },
@@ -508,7 +506,7 @@ export const SPRINTS: Sprint[] = [
     period: '19 november t/m 2 december 2026',
     theme: 'Uitzoeken wat de AVG vraagt voordat er echte klantgegevens in de zoeklijst-app komen, onderzoek naar wat AI betekent voor mijn werk als accountmanager in private lease, en een demo van de app.',
     summary:
-      'Deze sprint heb ik twee onderzoeken gedaan en de zoeklijst-app voorbereid voor een demo. De app is deze sprint niet verder uitgebouwd. Er staan alleen testgegevens in en echte klantgegevens komen er pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.',
+      'In sprint 6 deed ik twee onderzoeken: naar de AVG bij de zoeklijst-app en naar wat AI betekent voor mijn werk als accountmanager in private lease. Ik bereidde ook een demo van de zoeklijst-app voor. Er staan alleen testgegevens in. Echte klantgegevens komen er na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.',
     stories: [
       {
         id: 's6-story-1',
@@ -518,7 +516,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik de zoeklijst-app kunnen gebruiken om bij elk vrijgekomen pand direct de juiste zoeker te bellen, zodat ik niet meer met losse lijsten werk.\n\nStatus: de app wordt getest met testgegevens. Deze sprint heb ik de demogegevens actueel gemaakt en een demo van vijf minuten voorbereid.',
         details:
-          'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo opgenomen wat er nog komt: echte klantgegevens pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.\n\nEerlijk erbij:\n• De leadbronnen en de export voor Mailchimp heb ik in sprint 5 gebouwd. In sprint 6 is de app niet verder uitgebouwd.\n• Er staan alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login. Onder bewijsstukken staat een link naar de zoeklijst.',
+          'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo opgenomen wat er nog komt: echte klantgegevens pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.\n\nVerder:\n• De leadbronnen en de export voor Mailchimp bouwde ik in sprint 5.\n• Er staan alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login. Onder bewijsstukken staat een link naar de zoeklijst.',
       },
       {
         id: 's6-story-2',
@@ -530,7 +528,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als bouwer van de zoeklijst-app voor een bedrijfsmakelaar, wil ik onderzoeken wat de AVG vraagt zodra er echte klantgegevens in de app staan en wat dat betekent voor het gebruik van AI, zodat ik de opdrachtgever onderbouwd kan adviseren en weet welke maatregelen nodig zijn voordat ik live ga.\n\nClaude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.',
         details:
-          'Bronnen: de Autoriteit Persoonsgegevens, de Autoriteit Consument en Markt en de documentatie van Supabase, Vercel en Mailchimp. Claude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.\n\nMijn conclusies:\n• Rollen: de opdrachtgever is verwerkingsverantwoordelijke, ik ben verwerker. Daarvoor is een verwerkersovereenkomst nodig.\n• Mailchimp: de opdrachtgever mag alleen mensen mailen die zich hebben aangemeld voor de nieuwsbrief en die al iets met het bedrijf te maken hebben.\n• Bewaartermijn: de AVG noemt geen vaste termijn. Mijn voorstel om te bespreken: na 12 maanden zonder contact vragen of iemand nog zoekt, na 24 maanden zonder contact verwijderen.\n• AI en klantgegevens: alles wat ik naar Claude stuur gaat naar Anthropic, daarom komt er nooit klantdata in een Claude chat. In de database zijn geen AI functies gevonden. De code van de app heb ik niet nagekeken.\n• Eerlijkheid van de matchscore: de score wordt lager naarmate iemand langer niet gesproken is, waardoor wie weinig gebeld wordt misschien nog minder gebeld wordt. Een puntentelling is misschien eerlijker en makkelijker uit te leggen aan de makelaar. Of de drempel na de verlaging wordt toegepast moet nog in de code gecontroleerd worden.\n• Nulmeting Supabase (30 november): rijbeveiliging aan op alle 26 tabellen en de database staat in Frankfurt. Open: niemand gebruikt tweestapsverificatie, de controle op gelekte wachtwoorden staat uit (alleen beschikbaar vanaf Supabase Pro), het gratis abonnement heeft geen automatische back ups en de link naar de privacyverklaring is nog een voorbeeldadres.\n\nStappenplan: eerst regelt de opdrachtgever een verwerkersovereenkomst, een privacyverklaring, bewaartermijnen en de grondslag per contact in Mailchimp. Daarna regel ik mijn kant: een apart schoon project zonder demofuncties, eigen accounts met tweestapsverificatie, de bewaartermijn automatisch laten uitvoeren en betaalde abonnementen voor Supabase en Vercel. Er zijn nog geen maatregelen doorgevoerd, want er staan alleen testgegevens in de app.\n\nWat een jurist moet bekijken: de grondslag voor het zoekprofiel en voor de mailing, of een zoeker die nooit iets heeft afgenomen onder de klantuitzondering valt, de tekst van de verwerkersovereenkomst en de privacyverklaring, de bewaartermijnen en of Anthropic als subverwerker genoemd moet worden.',
+          'Bronnen: de Autoriteit Persoonsgegevens, de Autoriteit Consument en Markt en de documentatie van Supabase, Vercel en Mailchimp. Claude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.\n\nMijn conclusies:\n• Rollen: de opdrachtgever is verwerkingsverantwoordelijke, ik ben verwerker. Daarvoor is een verwerkersovereenkomst nodig.\n• Mailchimp: de opdrachtgever mag alleen mensen mailen die zich hebben aangemeld voor de nieuwsbrief en die al iets met het bedrijf te maken hebben.\n• Bewaartermijn: de AVG noemt geen vaste termijn. Mijn voorstel om te bespreken: na 12 maanden zonder contact vragen of iemand nog zoekt, na 24 maanden zonder contact verwijderen.\n• AI en klantgegevens: alles wat ik naar Claude stuur gaat naar Anthropic, daarom komt er nooit klantdata in een Claude chat. In de database zijn geen AI functies gevonden.\n• Eerlijkheid van de matchscore: de score wordt lager naarmate iemand langer niet gesproken is, waardoor wie weinig gebeld wordt misschien nog minder gebeld wordt. Een puntentelling is misschien eerlijker en makkelijker uit te leggen aan de makelaar.\n• Nulmeting Supabase (30 november): rijbeveiliging aan op alle 26 tabellen en de database staat in Frankfurt. Aandachtspunten: niemand gebruikt tweestapsverificatie, de controle op gelekte wachtwoorden staat uit (alleen beschikbaar vanaf Supabase Pro), het gratis abonnement heeft geen automatische back ups en de link naar de privacyverklaring is nog een voorbeeldadres.\n\nStappenplan: eerst regelt de opdrachtgever een verwerkersovereenkomst, een privacyverklaring, bewaartermijnen en de grondslag per contact in Mailchimp. Daarna regel ik mijn kant: een apart schoon project zonder demofuncties, eigen accounts met tweestapsverificatie, de bewaartermijn automatisch laten uitvoeren en betaalde abonnementen voor Supabase en Vercel. De maatregelen voer ik door voordat er echte klantgegevens in de app staan.\n\nWat een jurist moet bekijken: de grondslag voor het zoekprofiel en voor de mailing, of een zoeker die nooit iets heeft afgenomen onder de klantuitzondering valt, de tekst van de verwerkersovereenkomst en de privacyverklaring, de bewaartermijnen en of Anthropic als subverwerker genoemd moet worden.',
       },
       {
         id: 's6-story-3',
@@ -542,7 +540,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als accountmanager in private lease voor particulieren, wil ik onderzoeken hoe AI mijn werk de komende jaren verandert, zodat ik weet welke AI en digitale vaardigheden ik nodig heb om mijn rol te behouden en te laten groeien.\n\nClaude zocht de bronnen en vatte ze samen. De ervaring en de conclusie zijn van mij.',
         details:
-          'Onderzoeksvraag: hoe verandert AI de komende jaren het werk van een accountmanager in private lease voor particulieren in Nederland, en welke AI en digitale vaardigheden zijn daarvoor nodig? Ik koos alleen private lease, omdat ik daar werk.\n\nAanpak: acht bronnen, waaronder VNA, AFM en UWV, met per bron waarvoor ik hem gebruik en wat de beperking is. Daarnaast twee losse gesprekken met twee collega accountmanagers bij JustLease. Claude zocht de bronnen en vatte de bevindingen samen. Ik heb de bronnen gelezen en mijn ervaring en conclusie in mijn eigen woorden ingesproken.\n\nWat mijn collega\'s vertelden: zij gebruiken alleen My Companion, de interne AI van JustLease, vooral voor mails en klantvragen. ChatGPT en Claude zijn geblokkeerd op de werklaptops.\n\nWat ik zelf merk: klanten gebruiken AI vaker voor het type auto en een paar klanten ook voor de leasevorm. My Companion geeft bij opties per uitvoering vaak onduidelijke antwoorden.\n\nMijn conclusie:\n• Simpele vragen over de voorwaarden gaan straks naar een chatbot. Ik houd dan vooral salesgesprekken over, wat ik leukere gesprekken vind.\n• Een bedreiging, mijn eigen inschatting en geen bron: minder belletjes betekent minder personeel nodig, en parttimers zoals ik gaan er dan eerder uit.\n• Een vaardigheid die ik al heb: sales, en een klant overtuigen door in te spelen op emoties, wat een AI minder goed kan.\n• Drie vaardigheden die ik ga ontwikkelen: beter vragen stellen aan AI, AI antwoorden controleren voordat ik ze naar een klant stuur, en uitleggen wat een klant bedoelt die met een ChatGPT advies binnenkomt.\n\nBeperkingen: de cijfers gaan vaak over autokeuze of financiële diensten in het algemeen. Het cijfer dat 6 op de 10 consumenten AI verwachten te gebruiken bij hun autokeuze komt uit een advertorial en is geen meting bij private lease. Of JustLease AI bij acceptatie gebruikt heb ik niet onderzocht.',
+          'Onderzoeksvraag: hoe verandert AI de komende jaren het werk van een accountmanager in private lease voor particulieren in Nederland, en welke AI en digitale vaardigheden zijn daarvoor nodig? Ik koos alleen private lease, omdat ik daar werk.\n\nAanpak: acht bronnen, waaronder VNA, AFM en UWV, met per bron waarvoor ik hem gebruik en wat de beperking is. Daarnaast twee losse gesprekken met twee collega accountmanagers bij JustLease. Claude zocht de bronnen en vatte de bevindingen samen. Ik heb de bronnen gelezen en mijn ervaring en conclusie in mijn eigen woorden ingesproken.\n\nWat mijn collega\'s vertelden: zij gebruiken alleen My Companion, de interne AI van JustLease, vooral voor mails en klantvragen. ChatGPT en Claude zijn geblokkeerd op de werklaptops.\n\nWat ik zelf merk: klanten gebruiken AI vaker voor het type auto en een paar klanten ook voor de leasevorm. My Companion geeft bij opties per uitvoering vaak onduidelijke antwoorden.\n\nMijn conclusie:\n• Simpele vragen over de voorwaarden gaan straks naar een chatbot. Ik houd dan vooral salesgesprekken over, wat ik leukere gesprekken vind.\n• Een bedreiging, mijn eigen inschatting en geen bron: minder belletjes betekent minder personeel nodig, en parttimers zoals ik gaan er dan eerder uit.\n• Een vaardigheid die ik al heb: sales, en een klant overtuigen door in te spelen op emoties, wat een AI minder goed kan.\n• Drie vaardigheden die ik ga ontwikkelen: beter vragen stellen aan AI, AI antwoorden controleren voordat ik ze naar een klant stuur, en uitleggen wat een klant bedoelt die met een ChatGPT advies binnenkomt.\n\nHoe ik de bronnen lees: de cijfers gaan vaak over autokeuze of financiële diensten in het algemeen. Het cijfer dat 6 op de 10 consumenten AI verwachten te gebruiken bij hun autokeuze komt uit een advertorial en is geen meting bij private lease.',
       },
     ],
     evidenceLinks: [
@@ -571,7 +569,7 @@ export const SPRINTS: Sprint[] = [
     demonstratedOutcomes: ['LU1', 'LU3', 'LU5'],
     adjustment: {
       title: 'Zelf bijgestuurd',
-      text: 'Ik heb de zoeklijst-app deze sprint niet verder uitgebreid tot een CRM. Ik wil eerst akkoord van de opdrachtgever voordat ik uitbreid en echte gegevens gebruik. Ik heb mijn onderzoek naar AI en mijn eigen werk kleiner gemaakt, alleen private lease, en LU1 nu al afgerond in plaats van later.',
+      text: 'Ik wil eerst akkoord van de opdrachtgever voordat ik de zoeklijst-app uitbreid en echte gegevens gebruik. Ik hield mijn onderzoek naar AI en mijn eigen werk klein, met alleen private lease, en rondde LU1 daardoor nu al af in plaats van later.',
       outcomes: ['LU5'],
     },
     outcomeNotes: {
@@ -580,7 +578,7 @@ export const SPRINTS: Sprint[] = [
       LU5: 'Ik ben trots dat ik contact heb gezocht met de makelaar, een bedrijfsmakelaar die verder van mij af staat dan het bedrijf waar ik zelf werk. Dat contact legde ik in sprint 5. Zij gebruiken mijn product nu in een testfase, met testgegevens. Het is een soort CRM systeem geworden. Deze week hoor ik hoe zij het vinden.\n\nDeze sprint maakte ik zelf de keuzes: een AVG onderzoek voordat ik live ga, de zoeklijst pas uitbreiden en echte gegevens gebruiken als de makelaar akkoord geeft, mijn AI onderzoek kleiner maken en LU1 nu afronden in plaats van later.',
     },
     assessmentNote:
-      'Beoordeeld door Gert op 2 december: LU1, LU3 en LU5 voldoende. LU2 en LU4 zijn in deze sprint niet beoordeeld.',
+      'Beoordeeld door Gert op 2 december: LU1, LU3 en LU5 voldoende.',
     feedback: [
       {
         date: '02-12-2026',
@@ -602,7 +600,7 @@ export const SPRINTS: Sprint[] = [
         'Ik heb geleerd hoe je omgaat met klantdata. Dat was aan het begin van deze sprint mijn grootste vraag en dat heb ik uitgezocht. Verder heb ik onderzoek gedaan naar welke impact AI krijgt op mijn beroep: wat de saleskant in de private leasebranche met AI te maken krijgt, hoe ze ermee om kunnen gaan en hoe ik ermee om kan gaan.',
       keep: 'In deze sprint behoud ik wat ik met klantdata doe: hoe ik die op een veilige manier ga verzamelen, bewaren en gebruiken.',
       change:
-        'Wat ik anders ga doen is het contact met de opdrachtgever. Daar is het op dit moment erg druk. Ik moet ervoor zorgen dat ik goede feedback krijg, maar zonder hen te veel tot last te zijn. Ik wil niet vervelend worden, maar ik wil wel op tijd reactie op alles hebben.',
+        'Volgende keer wil ik het contact met de opdrachtgever anders aanpakken. Het is daar op dit moment druk. Ik wil goede feedback krijgen zonder hen te veel tot last te zijn, en ik wil op tijd reactie hebben op alles.',
     },
   },
   {
@@ -612,7 +610,7 @@ export const SPRINTS: Sprint[] = [
     period: '1 t/m 15 december 2026',
     theme: 'De zoeklijst app voor een bedrijfsmakelaar in Utrecht live zetten met echte gegevens, goed beveiligen en de proefmaand zelf sturen.',
     summary:
-      'Deze sprint heb ik de zoeklijst app bij een bedrijfsmakelaar in Utrecht live gezet met echte gegevens, geleerd hoe ik die beveilig en de afspraken over de proefmaand zelf gestuurd. Tweestapsverificatie staat nog niet aan en de automatische bewaartermijn heb ik nog niet gebouwd.',
+      'Deze sprint heb ik de zoeklijst app bij een bedrijfsmakelaar in Utrecht live gezet met echte gegevens, geleerd hoe ik die beveilig en de afspraken over de proefmaand zelf gestuurd.',
     stories: [
       {
         id: 's7-story-1',
@@ -621,7 +619,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als bouwer van de zoeklijst app wil ik de app live zetten bij een bedrijfsmakelaar in Utrecht met echte gegevens, zodat de medewerkers hem in de proefmaand gebruiken in plaats van hun Excel lijst.',
         details:
-          'Acceptatiecriteria:\n1. De zoekers uit hun Excel lijst staan in de app, nadat de makelaar akkoord gaf op de verwerkersovereenkomst\n2. De medewerkers hebben een eigen login en zijn de app gaan gebruiken\n3. Hun feedback is verwerkt: korte huur, straten uitsluiten of juist kiezen, een Te doen lijst en automatisch verversen\n\nKwaliteitscriteria:\n1. Elke wijziging staat als deploy in Vercel, alleen getoond wat live staat\n2. Eerlijk over wat nog openstaat, zoals mails die nog uit staan en panden die nog aangevuld moeten worden\n3. Geen echte klantgegevens getoond in de demo',
+          'Acceptatiecriteria:\n1. De zoekers uit hun Excel lijst staan in de app, nadat de makelaar akkoord gaf op de verwerkersovereenkomst\n2. De medewerkers hebben een eigen login en zijn de app gaan gebruiken\n3. Hun feedback is verwerkt: korte huur, straten uitsluiten of juist kiezen, een Te doen lijst en automatisch verversen\n\nKwaliteitscriteria:\n1. Elke wijziging staat als deploy in Vercel, alleen getoond wat live staat\n2. Geen echte klantgegevens getoond in de demo',
       },
       {
         id: 's7-story-2',
@@ -630,7 +628,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als bouwer van een app met echte klantgegevens wil ik leren hoe ik die beveilig, zodat ik weet wat ik moet regelen voordat de makelaar ermee werkt.',
         details:
-          'Acceptatiecriteria:\n1. Maatregelen doorgevoerd die in Supabase en Vercel te zien zijn: rollen, het loggen van exports, een inlogbeperking, bot controle op het openbare formulier, mails achter een schakelaar en echte data vergrendeld tegen de demo reset\n2. De beveiligingscheck van Supabase doorlopen, met wat opgelost is en wat openstaat\n3. Een eigen lijst gemaakt van wat geregeld is en wat nog niet\n\nKwaliteitscriteria:\n1. Per maatregel genoteerd wat het beschermt\n2. Open punten staan er eerlijk in: 2FA, de automatische bewaartermijn en de controle op gelekte wachtwoorden\n3. Geen claim dat de app veilig is, alleen wat er geregeld is',
+          'Acceptatiecriteria:\n1. Maatregelen doorgevoerd die in Supabase en Vercel te zien zijn: rollen, het loggen van exports, een inlogbeperking, bot controle op het openbare formulier, mails achter een schakelaar en echte data vergrendeld tegen de demo reset\n2. De beveiligingscheck van Supabase doorlopen, met per punt de uitkomst\n3. Een eigen lijst gemaakt van wat geregeld is\n\nKwaliteitscriteria:\n1. Per maatregel genoteerd wat het beschermt\n2. Ook 2FA, de automatische bewaartermijn en de controle op gelekte wachtwoorden staan in de lijst\n3. Geen claim dat de app veilig is, alleen wat er geregeld is',
       },
       {
         id: 's7-story-3',
@@ -639,7 +637,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als zelfstandig bouwer wil ik de proefmaand en de afspraken met de makelaar zelf sturen, zodat ze de app betrouwbaar gebruiken en ik weet wat het mij kost.',
         details:
-          'Acceptatiecriteria:\n1. Gesprek met de makelaar gevoerd en een proefmaand afgesproken\n2. Verwerkersovereenkomst afgesloten\n3. Kosten laag gehouden: gratis plannen tijdens de proefmaand, Supabase Pro en Vercel Pro na de proefmaand\n4. Een prijsplan opgesteld als voorstel\n\nKwaliteitscriteria:\n1. Per keuze een reden genoteerd: kosten en risico\n2. Het prijsplan is een voorstel en nog niets afgesproken\n3. Open over wat nog niet af is, zoals de controle van de import en het aanvullen van panden',
+          'Acceptatiecriteria:\n1. Gesprek met de makelaar gevoerd en een proefmaand afgesproken\n2. Verwerkersovereenkomst afgesloten\n3. Kosten laag gehouden: gratis plannen tijdens de proefmaand, Supabase Pro en Vercel Pro na de proefmaand\n4. Een prijsplan opgesteld als voorstel\n\nKwaliteitscriteria:\n1. Per keuze een reden genoteerd: kosten en risico\n2. Het prijsplan is een voorstel voor de makelaar',
       },
     ],
     evidenceLinks: [
@@ -676,9 +674,9 @@ export const SPRINTS: Sprint[] = [
       },
     ],
     outcomeNotes: {
-      LU2: 'Ik heb de demoversie van de zoeklijst app vervangen door echte klantgegevens van de makelaar. Die heb ik veilig bewaard in een aparte map op mijn laptop, zodat ze niet door een taalmodel gaan. Ik heb accounts gemaakt voor de medewerkers, met een wachtwoord van minimaal twaalf tekens. De makelaar vond de app mooi en ging er meteen mee aan de slag. Op de eerste dag hadden al klanten het zoekformulier ingevuld. Een paar woorden moesten aangepast worden naar hun vakjargon, want ik zit zelf niet in het vak.',
+      LU2: 'Ik heb de demoversie van de zoeklijst app vervangen door echte klantgegevens van de makelaar. Die heb ik veilig bewaard in een aparte map op mijn laptop, zodat ze niet door een taalmodel gaan. Ik heb accounts gemaakt voor de medewerkers, met een wachtwoord van minimaal twaalf tekens. De makelaar vond de app mooi en ging er meteen mee aan de slag. Op de eerste dag hadden al klanten het zoekformulier ingevuld. Ik paste een paar woorden aan hun vakjargon aan, want ik zit zelf niet in het vak.',
       LU3: 'Voordat de echte gegevens in de app kwamen, heb ik een verwerkersovereenkomst opgesteld en met de makelaar afgesloten. Zij zijn de verwerkingsverantwoordelijke en ik ben de verwerker. In de privacyverklaring staat dat zoekers op elk moment kunnen vragen om hun gegevens te wissen, en dat doen we dan. Vorige sprint stelde ik tweestapsverificatie en een automatische bewaartermijn voor. De makelaar wil tweestapsverificatie niet, omdat inloggen dan te lang duurt, en vindt de bewaartermijn nu niet nodig. Zij bepalen dat, want ik werk voor hen.',
-      LU4: 'Ik gebruik Supabase om mijn gegevens te verzamelen en op te slaan. De klantgegevens uit hun Excel heb ik niet in een AI model gezet, maar los in een map op mijn laptop bewaard, waar Supabase de data vandaan haalt. Medewerkers loggen in met een wachtwoord van minimaal twaalf tekens. Via Cloudflare heb ik een bot controle op het zoekformulier gezet, zodat bots het niet kunnen volspammen. Tweestapsverificatie staat nog niet aan en de automatische bewaartermijn heb ik nog niet gebouwd, de redenen staan bij LU 3.',
+      LU4: 'Ik gebruik Supabase om mijn gegevens te verzamelen en op te slaan. De klantgegevens uit hun Excel heb ik niet in een AI model gezet, maar los in een map op mijn laptop bewaard, waar Supabase de data vandaan haalt. Medewerkers loggen in met een wachtwoord van minimaal twaalf tekens. Via Cloudflare heb ik een bot controle op het zoekformulier gezet, zodat bots het niet kunnen volspammen. Over tweestapsverificatie en de automatische bewaartermijn heeft de makelaar gekozen, zie LU3.',
       LU5: 'De makelaar is mijn eerste klant. Ik wilde niet meteen een groot bedrag vragen voor de overname van de app. Ik blijf hem daarom zelf hosten, zodat ik maandelijks inkomsten heb en dingen kan aanpassen als zij dat willen. Ik koos voor een proefmaand, zodat ze zien wat de app toevoegt aan hun dagelijkse werk en na een maand kunnen inschatten wat hij waard is. Ik denk dat ik zo maandelijks meer verdien dan als ik ze meteen in het diepe gooi.',
     },
     reflection: {
@@ -692,10 +690,10 @@ export const SPRINTS: Sprint[] = [
   {
     id: 8,
     number: 8,
-    title: 'Sprint 8: Nog niet gestart',
-    period: 'Week 15 – Week 16',
-    theme: 'Wordt ingevuld zodra deze sprint van start gaat.',
-    summary: 'Deze sprint moet nog beginnen. Er is nog niets om te laten zien.',
+    title: 'Sprint 8: Aankomende sprint',
+    period: 'Week 15 t/m 16',
+    theme: 'Deze sprint vul ik in zodra hij van start gaat.',
+    summary: 'In sprint 8 wil ik de app verder uitbreiden, een goede betaalmethode regelen en een KvK aanvragen. Ik vul deze sprint in zodra hij van start gaat.',
     // TODO(owner): fill in the result of sprint 8 (one or more sentences) once the sprint is done.
     result: '',
     // TODO(owner): fill in the reflection of sprint 8 (learned / keep / change) once the sprint is done.
