@@ -1,0 +1,44 @@
+// Sanity checks for the content in src/content. Run with: npx tsx scripts/check-content.ts
+import { execSync } from 'node:child_process';
+import {
+  PROJECTS,
+  SPRINTS,
+  getOutcomeProgress,
+  getProjectStories,
+  getTotalAchieved,
+} from '../src/content/index';
+
+const errors: string[] = [];
+const fail = (msg: string) => errors.push(msg);
+
+// 1. Outcome progress equals the known state after sprint 7.
+const expected: Record<string, number> = { LU1: 2, LU2: 5, LU3: 4, LU4: 6, LU5: 6 };
+for (const p of getOutcomeProgress()) {
+  if (p.achieved !== expected[p.id]) fail(`${p.id}: expected ${expected[p.id]}, got ${p.achieved}`);
+}
+if (getTotalAchieved() !== 23) fail(`total expected 23, got ${getTotalAchieved()}`);
+
+// 2. Every project story reference and evidence id resolves.
+const evidenceIds = new Set(SPRINTS.flatMap((s) => s.evidenceLinks.map((l) => l.id)));
+for (const project of PROJECTS) {
+  const resolved = getProjectStories(project).length;
+  if (resolved !== project.stories.length) fail(`${project.slug}: unresolved story reference`);
+  for (const id of project.evidenceIds) {
+    if (!evidenceIds.has(id)) fail(`${project.slug}: unknown evidence id ${id}`);
+  }
+}
+
+// 3. Every evidence URL (and story anchor) of the old data file still exists.
+const old = execSync('git show main:src/data/initialData.ts', { encoding: 'utf8', maxBuffer: 10_000_000 });
+const oldUrls = new Set([...old.matchAll(/url:\s*'([^']+)'/g)].map((m) => m[1]));
+const newUrls = new Set(SPRINTS.flatMap((s) => s.evidenceLinks.map((l) => l.url)));
+for (const url of oldUrls) if (!newUrls.has(url)) fail(`missing evidence URL: ${url}`);
+const oldAnchors = [...old.matchAll(/anchor:\s*'([^']+)'/g)].map((m) => m[1]);
+const newAnchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => st.anchor)));
+for (const a of oldAnchors) if (!newAnchors.has(a)) fail(`missing story anchor: ${a}`);
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log(`content ok: ${oldUrls.size} evidence URLs, ${oldAnchors.length} anchors, ${PROJECTS.length} projects`);

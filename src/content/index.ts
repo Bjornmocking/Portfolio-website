@@ -1,0 +1,109 @@
+import { LEARNING_OUTCOMES, REQUIRED_COUNTS, ABOVE_LEVEL_MINIMUM } from './outcomes';
+import { SPRINTS } from './sprints';
+import { PROJECTS } from './projects';
+import type { EvidenceLink, LearningOutcomeId, Project, Sprint, Story } from './types';
+
+export * from './types';
+export * from './outcomes';
+export * from './sprints';
+export * from './projects';
+export * from './site';
+
+export const OUTCOME_IDS: LearningOutcomeId[] = LEARNING_OUTCOMES.map((lo) => lo.id);
+
+export const getSprint = (number: number): Sprint | undefined =>
+  SPRINTS.find((s) => s.number === number);
+
+export const getProject = (slug: string): Project | undefined =>
+  PROJECTS.find((p) => p.slug === slug);
+
+export const getOutcome = (id: LearningOutcomeId) => LEARNING_OUTCOMES.find((lo) => lo.id === id);
+
+/** A sprint counts as started once it has stories. */
+export const hasContent = (sprint: Sprint): boolean => sprint.stories.length > 0;
+
+/** The latest sprints that have content, newest first. */
+export const getLatestSprints = (count: number): Sprint[] =>
+  SPRINTS.filter(hasContent)
+    .sort((a, b) => b.number - a.number)
+    .slice(0, count);
+
+export const getFeaturedProjects = (): Project[] => PROJECTS.filter((p) => p.featured);
+
+/** Only outcomes in demonstratedOutcomes count as achieved. */
+export interface OutcomeProgress {
+  id: LearningOutcomeId;
+  achieved: number;
+  required: number;
+}
+
+export const getOutcomeProgress = (): OutcomeProgress[] =>
+  OUTCOME_IDS.map((id) => ({
+    id,
+    achieved: SPRINTS.filter((s) => s.demonstratedOutcomes.includes(id)).length,
+    required: REQUIRED_COUNTS[id],
+  }));
+
+export const getTotalAchieved = (): number =>
+  getOutcomeProgress().reduce((sum, p) => sum + p.achieved, 0);
+
+export { ABOVE_LEVEL_MINIMUM };
+
+/** First sentence of a text, used as a short result line. */
+export const firstSentence = (text: string): string => {
+  const match = text.match(/^.*?[.!?](?=\s|$)/s);
+  return (match ? match[0] : text).trim();
+};
+
+export const getStory = (ref: { sprint: number; story: string }): Story | undefined =>
+  getSprint(ref.sprint)?.stories.find((s) => s.id === ref.story);
+
+export interface ProjectStory {
+  sprint: Sprint;
+  story: Story;
+}
+
+export const getProjectStories = (project: Project): ProjectStory[] =>
+  project.stories.flatMap((ref) => {
+    const sprint = getSprint(ref.sprint);
+    const story = sprint?.stories.find((s) => s.id === ref.story);
+    return sprint && story ? [{ sprint, story }] : [];
+  });
+
+/** Evidence links of a project, de-duplicated by URL. */
+export const getProjectEvidence = (project: Project): EvidenceLink[] => {
+  const all = SPRINTS.flatMap((s) => s.evidenceLinks);
+  const seen = new Set<string>();
+  return project.evidenceIds.flatMap((id) => {
+    const link = all.find((l) => l.id === id);
+    if (!link || seen.has(link.url)) return [];
+    seen.add(link.url);
+    return [link];
+  });
+};
+
+/** Outcomes the project's stories are labelled with ("Past bij", not an assessment). */
+export const getProjectOutcomes = (project: Project): LearningOutcomeId[] => {
+  const ids = new Set<LearningOutcomeId>();
+  getProjectStories(project).forEach(({ story }) => story.outcomes?.forEach((id) => ids.add(id)));
+  return OUTCOME_IDS.filter((id) => ids.has(id));
+};
+
+export const getProjectSprints = (project: Project): number[] =>
+  Array.from(new Set(project.stories.map((r) => r.sprint))).sort((a, b) => a - b);
+
+/** Projects that contain a story of the given sprint. */
+export const getProjectsOfSprint = (sprintNumber: number): Project[] =>
+  PROJECTS.filter((p) => p.stories.some((r) => r.sprint === sprintNumber));
+
+/** All routes that must be prerendered. */
+export const getAllPaths = (): string[] => [
+  '/',
+  '/sprints',
+  ...SPRINTS.map((s) => `/sprints/${s.number}`),
+  '/projecten',
+  ...PROJECTS.map((p) => `/projecten/${p.slug}`),
+  '/leeruitkomsten',
+  '/dagboek',
+  '/over-mij',
+];
