@@ -10,8 +10,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
 
-export const meta = () =>
-  pageMeta('Leeruitkomsten', 'Matrix van leeruitkomsten LU1 t/m LU5 tegen sprint 1 t/m 8, met een link naar het bewijs per cel.');
+export const meta = () => pageMeta('/leeruitkomsten');
 
 export default function Leeruitkomsten() {
   const progress = getOutcomeProgress();

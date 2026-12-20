@@ -5,7 +5,7 @@ import { NAV_ITEMS } from '../components/SiteHeader';
 import { pageMeta } from '../lib/meta';
 
 export const meta = () => [
-  ...pageMeta('Pagina niet gevonden', 'Deze pagina bestaat niet of is verplaatst.'),
+  ...pageMeta('/404'),
   { name: 'robots', content: 'noindex' },
 ];
 

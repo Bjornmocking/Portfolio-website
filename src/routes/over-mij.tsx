@@ -5,7 +5,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { pageMeta } from '../lib/meta';
 
-export const meta = () => pageMeta('Over mij', `${SITE.role}. ${SITE.subheading}`);
+export const meta = () => pageMeta('/over-mij');
 
 /** A contact value: a link once it is real, otherwise the placeholder. */
 function ContactValue({ value, href, label }: { value: string; href: string; label: string }) {

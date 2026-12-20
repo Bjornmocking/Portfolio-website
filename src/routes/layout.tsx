@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import { SiteHeader } from '../components/SiteHeader';
+import { CommandMenu } from '../components/CommandMenu';
 import { SiteFooter } from '../components/SiteFooter';
 import { Container } from '../components/ui/Container';
 
@@ -14,6 +15,7 @@ export default function Layout() {
         <Outlet />
       </Container>
       <SiteFooter />
+      <CommandMenu />
     </>
   );
 }

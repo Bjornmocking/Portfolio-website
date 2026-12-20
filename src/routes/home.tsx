@@ -20,7 +20,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
 
-export const meta = () => pageMeta(SITE.name, SITE.heroText);
+export const meta = () => pageMeta('/');
 
 /** Old single-page anchors (/#tokens) mapped to their new page. */
 const LEGACY_HASHES: Record<string, string> = {

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev --port 3002 --host 0.0.0.0",
-    "prebuild": "tsx scripts/generate-chat-context.ts",
+    "prebuild": "tsx scripts/generate-chat-context.ts && tsx scripts/generate-og.ts",
     "build": "react-router build",
     "postbuild": "node scripts/postbuild.mjs",
     "preview": "vite preview --outDir build/client",
@@ -30,12 +30,15 @@
     "vite": "^6.4.6"
   },
   "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
     "@react-router/dev": "^7.18.8",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "esbuild": "^0.25.0",
+    "satori": "^0.67.1",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",

@@ -15,7 +15,7 @@ const sprints = [1, 2].flatMap((n) => {
   return sprint ? [sprint] : [];
 });
 
-export const meta = () => pageMeta('Dagboek', project.description);
+export const meta = () => pageMeta('/dagboek');
 
 export default function Dagboek() {
   return (

@@ -21,12 +21,7 @@ import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
 import NotFound from './not-found';
 
-export const meta = ({ params }: Route.MetaArgs) => {
-  const project = getProject(params.slug);
-  return project
-    ? pageMeta(project.title, project.description)
-    : pageMeta('Pagina niet gevonden', 'Deze pagina bestaat niet.');
-};
+export const meta = ({ params }: Route.MetaArgs) => pageMeta(`/projecten/${params.slug}`);
 
 export default function ProjectPage({ params }: Route.ComponentProps) {
   const project = getProject(params.slug);

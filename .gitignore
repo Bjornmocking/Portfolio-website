@@ -7,3 +7,6 @@ coverage/
 .env*
 !.env.example
 .react-router/
+public/og/
+public/sitemap.xml
+public/robots.txt

@@ -1,6 +1,8 @@
+import { Suspense, lazy } from 'react';
 import type { Story } from '../content/index';
 import { Tag } from './ui/Tag';
-import { ShareBarChart } from './ShareBarChart';
+// Recharts is large: load it only on pages that show a chart.
+const ShareBarChart = lazy(() => import('./ShareBarChart').then((m) => ({ default: m.ShareBarChart })));
 
 const TYPE_LABELS: Record<Story['type'], string> = {
   research: 'Research story',
@@ -36,7 +38,11 @@ export function StoryBlock({ story }: { story: Story }) {
           <div className="mt-3 space-y-4 border-l border-border pl-4">
             {story.flow && <p className="text-small text-muted">{story.flow.join(' → ')}</p>}
             {story.details && <p className="max-w-prose whitespace-pre-line text-muted">{story.details}</p>}
-            {story.chart && <ShareBarChart chart={story.chart} />}
+            {story.chart && (
+              <Suspense fallback={<div className="h-80" aria-hidden="true" />}>
+                <ShareBarChart chart={story.chart} />
+              </Suspense>
+            )}
           </div>
         </details>
       )}

@@ -8,8 +8,7 @@ import { Tag } from '../components/ui/Tag';
 import { ToggleChip } from '../components/ui/ToggleChip';
 import { pageMeta } from '../lib/meta';
 
-export const meta = () =>
-  pageMeta('Sprints', 'Overzicht van sprint 1 t/m 8 van de minor Futureproof met AI!, met de aangetoonde leeruitkomsten per sprint.');
+export const meta = () => pageMeta('/sprints');
 
 export default function Sprints() {
   const [params, setParams] = useSearchParams();

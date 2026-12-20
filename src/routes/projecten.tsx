@@ -4,8 +4,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
 
-export const meta = () =>
-  pageMeta('Projecten', 'Mijn losse projecten uit de minor Futureproof met AI!, als case studies.');
+export const meta = () => pageMeta('/projecten');
 
 /** Featured projects first, otherwise the order of the content file. */
 const ORDERED = [...PROJECTS.filter((p) => p.featured), ...PROJECTS.filter((p) => !p.featured)];

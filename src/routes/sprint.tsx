@@ -24,12 +24,7 @@ import NotFound from './not-found';
 
 const find = (nummer: string | undefined) => getSprint(Number(nummer));
 
-export const meta = ({ params }: Route.MetaArgs) => {
-  const sprint = find(params.nummer);
-  return sprint
-    ? pageMeta(`Sprint ${sprint.number}: ${sprintShortTitle(sprint)}`, firstSentence(sprint.summary))
-    : pageMeta('Pagina niet gevonden', 'Deze pagina bestaat niet.');
-};
+export const meta = ({ params }: Route.MetaArgs) => pageMeta(`/sprints/${params.nummer}`);
 
 type Status = 'achieved' | 'submitted' | 'fitting';
 
