@@ -62,6 +62,12 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert)',
         comment:
           'Veel tools en technieken gebruikt. Zelfstandig werken ook voldoende. AI-impact nog niet op niveau want er is nog geen bewijs.',
+        parts: [
+          { outcome: 'LU4', text: "Veel tools en technieken gebruikt." },
+          { outcome: 'LU5', text: "Zelfstandig werken ook voldoende." },
+          { outcome: 'LU1', text: "AI-impact nog niet op niveau want er is nog geen bewijs." },
+        ],
+        actionOutcome: 'LU1',
         action: 'Ik ga zorgen dat ik bewijsmateriaal krijg voor mijn AI-impact op de beroepspraktijk.',
       },
     ],
@@ -166,12 +172,18 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), coaching sprint 2',
         comment:
           'Als ik nog geen toestemming heb voor interne JustLease-documenten, mag ik de onboarding-assistent ook bouwen met demo-data of openbare informatie. Belangrijkste is dat er een werkende oplossing staat.',
+        parts: [
+          { text: "Als ik nog geen toestemming heb voor interne JustLease-documenten, mag ik de onboarding-assistent ook bouwen met demo-data of openbare informatie. Belangrijkste is dat er een werkende oplossing staat." },
+        ],
         action: 'Ik bouwde de assistent op de openbare documenten van justlease.nl.',
       },
       {
         date: '28-09-2026',
         from: 'Docent (Gert), Make.com-opdracht',
         comment: 'Het wegschrijven naar Google Sheets vóór de Router plaatsen in plaats van in elke route apart.',
+        parts: [
+          { text: "Het wegschrijven naar Google Sheets vóór de Router plaatsen in plaats van in elke route apart." },
+        ],
         action: 'Overgenomen. Wel geleerd dat ik de Router-filters dan via de History-tab moet controleren.',
       },
       {
@@ -179,6 +191,9 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 2',
         comment:
           'Alle vijf leeruitkomsten voldoende. LU1: dit is inderdaad impact van AI op je eigen beroep. LU2: wat gaaf dat je al aan een praktijkoplossing hebt gewerkt voor onboarding, met veel functies, inclusief AI. LU3: goed proactief al opgepakt. LU4: tools weer op een dieper niveau toegepast en ook op een bedrijfscase. LU5: wow wat een hoge productiviteit, vanuit goede planning en goed uitgevoerd.',
+        parts: [
+          { text: "Alle vijf leeruitkomsten voldoende. LU1: dit is inderdaad impact van AI op je eigen beroep. LU2: wat gaaf dat je al aan een praktijkoplossing hebt gewerkt voor onboarding, met veel functies, inclusief AI. LU3: goed proactief al opgepakt. LU4: tools weer op een dieper niveau toegepast en ook op een bedrijfscase. LU5: wow wat een hoge productiviteit, vanuit goede planning en goed uitgevoerd." },
+        ],
         action: 'Deze aanpak vasthouden en de onboarding-assistent verder uitbreiden.',
       },
     ],
@@ -206,7 +221,7 @@ export const SPRINTS: Sprint[] = [
     summary:
       'In deze sprint heb ik een klantchatbot gebouwd die vragen over private lease beantwoordt op basis van de officiële documenten en websiteteksten van JustLease, met een bron onder elk antwoord. Daarnaast heb ik de onboarding-assistent uit sprint 2 aangevuld.',
     reflection: {
-      learned: "Ik had te veel gepland. Alleen wat echt af is hoort in het logboek.",
+      learned: "Ik koos ervoor om me op de klantchatbot te focussen en die helemaal af te maken. Alleen wat echt af is hoort in het logboek.",
       keep: "Eén project goed afmaken, zoals de klantchatbot.",
       change: "Volgende keer wil ik minder stories plannen en die afmaken.",
     },
@@ -214,6 +229,7 @@ export const SPRINTS: Sprint[] = [
       {
         id: 's3-story-1',
         type: 'user',
+        outcomes: ['LU2', 'LU4'],
         title: 'JustLease klantchatbot',
         summary:
           'Als klant van JustLease wil ik vragen over private lease kunnen stellen aan een chatbot en direct een antwoord met bron krijgen, zodat ik niet hoef te bellen en de klantenservice en sales meer tijd overhouden.',
@@ -481,6 +497,9 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 5',
         comment:
           'LU2: Persoonlijk dashboard verder uitgebreid en zoeklijst app voor een bedrijfsmakelaar gemaakt met CRM functionaliteit. Indrukwekkend wat ik voor de makelaar heb gemaakt, met straten erin en een belapp erop. Beoordeling: voldoende.',
+        parts: [
+          { outcome: 'LU2', text: "LU2: Persoonlijk dashboard verder uitgebreid en zoeklijst app voor een bedrijfsmakelaar gemaakt met CRM functionaliteit. Indrukwekkend wat ik voor de makelaar heb gemaakt, met straten erin en een belapp erop. Beoordeling: voldoende." },
+        ],
         action: 'Ik verwerk de feedback van de makelaar uit de testfase en ga de app verder uitbouwen.',
       },
       {
@@ -488,6 +507,9 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 5',
         comment:
           'LU4: Goed geleerd hoe ik beter met tokens omga en mooie resultaten laten zien. Veel nieuwe oplossingen gevonden en gemaakt, met diep gebruik van de mogelijkheden van Claude. Beoordeling: voldoende.',
+        parts: [
+          { outcome: 'LU4', text: "LU4: Goed geleerd hoe ik beter met tokens omga en mooie resultaten laten zien. Veel nieuwe oplossingen gevonden en gemaakt, met diep gebruik van de mogelijkheden van Claude. Beoordeling: voldoende." },
+        ],
         action: 'Ik herhaal de tokenmeting over een paar weken om te zien of het effect blijft staan.',
       },
       {
@@ -495,6 +517,9 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 5',
         comment:
           'LU5: Waanzinnig hoge productiviteit. Beoordeling: voldoende.',
+        parts: [
+          { outcome: 'LU5', text: "LU5: Waanzinnig hoge productiviteit. Beoordeling: voldoende." },
+        ],
         action: 'Ik houd deze werkwijze vast en kijk in sprint 6 naar mijn volgende leerdoelen.',
       },
     ],
@@ -585,6 +610,10 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 6',
         comment:
           'LU1: Dieper onderzoek en interviews gedaan naar impact AI. Beoordeling: voldoende. LU3: Laat zien wat de AVG betekent voor de oplossing en dat 2fa nodig is. Ook goed uitgelegd dat persoonsdata verwijderd moet worden. Beoordeling: voldoende.',
+        parts: [
+          { outcome: 'LU1', text: "LU1: Dieper onderzoek en interviews gedaan naar impact AI. Beoordeling: voldoende." },
+          { outcome: 'LU3', text: "LU3: Laat zien wat de AVG betekent voor de oplossing en dat 2fa nodig is. Ook goed uitgelegd dat persoonsdata verwijderd moet worden. Beoordeling: voldoende." },
+        ],
         action: 'Ik voer de AVG maatregelen door, zoals tweestapsverificatie en de automatische bewaartermijn, voordat er echte klantgegevens in de app komen.',
       },
       {
@@ -592,6 +621,9 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 6',
         comment:
           'LU5: Goed dat je na het bouwen nu bent gaan kijken naar AVG en opnieuw naar impact AI op je beroep. Laat steeds weer zien een goed plan voor nieuwe learnings op te pakken en te realiseren. Beoordeling: voldoende. Mondeling: goed op weg naar Boven niveau, en volgende sprint kan ik naar security kijken met een learning story.',
+        parts: [
+          { outcome: 'LU5', text: "LU5: Goed dat je na het bouwen nu bent gaan kijken naar AVG en opnieuw naar impact AI op je beroep. Laat steeds weer zien een goed plan voor nieuwe learnings op te pakken en te realiseren. Beoordeling: voldoende. Mondeling: goed op weg naar Boven niveau, en volgende sprint kan ik naar security kijken met een learning story." },
+        ],
         action: 'Volgende sprint kijk ik naar security en doe ik daar een learning story over.',
       },
     ],
@@ -670,6 +702,12 @@ export const SPRINTS: Sprint[] = [
         from: 'Docent (Gert), Show & Grow sprint 7',
         comment:
           'LU2: Makelaars app is live, nu met echte data. Functionaliteit verder verbeterd. Beoordeling: voldoende. LU3: Echt de diepte in gegaan, benodigd voor de makelaars app. Ook goed gekeken naar security. Beoordeling: voldoende. LU4: Cloudflare Turnstile voor security en dieper gebruik van bestaande tools. Beoordeling: voldoende. LU5: Weer hele mooie voortgang gemaakt en wat gaaf dat je product in productie is gegaan. Beoordeling: voldoende.',
+        parts: [
+          { outcome: 'LU2', text: "LU2: Makelaars app is live, nu met echte data. Functionaliteit verder verbeterd. Beoordeling: voldoende." },
+          { outcome: 'LU3', text: "LU3: Echt de diepte in gegaan, benodigd voor de makelaars app. Ook goed gekeken naar security. Beoordeling: voldoende." },
+          { outcome: 'LU4', text: "LU4: Cloudflare Turnstile voor security en dieper gebruik van bestaande tools. Beoordeling: voldoende." },
+          { outcome: 'LU5', text: "LU5: Weer hele mooie voortgang gemaakt en wat gaaf dat je product in productie is gegaan. Beoordeling: voldoende." },
+        ],
         action: '',
       },
     ],
@@ -690,13 +728,12 @@ export const SPRINTS: Sprint[] = [
   {
     id: 8,
     number: 8,
-    title: 'Sprint 8: Aankomende sprint',
-    period: 'Week 15 t/m 16',
-    theme: 'Deze sprint vul ik in zodra hij van start gaat.',
-    summary: 'In sprint 8 wil ik de app verder uitbreiden, een goede betaalmethode regelen en een KvK aanvragen. Ik vul deze sprint in zodra hij van start gaat.',
-    // TODO(owner): fill in the result of sprint 8 (one or more sentences) once the sprint is done.
+    // TODO(owner): fill in sprint 8 (title, period, theme, summary and stories) once the sprint starts. It stays hidden until it has stories.
+    title: 'Sprint 8',
+    period: '',
+    theme: '',
+    summary: '',
     result: '',
-    // TODO(owner): fill in the reflection of sprint 8 (learned / keep / change) once the sprint is done.
     reflection: undefined,
     stories: [],
     evidenceLinks: [],

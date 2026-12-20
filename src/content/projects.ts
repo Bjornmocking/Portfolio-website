@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     evidenceIds: ['s5-ev-3', 's6-ev-1', 's6-ev-4', 's7-ev-1', 's7-ev-2'],
     result: "Sinds 14 december in gebruik bij JB Retail met 174 echte zoekers. Er loopt een proefmaand, met een verwerkersovereenkomst die de eigenaar heeft getekend.",
     reflection: {
-      learned: "De klant gebruikt de app vooral om klantgesprekken te loggen. Ik had me juist vooral op de matching gefocust.",
+      learned: "Ik ontdekte dat de klant de app vooral gebruikt om gesprekken te loggen. Daar bouw ik nu op verder.",
       keep: "Eerst bouwen met verzonnen data en feedback in één ronde verwerken.",
       change: "Eerder vragen wat de gebruiker elke dag echt doet.",
     },
