@@ -53,6 +53,21 @@ const localApiPlugin = (): Plugin => ({
 export default defineConfig(() => {
   return {
     plugins: [tailwindcss(), reactRouter(), localApiPlugin()],
+    // Pre-bundle React and the router in one pass. Without this Vite re-optimizes
+    // mid-session and loads two React copies ("Invalid hook call" in dev).
+    optimizeDeps: {
+      include: [
+        'react',
+        'react/jsx-runtime',
+        'react/jsx-dev-runtime',
+        'react-dom',
+        'react-dom/client',
+        'react-router',
+        'react-router/dom',
+        'lucide-react',
+        'recharts',
+      ],
+    },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify: file watching is disabled to prevent flickering during agent edits.
