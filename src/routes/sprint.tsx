@@ -1,10 +1,11 @@
 import type { Route } from './+types/sprint';
 import {
   LEARNING_OUTCOMES,
-  SPRINTS,
   firstSentence,
   getProjectsOfSprint,
-  getSprint,
+  getVisibleSprint,
+  visibleFeedback,
+  visibleSprints,
   hasContent,
   isFilled,
   hasReflection,
@@ -23,7 +24,7 @@ import { Link } from 'react-router';
 import { pageMeta } from '../lib/meta';
 import NotFound from './not-found';
 
-const find = (nummer: string | undefined) => getSprint(Number(nummer));
+const find = (nummer: string | undefined) => getVisibleSprint(Number(nummer));
 
 export const meta = ({ params }: Route.MetaArgs) => pageMeta(`/sprints/${params.nummer}`);
 
@@ -46,9 +47,10 @@ export default function SprintPage({ params }: Route.ComponentProps) {
   const sprint = find(params.nummer);
   if (!sprint) return <NotFound />;
 
-  const index = SPRINTS.findIndex((s) => s.number === sprint.number);
-  const prev = SPRINTS[index - 1];
-  const next = SPRINTS[index + 1];
+  const shown = visibleSprints();
+  const index = shown.findIndex((s) => s.number === sprint.number);
+  const prev = shown[index - 1];
+  const next = shown[index + 1];
   const projects = getProjectsOfSprint(sprint.number);
   const started = hasContent(sprint);
   const title = sprintShortTitle(sprint);
@@ -58,7 +60,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
     const note = sprint.outcomeNotes?.[lo.id];
     return status || isFilled(note) ? [{ lo, status, note: isFilled(note) ? note : undefined }] : [];
   });
-  const feedback = sprint.feedback ?? [];
+  const feedback = visibleFeedback(sprint);
   const reflection = sprint.reflection;
   const showReflection = hasReflection(reflection);
 

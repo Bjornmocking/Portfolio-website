@@ -6,6 +6,8 @@ import {
   getOutcomeProgress,
   getProjectStories,
   getTotalAchieved,
+  visibleFeedback,
+  visibleSprints,
 } from '../src/content/index';
 
 const errors: string[] = [];
@@ -50,6 +52,29 @@ const privateUrls = [
 for (const link of SPRINTS.flatMap((s) => s.evidenceLinks)) {
   if (privateUrls.includes(link.url) && !link.private) fail(`${link.id}: private repository not flagged private`);
 }
+
+// 5. Teacher feedback: every Gert entry has parts, and every part is an exact substring of the comment.
+for (const sprint of SPRINTS) {
+  for (const f of sprint.feedback ?? []) {
+    if (!f.from.startsWith('Docent (Gert)')) continue;
+    if (!f.parts || f.parts.length === 0) {
+      fail(`sprint ${sprint.number} ${f.date}: teacher feedback has no parts`);
+      continue;
+    }
+    for (const part of f.parts) {
+      if (!f.comment.includes(part.text)) fail(`sprint ${sprint.number} ${f.date}: part is not verbatim in comment: ${part.text}`);
+    }
+  }
+}
+
+// 6. Display filter: teacher quotes only for achieved outcomes; sprints without stories stay hidden.
+for (const sprint of SPRINTS) {
+  for (const f of visibleFeedback(sprint)) {
+    if (!f.from.startsWith('Docent (Gert)')) continue;
+    if (f.comment.includes('nog niet op niveau')) fail(`sprint ${sprint.number}: unachieved teacher quote is visible`);
+  }
+}
+if (visibleSprints().some((s) => s.stories.length === 0)) fail('a sprint without stories is visible');
 
 if (errors.length) {
   console.error(errors.join('\n'));

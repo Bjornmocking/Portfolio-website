@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
-import { PROJECTS, SPRINTS, sprintShortTitle } from '../content/index';
+import { PROJECTS, visibleSprints, sprintShortTitle } from '../content/index';
 import { NAV_ITEMS } from './SiteHeader';
 
 interface Command {
@@ -13,7 +13,7 @@ interface Command {
 
 const COMMANDS: Command[] = [
   ...NAV_ITEMS.map((i) => ({ id: `page-${i.to}`, group: "Pagina's", label: i.label, to: i.to })),
-  ...SPRINTS.map((s) => ({
+  ...visibleSprints().map((s) => ({
     id: `sprint-${s.number}`,
     group: 'Sprints',
     label: `Sprint ${s.number}: ${sprintShortTitle(s)}`,

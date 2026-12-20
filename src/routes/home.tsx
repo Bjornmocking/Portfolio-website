@@ -33,7 +33,7 @@ const LEGACY_HASHES: Record<string, string> = {
   'about-me-section': '/over-mij',
   'sprints-section': '/sprints',
   'learning-outcomes-section': '/leeruitkomsten',
-  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`sprint-card-${n}`, `/sprints/${n}`])),
+  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7].map((n) => [`sprint-card-${n}`, `/sprints/${n}`])),
 };
 
 export default function Home() {

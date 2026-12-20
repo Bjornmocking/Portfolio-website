@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router';
-import { LEARNING_OUTCOMES, OUTCOME_IDS, SPRINTS, firstSentence, hasContent, isFilled, sprintShortTitle } from '../content/index';
+import { LEARNING_OUTCOMES, OUTCOME_IDS, visibleSprints, firstSentence, hasContent, isFilled, sprintShortTitle } from '../content/index';
 import type { LearningOutcomeId } from '../content/index';
 import { ItemList, ListItem } from '../components/ui/ListItem';
 import { SectionHeading } from '../components/ui/SectionHeading';
@@ -13,7 +13,8 @@ export default function Sprints() {
   const [params, setParams] = useSearchParams();
   const raw = params.get('lu');
   const filter = OUTCOME_IDS.find((id) => id === raw);
-  const sprints = filter ? SPRINTS.filter((s) => s.demonstratedOutcomes.includes(filter)) : SPRINTS;
+  const all = visibleSprints();
+  const sprints = filter ? all.filter((s) => s.demonstratedOutcomes.includes(filter)) : all;
 
   const select = (id?: LearningOutcomeId) =>
     setParams(id ? { lu: id } : {}, { replace: true, preventScrollReset: true });

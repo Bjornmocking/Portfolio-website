@@ -1,4 +1,4 @@
-import { SITE, firstSentence, getAllPaths, getProject, getSprint, sprintShortTitle } from '../content/index';
+import { SITE, firstSentence, getAllPaths, getProject, getVisibleSprint, sprintShortTitle } from '../content/index';
 
 export interface PageInfo {
   path: string;
@@ -28,7 +28,7 @@ const STATIC_PAGES: Record<string, { title: string; description: string }> = {
   },
   '/leeruitkomsten': {
     title: 'Leeruitkomsten',
-    description: 'Matrix van leeruitkomsten LU1 t/m LU5 tegen sprint 1 t/m 8, met een link naar het bewijs per cel.',
+    description: 'Matrix van leeruitkomsten LU1 t/m LU5 tegen alle sprints, met een link naar het bewijs per cel.',
   },
   '/over-mij': { title: 'Over mij', description: `${SITE.role}. ${SITE.subheading}` },
   '/404': { title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet of is verplaatst.' },
@@ -41,7 +41,7 @@ export function getPageInfo(path: string): PageInfo {
 
   const sprint = path.match(/^\/sprints\/(\d+)$/);
   if (sprint) {
-    const s = getSprint(Number(sprint[1]));
+    const s = getVisibleSprint(Number(sprint[1]));
     if (s) {
       const result = firstSentence(s.summary);
       return {

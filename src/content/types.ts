@@ -57,6 +57,14 @@ export interface SprintFeedback {
   from: string;
   comment: string;
   action: string;
+  /**
+   * Comment split per learning outcome. Every text is an exact substring of `comment`.
+   * Required for teacher feedback: only parts of outcomes that are assessed as voldoende are shown.
+   * A part without outcome is not about a specific outcome and is not shown.
+   */
+  parts?: { outcome?: LearningOutcomeId; text: string }[];
+  /** Outcome the action belongs to; the action is hidden when that outcome is not achieved in the sprint. */
+  actionOutcome?: LearningOutcomeId;
 }
 
 export interface SprintReflection {

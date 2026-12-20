@@ -19,7 +19,13 @@ const PRIVATE_REPOS = [
   'github.com/Bjornmocking/bjorn-dashboard',
   'github.com/Bjornmocking/potje-padel',
 ];
-const FORBIDDEN = ['[AANVULLEN', 'AANVULLEN:', 'Justlease'];
+// 'nog niet op niveau' is a teacher quote about an outcome that was not achieved; it is filtered at display time.
+// A hidden sprint (without stories) must not leave a page, a link or a chat context block behind.
+const FORBIDDEN = ['[AANVULLEN', 'AANVULLEN:', 'Justlease', 'nog niet op niveau', 'sprints/8', 'Sprint 8 ('];
+if (existsSync('build/client/sprints/8')) {
+  console.error('postbuild: build/client/sprints/8 exists; a sprint without stories must stay hidden');
+  process.exit(1);
+}
 
 // The removed practice app must not show up anywhere, except in the sprint 1 story that describes it.
 // HTML: that story is rendered as <article id="s1-story-2">, which is cut out before scanning.

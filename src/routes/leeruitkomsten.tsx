@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import {
   ABOVE_LEVEL_MINIMUM,
   LEARNING_OUTCOMES,
-  SPRINTS,
+  visibleSprints,
   getOutcomeProgress,
   getTotalAchieved,
 } from '../content/index';
@@ -79,7 +79,7 @@ export default function Leeruitkomsten() {
                 <th scope="col" className="sticky left-0 z-10 w-32 bg-bg px-3 py-3 text-left text-label font-medium uppercase text-subtle">
                   Leeruitkomst
                 </th>
-                {SPRINTS.map((s) => (
+                {visibleSprints().map((s) => (
                   <th key={s.number} scope="col" className="px-1 py-3 text-center font-medium">
                     <Link to={`/sprints/${s.number}`} viewTransition className="inline-flex min-h-11 min-w-9 items-center justify-center text-accent">
                       <span aria-hidden="true">S{s.number}</span>
@@ -96,7 +96,7 @@ export default function Leeruitkomsten() {
                     <span className="block font-semibold text-text">{lo.id}</span>
                     <span className="block text-label text-subtle">{lo.title}</span>
                   </th>
-                  {SPRINTS.map((s) => {
+                  {visibleSprints().map((s) => {
                     const href = `/sprints/${s.number}#lu-${lo.id}`;
                     let cell: React.ReactNode;
                     if (s.demonstratedOutcomes.includes(lo.id)) {

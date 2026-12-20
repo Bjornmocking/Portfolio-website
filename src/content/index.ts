@@ -1,7 +1,7 @@
 import { LEARNING_OUTCOMES, REQUIRED_COUNTS, ABOVE_LEVEL_MINIMUM } from './outcomes';
 import { SPRINTS } from './sprints';
 import { PROJECTS } from './projects';
-import type { EvidenceLink, LearningOutcomeId, Project, Sprint, Story } from './types';
+import type { EvidenceLink, LearningOutcomeId, Project, Sprint, SprintFeedback, Story } from './types';
 
 export * from './types';
 export * from './outcomes';
@@ -32,9 +32,16 @@ export const getOutcome = (id: LearningOutcomeId) => LEARNING_OUTCOMES.find((lo)
 /** A sprint counts as started once it has stories. */
 export const hasContent = (sprint: Sprint): boolean => sprint.stories.length > 0;
 
+/** Sprints that are shown on the site: only those with at least one story. */
+export const visibleSprints = (): Sprint[] => SPRINTS.filter(hasContent);
+
+/** A sprint by number, or undefined when it does not exist or is still hidden. */
+export const getVisibleSprint = (number: number): Sprint | undefined =>
+  visibleSprints().find((s) => s.number === number);
+
 /** The latest sprints that have content, newest first. */
 export const getLatestSprints = (count: number): Sprint[] =>
-  SPRINTS.filter(hasContent)
+  visibleSprints()
     .sort((a, b) => b.number - a.number)
     .slice(0, count);
 
@@ -110,7 +117,7 @@ export const getProjectsOfSprint = (sprintNumber: number): Project[] =>
 export const getAllPaths = (): string[] => [
   '/',
   '/sprints',
-  ...SPRINTS.map((s) => `/sprints/${s.number}`),
+  ...visibleSprints().map((s) => `/sprints/${s.number}`),
   '/projecten',
   ...PROJECTS.map((p) => `/projecten/${p.slug}`),
   '/leeruitkomsten',
@@ -119,3 +126,19 @@ export const getAllPaths = (): string[] => [
 
 /** Sprint title without the "Sprint N: " prefix (the number is shown separately). */
 export const sprintShortTitle = (sprint: Sprint): string => sprint.title.replace(/^Sprint \d+:\s*/, '');
+
+const isTeacher = (f: SprintFeedback): boolean => f.from.startsWith('Docent (Gert)');
+
+/**
+ * Feedback as shown on the site and in the chatbot context. Data stays complete; this filters at display time.
+ * Teacher feedback keeps only the parts about outcomes assessed as voldoende in this sprint.
+ * Other feedback (for example from a client) is shown as is.
+ */
+export const visibleFeedback = (sprint: Sprint): SprintFeedback[] =>
+  (sprint.feedback ?? []).flatMap((f) => {
+    if (!isTeacher(f)) return [f];
+    const parts = (f.parts ?? []).filter((p) => p.outcome && sprint.demonstratedOutcomes.includes(p.outcome));
+    if (parts.length === 0) return [];
+    const hideAction = !!f.actionOutcome && !sprint.demonstratedOutcomes.includes(f.actionOutcome);
+    return [{ ...f, comment: parts.map((p) => p.text).join(' '), action: hideAction ? '' : f.action }];
+  });
