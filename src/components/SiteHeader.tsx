@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router';
 import { Menu, Search, X } from 'lucide-react';
 import { SITE } from '../content/index';
@@ -165,7 +166,8 @@ export function SiteHeader() {
           </button>
         </div>
       </Container>
-      {open && <MobileMenu onClose={close} />}
+      {/* Portal: the header's backdrop-filter would otherwise trap position:fixed inside the header. */}
+      {open && createPortal(<MobileMenu onClose={close} />, document.body)}
     </header>
   );
 }
