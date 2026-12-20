@@ -9,7 +9,7 @@ import { pageMeta } from '../lib/meta';
 const project = getProject('dagboekje')!;
 const evidence = getProjectEvidence(project);
 const liveApp = evidence.find((l) => l.type === 'app');
-const sourceCode = evidence.find((l) => l.type === 'code');
+const sourceCode = evidence.find((l) => l.type === 'code' && !l.private);
 const sprints = [1, 2].flatMap((n) => {
   const sprint = getSprint(n);
   return sprint ? [sprint] : [];

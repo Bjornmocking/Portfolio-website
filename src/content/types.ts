@@ -46,6 +46,8 @@ export interface EvidenceLink {
   id: string;
   title: string;
   url: string;
+  /** Private repository: the url stays in the data but is never rendered as a link. */
+  private?: boolean;
   type: EvidenceType;
   description?: string;
 }
@@ -81,8 +83,8 @@ export interface Sprint {
   adjustment?: { title: string; text: string; outcomes?: LearningOutcomeId[] };
   /** Korte feitelijke toelichting bij de beoordeling van deze sprint. */
   assessmentNote?: string;
-  /** Missing information per outcome, rendered as an [AANVULLEN: ...] placeholder. */
-  outcomePlaceholders?: Partial<Record<LearningOutcomeId, string>>;
+  /** Optional result text; empty or placeholder values are not rendered (see isFilled). */
+  result?: string;
   outcomeNotes?: Partial<Record<LearningOutcomeId, string>>;
   feedback?: SprintFeedback[];
   reflection?: SprintReflection;
@@ -105,8 +107,10 @@ export interface Project {
   stories: Reference[];
   /** Evidence links belonging to this project (ids of sprint evidence links). */
   evidenceIds: string[];
-  /** Missing project info, rendered as [AANVULLEN: ...] placeholders. */
-  placeholders?: string[];
+  /** Result of the project; not rendered while empty (see isFilled). */
+  result?: string;
+  /** Reflection on the project; not rendered while empty (see isFilled). */
+  reflection?: string;
 }
 
 export interface SiteInfo {
@@ -120,5 +124,6 @@ export interface SiteInfo {
   heroText: string;
   bio: string;
   productionUrl: string;
+  /** Empty or placeholder values are not rendered (see isFilled). */
   contact: { linkedin: string; email: string };
 }

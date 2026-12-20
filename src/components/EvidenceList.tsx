@@ -12,7 +12,14 @@ const TYPE_LABELS: Record<EvidenceType, string> = {
 export function EvidenceList({ links }: { links: EvidenceLink[] }) {
   return (
     <ul className="dim-list divide-y divide-border border-y border-border">
-      {links.map((link) => (
+      {links.map((link) =>
+        link.private ? (
+          <li key={link.id} className="py-4">
+            <span className="block text-label font-medium uppercase text-subtle">{TYPE_LABELS[link.type]}</span>
+            <span className="mt-1 block font-medium text-text">{link.title}</span>
+            <span className="mt-1 block text-small text-muted">Privé repository, op aanvraag</span>
+          </li>
+        ) : (
         <li key={link.id}>
           <a
             href={link.url}
@@ -33,7 +40,8 @@ export function EvidenceList({ links }: { links: EvidenceLink[] }) {
             <span className="sr-only">(opent in nieuw tabblad)</span>
           </a>
         </li>
-      ))}
+        ),
+      )}
     </ul>
   );
 }

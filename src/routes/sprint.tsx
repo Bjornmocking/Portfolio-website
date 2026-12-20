@@ -6,6 +6,7 @@ import {
   getProjectsOfSprint,
   getSprint,
   hasContent,
+  isFilled,
   sprintShortTitle,
 } from '../content/index';
 import type { LearningOutcomeId, Sprint as SprintData } from '../content/index';
@@ -14,7 +15,6 @@ import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
 import { StoryBlock } from '../components/StoryBlock';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
-import { Placeholder } from '../components/ui/Placeholder';
 import { PrevNext } from '../components/ui/PrevNext';
 import { Tag } from '../components/ui/Tag';
 import type { TagVariant } from '../components/ui/Tag';
@@ -61,10 +61,11 @@ export default function SprintPage({ params }: Route.ComponentProps) {
   const outcomeRows = LEARNING_OUTCOMES.flatMap((lo) => {
     const status = statusOf(sprint, lo.id);
     const note = sprint.outcomeNotes?.[lo.id];
-    const gap = sprint.outcomePlaceholders?.[lo.id];
-    return status || note || gap ? [{ lo, status, note, gap }] : [];
+    return status || isFilled(note) ? [{ lo, status, note: isFilled(note) ? note : undefined }] : [];
   });
   const feedback = sprint.feedback ?? [];
+  const reflection = sprint.reflection;
+  const hasReflection = !!reflection && REFLECTION_LABELS.some(([key]) => isFilled(reflection[key]));
 
   const toc: TocItem[] = [
     { id: 'doel', label: 'Doel' },
@@ -74,7 +75,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
     ...(outcomeRows.length > 0 ? [{ id: 'leeruitkomsten', label: 'Leeruitkomsten' }] : []),
     ...(feedback.length > 0 ? [{ id: 'feedback', label: 'Feedback' }] : []),
     ...(sprint.adjustment ? [{ id: 'bijgestuurd', label: 'Bijgestuurd' }] : []),
-    { id: 'wat-ik-leerde', label: 'Wat ik leerde' },
+    ...(hasReflection ? [{ id: 'wat-ik-leerde', label: 'Wat ik leerde' }] : []),
   ];
 
   return (
@@ -109,6 +110,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
         <CaseSection id="resultaat" title="Resultaat">
           <div className="space-y-4">
             <Paragraphs text={sprint.summary} />
+            {isFilled(sprint.result) && <Paragraphs text={sprint.result} />}
             {sprint.assessmentNote && (
               <p className="max-w-prose border-l-2 border-accent/40 pl-4 text-text">{sprint.assessmentNote}</p>
             )}
@@ -124,7 +126,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
         {outcomeRows.length > 0 && (
           <CaseSection id="leeruitkomsten" title="Leeruitkomsten">
             <ul className="space-y-10">
-              {outcomeRows.map(({ lo, status, note, gap }) => (
+              {outcomeRows.map(({ lo, status, note }) => (
                 <li key={lo.id} id={`lu-${lo.id}`} className="scroll-mt-24">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                     <Tag id={lo.id} variant={(status ?? 'neutral') as TagVariant} statusLabel={false} />
@@ -132,11 +134,6 @@ export default function SprintPage({ params }: Route.ComponentProps) {
                     {status && <span className="text-small text-subtle">{STATUS_LABELS[status]}</span>}
                   </p>
                   {note && <Paragraphs text={note} className="mt-3" />}
-                  {gap && (
-                    <p className="mt-3">
-                      <Placeholder>{gap}</Placeholder>
-                    </p>
-                  )}
                 </li>
               ))}
             </ul>
@@ -181,20 +178,18 @@ export default function SprintPage({ params }: Route.ComponentProps) {
           </CaseSection>
         )}
 
-        <CaseSection id="wat-ik-leerde" title="Wat ik leerde">
-          {sprint.reflection ? (
+        {reflection && hasReflection && (
+          <CaseSection id="wat-ik-leerde" title="Wat ik leerde">
             <dl className="max-w-prose space-y-6">
-              {REFLECTION_LABELS.map(([key, label]) => (
+              {REFLECTION_LABELS.filter(([key]) => isFilled(reflection[key])).map(([key, label]) => (
                 <div key={key}>
                   <dt className="text-label font-medium uppercase text-subtle">{label}</dt>
-                  <dd className="mt-1 text-muted">{sprint.reflection![key]}</dd>
+                  <dd className="mt-1 text-muted">{reflection[key]}</dd>
                 </div>
               ))}
             </dl>
-          ) : (
-            <Placeholder>{`[AANVULLEN: reflectie van sprint ${sprint.number}]`}</Placeholder>
-          )}
-        </CaseSection>
+          </CaseSection>
+        )}
 
         <PrevNext
           prev={prev && { to: `/sprints/${prev.number}`, label: `Sprint ${prev.number}: ${sprintShortTitle(prev)}` }}

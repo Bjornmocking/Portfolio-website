@@ -8,14 +8,14 @@ import {
   getProjectOutcomes,
   getProjectSprints,
   getProjectStories,
+  isFilled,
   sprintShortTitle,
 } from '../content/index';
-import { CaseHeader, CaseLayout, CaseSection } from '../components/CaseStudy';
+import { CaseHeader, CaseLayout, CaseSection, Paragraphs } from '../components/CaseStudy';
 import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
 import { StoryBlock } from '../components/StoryBlock';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
-import { Placeholder } from '../components/ui/Placeholder';
 import { PrevNext } from '../components/ui/PrevNext';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
@@ -44,10 +44,10 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   const toc: TocItem[] = [
     { id: 'doel', label: 'Doel' },
     { id: 'wat-ik-deed', label: 'Wat ik deed' },
-    { id: 'resultaat', label: 'Resultaat' },
+    ...(isFilled(project.result) ? [{ id: 'resultaat', label: 'Resultaat' }] : []),
     ...(evidence.length > 0 ? [{ id: 'bewijsstukken', label: 'Bewijsstukken' }] : []),
     ...(outcomes.length > 0 ? [{ id: 'leeruitkomsten', label: 'Leeruitkomsten' }] : []),
-    { id: 'wat-ik-leerde', label: 'Wat ik leerde' },
+    ...(isFilled(project.reflection) ? [{ id: 'wat-ik-leerde', label: 'Wat ik leerde' }] : []),
   ];
 
   return (
@@ -78,14 +78,11 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
           </div>
         </CaseSection>
 
-        <CaseSection id="resultaat" title="Resultaat">
-          <Placeholder>{`[AANVULLEN: resultaat van ${project.title}]`}</Placeholder>
-          {project.placeholders?.map((text) => (
-            <p key={text} className="mt-3">
-              <Placeholder>{text}</Placeholder>
-            </p>
-          ))}
-        </CaseSection>
+        {isFilled(project.result) && (
+          <CaseSection id="resultaat" title="Resultaat">
+            <Paragraphs text={project.result} />
+          </CaseSection>
+        )}
 
         {evidence.length > 0 && (
           <CaseSection id="bewijsstukken" title="Bewijsstukken">
@@ -111,21 +108,23 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
           </CaseSection>
         )}
 
-        <CaseSection id="wat-ik-leerde" title="Wat ik leerde">
-          <Placeholder>{`[AANVULLEN: reflectie op ${project.title}]`}</Placeholder>
-          <p className="mt-4 max-w-prose text-small text-muted">
-            De reflecties per sprint staan op de sprintpagina's:{' '}
-            {sprints.map((n, i) => (
-              <span key={n}>
-                {i > 0 && ', '}
-                <Link to={`/sprints/${n}#wat-ik-leerde`} viewTransition className="text-accent underline underline-offset-4">
-                  Sprint {n}
-                </Link>
-              </span>
-            ))}
-            .
-          </p>
-        </CaseSection>
+        {isFilled(project.reflection) && (
+          <CaseSection id="wat-ik-leerde" title="Wat ik leerde">
+            <Paragraphs text={project.reflection} />
+            <p className="mt-4 max-w-prose text-small text-muted">
+              De reflecties per sprint staan op de sprintpagina's:{' '}
+              {sprints.map((n, i) => (
+                <span key={n}>
+                  {i > 0 && ', '}
+                  <Link to={`/sprints/${n}#wat-ik-leerde`} viewTransition className="text-accent underline underline-offset-4">
+                    Sprint {n}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+          </CaseSection>
+        )}
 
         <PrevNext
           prev={prev && { to: `/projecten/${prev.slug}`, label: prev.title }}

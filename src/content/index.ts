@@ -9,6 +9,10 @@ export * from './sprints';
 export * from './projects';
 export * from './site';
 
+/** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
+export const isFilled = (value: string | null | undefined): value is string =>
+  typeof value === 'string' && value.trim() !== '' && !value.includes('[AANVULLEN');
+
 export const OUTCOME_IDS: LearningOutcomeId[] = LEARNING_OUTCOMES.map((lo) => lo.id);
 
 export const getSprint = (number: number): Sprint | undefined =>

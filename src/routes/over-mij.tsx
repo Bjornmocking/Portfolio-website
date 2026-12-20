@@ -1,25 +1,10 @@
 import profilePhoto from '../assets/linkedin-profielfoto.jpg';
-import { SITE, isPlaceholder } from '../content/index';
-import { MaybePlaceholder } from '../components/ui/Placeholder';
+import { SITE, isFilled } from '../content/index';
 import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { pageMeta } from '../lib/meta';
 
 export const meta = () => pageMeta('/over-mij');
-
-/** A contact value: a link once it is real, otherwise the placeholder. */
-function ContactValue({ value, href, label }: { value: string; href: string; label: string }) {
-  if (isPlaceholder(value)) return <MaybePlaceholder value={value} />;
-  return (
-    <a
-      href={href}
-      className="text-accent transition-colors duration-150 hover:text-accent-hover"
-      {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-    >
-      {label}
-    </a>
-  );
-}
 
 export default function OverMij() {
   return (
@@ -54,18 +39,35 @@ export default function OverMij() {
         <div id="contact" className="scroll-mt-28">
           <SectionHeading as="h2" title="Contact" />
           <dl className="divide-y divide-border border-y border-border">
-            <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
-              <dt className="text-small text-subtle">LinkedIn</dt>
-              <dd>
-                <ContactValue value={SITE.contact.linkedin} href={SITE.contact.linkedin} label="Mijn LinkedIn-profiel" />
-              </dd>
-            </div>
-            <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
-              <dt className="text-small text-subtle">E-mail</dt>
-              <dd>
-                <ContactValue value={SITE.contact.email} href={`mailto:${SITE.contact.email}`} label={SITE.contact.email} />
-              </dd>
-            </div>
+            {isFilled(SITE.contact.linkedin) && (
+              <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="text-small text-subtle">LinkedIn</dt>
+                <dd>
+                  <a
+                    href={SITE.contact.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn-profiel van Bjorn Mocking"
+                    className="text-accent transition-colors duration-150 hover:text-accent-hover"
+                  >
+                    Mijn LinkedIn-profiel
+                  </a>
+                </dd>
+              </div>
+            )}
+            {isFilled(SITE.contact.email) && (
+              <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="text-small text-subtle">E-mail</dt>
+                <dd>
+                  <a
+                    href={`mailto:${SITE.contact.email}`}
+                    className="text-accent transition-colors duration-150 hover:text-accent-hover"
+                  >
+                    {SITE.contact.email}
+                  </a>
+                </dd>
+              </div>
+            )}
           </dl>
         </div>
       </Reveal>

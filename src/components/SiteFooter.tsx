@@ -1,7 +1,6 @@
 import { Link } from 'react-router';
-import { SITE, isPlaceholder } from '../content/index';
+import { SITE, isFilled } from '../content/index';
 import { Container } from './ui/Container';
-import { MaybePlaceholder } from './ui/Placeholder';
 import { NAV_ITEMS } from './SiteHeader';
 
 export function SiteFooter() {
@@ -12,19 +11,27 @@ export function SiteFooter() {
           <p className="font-semibold text-text">{SITE.name}</p>
           <p className="mt-1 text-small text-muted">{SITE.minorTitle}</p>
           <ul className="mt-4 space-y-1 text-small text-muted">
-            <li>
-              E-mail: <MaybePlaceholder value={SITE.contact.email} />
-            </li>
-            <li>
-              LinkedIn:{' '}
-              {isPlaceholder(SITE.contact.linkedin) ? (
-                <MaybePlaceholder value={SITE.contact.linkedin} />
-              ) : (
-                <a href={SITE.contact.linkedin} className="text-accent hover:text-accent-hover" target="_blank" rel="noopener noreferrer">
+            {isFilled(SITE.contact.email) && (
+              <li>
+                E-mail:{' '}
+                <a href={`mailto:${SITE.contact.email}`} className="text-accent hover:text-accent-hover">
+                  {SITE.contact.email}
+                </a>
+              </li>
+            )}
+            {isFilled(SITE.contact.linkedin) && (
+              <li>
+                <a
+                  href={SITE.contact.linkedin}
+                  className="text-accent hover:text-accent-hover"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn-profiel van Bjorn Mocking"
+                >
                   LinkedIn
                 </a>
-              )}
-            </li>
+              </li>
+            )}
           </ul>
         </div>
         <nav aria-label="Voettekst">

@@ -20,18 +20,26 @@ export const PROJECTS: Project[] = [
       { sprint: 7, story: 's7-story-3' },
     ],
     evidenceIds: ['s5-ev-3', 's6-ev-1', 's6-ev-4', 's7-ev-1', 's7-ev-2'],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
   {
     slug: 'justlease-klantchatbot',
-    title: 'Justlease klantchatbot',
+    title: 'JustLease klantchatbot',
     description: 'Een chatbot die vragen over private lease beantwoordt, direct met bron.',
     featured: true,
     stories: [{ sprint: 3, story: 's3-story-1' }],
     evidenceIds: ['s3-ev-1', 's3-ev-2'],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
   {
     slug: 'justlease-onboarding-assistent',
-    title: 'Justlease onboarding-assistent',
+    title: 'JustLease onboarding-assistent',
     description:
       'Een plek voor nieuwe salesmedewerkers om vragen te stellen over voorwaarden, verzekeringen, de kredietcheck en het verkoopgesprek.',
     featured: false,
@@ -40,6 +48,10 @@ export const PROJECTS: Project[] = [
       { sprint: 3, story: 's3-story-2' },
     ],
     evidenceIds: ['s2-ev-1', 's2-ev-2', 's3-ev-3', 's3-ev-4'],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
   {
     slug: 'potje-padel',
@@ -49,6 +61,10 @@ export const PROJECTS: Project[] = [
     featured: true,
     stories: [{ sprint: 4, story: 's4-story-3' }],
     evidenceIds: ['s4-ev-4', 's4-ev-5', 's4-ev-6'],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
   {
     slug: 'persoonlijk-dashboard',
@@ -61,6 +77,10 @@ export const PROJECTS: Project[] = [
       { sprint: 5, story: 's5-story-3' },
     ],
     evidenceIds: ['s4-ev-2', 's4-ev-3', 's5-ev-4', 's5-ev-5'],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
   {
     slug: 'dagboekje',
@@ -70,6 +90,10 @@ export const PROJECTS: Project[] = [
     featured: false,
     stories: [{ sprint: 1, story: 's1-story-2' }],
     evidenceIds: ['s1-ev-1', 's1-ev-2'],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
   {
     slug: 'portfolio-website',
@@ -82,6 +106,10 @@ export const PROJECTS: Project[] = [
       { sprint: 2, story: 's2-story-5' },
     ],
     evidenceIds: ['s1-ev-3', 's1-ev-4', 's2-ev-3', 's2-ev-4'],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
   {
     slug: 'rag-kloon',
@@ -92,5 +120,9 @@ export const PROJECTS: Project[] = [
     stories: [{ sprint: 4, story: 's4-story-4' }],
     // The clone is not online, so there is no link (stated in the story itself).
     evidenceIds: [],
+    // TODO(owner): fill in the result of this project. Shows a "Resultaat" section once filled.
+    result: '',
+    // TODO(owner): fill in your reflection on this project. Shows "Wat ik leerde" once filled.
+    reflection: '',
   },
 ];

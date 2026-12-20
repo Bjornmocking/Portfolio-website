@@ -15,7 +15,7 @@ export const SPRINTS: Sprint[] = [
         type: 'research',
         title: 'AI-impact op een B2C-salesrol onderzoeken',
         summary:
-          'Als commercieel medewerker in B2C-sales, wil ik onderzoeken hoe AI het werk van salesmedewerkers verandert, zodat ik weet welke AI- en digitale vaardigheden ik nodig heb voor mijn toekomstig beroep. Onderzoek gedaan met Perplexity naar AI-impact op klantcontact en leadopvolging, en vertaald naar mijn eigen rol bij Justlease (klanten zonder rijdende auto of met een aflopend contract).',
+          'Als commercieel medewerker in B2C-sales, wil ik onderzoeken hoe AI het werk van salesmedewerkers verandert, zodat ik weet welke AI- en digitale vaardigheden ik nodig heb voor mijn toekomstig beroep. Onderzoek gedaan met Perplexity naar AI-impact op klantcontact en leadopvolging, en vertaald naar mijn eigen rol bij JustLease (klanten zonder rijdende auto of met een aflopend contract).',
       },
       {
         id: 's1-story-2',
@@ -51,6 +51,7 @@ export const SPRINTS: Sprint[] = [
         id: 's1-ev-2',
         title: 'GitHub: Dagboek',
         url: 'https://github.com/Bjornmocking/Dagboek.git',
+        private: true,
         type: 'code',
         description: 'Broncode van het dagboekje.',
       },
@@ -80,7 +81,7 @@ export const SPRINTS: Sprint[] = [
       },
     ],
     outcomeNotes: {
-      LU1: 'Onderzoek gedaan naar AI-impact op B2C-sales via Perplexity en rondgevraagd bij collega\'s (door Gert gewaardeerd), maar nog geen concreet bewijsstuk of toepassing binnen Justlease. Door Gert beoordeeld als nog niet op niveau. Actie: in sprint 2 een afgerond bewijsstuk maken voor deze leeruitkomst.',
+      LU1: 'Onderzoek gedaan naar AI-impact op B2C-sales via Perplexity en rondgevraagd bij collega\'s (door Gert gewaardeerd), maar nog geen concreet bewijsstuk of toepassing binnen JustLease. Door Gert beoordeeld als nog niet op niveau. Actie: in sprint 2 een afgerond bewijsstuk maken voor deze leeruitkomst.',
       LU2: 'Nog niet aan toegekomen deze sprint. De praktijkoplossing (onboarding-assistent) staat gepland voor sprint 2.',
       LU3: 'Nog niet aan toegekomen deze sprint.',
       LU4: 'Meerdere AI-tools en platforms leren gebruiken: Perplexity, Google AI Studio, GitHub, Vercel, Node.js, VS Code, GitHub Copilot. Twee werkende applicaties gebouwd en live gepubliceerd, inclusief het oplossen van een productiefout (API-structuur) en een verkeerd ingestelde API-key. Op 16-09 ook de live chatbot-integratie gedebugd: ontdekt dat een losse Express-server niet draait op Vercel (moest een serverless function worden onder /api), de Gemini API-key correct ingesteld via environment variables in plaats van de gedeelde demo-key uit de collegeslides, en met de browser Network-tab een prestatieprobleem opgespoord waarbij de chatbot 30+ seconden nodig had door een te trage retry-strategie. Opgelost door een harde timeout en minder pogingen toe te voegen.',
@@ -99,27 +100,27 @@ export const SPRINTS: Sprint[] = [
     number: 2,
     title: 'Sprint 2: De eerste praktijkoplossing',
     period: 'Week 3 – Week 4',
-    theme: 'LU1 afmaken met een concreet bewijsstuk, en de onboarding-assistent voor Justlease daadwerkelijk bouwen.',
+    theme: 'LU1 afmaken met een concreet bewijsstuk, en de onboarding-assistent voor JustLease daadwerkelijk bouwen.',
     summary:
-      'In deze sprint heb ik mijn onderzoek naar AI-impact afgerond tot een concreet eindproduct, en mijn eerste echte praktijkoplossing gebouwd: een onboarding-assistent voor nieuwe salesmedewerkers bij Justlease. Omdat toestemming voor interne documenten nog loopt, draait die op openbare documenten van justlease.nl. Daarnaast voor het eerst gewerkt met een database (Supabase), Claude Code en Make.com.',
+      'In deze sprint heb ik mijn onderzoek naar AI-impact afgerond tot een concreet eindproduct, en mijn eerste echte praktijkoplossing gebouwd: een onboarding-assistent voor nieuwe salesmedewerkers bij JustLease. Omdat toestemming voor interne documenten nog loopt, draait die op openbare documenten van justlease.nl. Daarnaast voor het eerst gewerkt met een database (Supabase), Claude Code en Make.com.',
     stories: [
       {
         id: 's2-story-1',
         type: 'research',
-        title: 'AI-impact op mijn beroepspraktijk: B2C-sales bij Justlease',
+        title: 'AI-impact op mijn beroepspraktijk: B2C-sales bij JustLease',
         summary:
           'Als toekomstig commercieel professional in B2C-sales onderzocht ik hoe AI mijn vakgebied verandert. Hoofdbevinding: AI verschuift het werk van B2C-salesmedewerkers van veel handmatig contact naar sneller, relevanter en datagedreven klantcontact.',
         details:
-          'Als toekomstig commercieel professional in B2C-sales onderzocht ik hoe AI mijn vakgebied verandert. Ik combineerde deskresearch (Perplexity) met gesprekken met collega\'s bij Justlease, om te toetsen of de trends die ik online vond ook herkenbaar zijn in de dagelijkse praktijk.\n\nHoofdbevinding: AI verschuift het werk van B2C-salesmedewerkers van veel handmatig contact naar sneller, relevanter en datagedreven klantcontact. AI neemt de eerste selectie en een deel van de opvolging over, waardoor medewerkers zich meer kunnen richten op advies, vertrouwen, uitzonderingen en het daadwerkelijk sluiten van de verkoop.\n\nTwee gebieden waar AI het werk verandert:\n\nKlantcontact:\n- Chatbots die veelgestelde vragen beantwoorden en contactgegevens verzamelen, ook buiten kantooruren\n- Personalisatie op basis van klikgedrag en eerdere aankopen\n- Gespreksassistentie: relevante klantinformatie tonen tijdens een gesprek, plus automatische samenvattingen achteraf\n- Sentiment- en intentieanalyse: signaleren of een klant informatie zoekt, koopintentie heeft, twijfelt of ontevreden is\n- Slimme doorverwijzing: eenvoudige vragen bij de bot, complexe of emotionele gesprekken naar een medewerker\n\nLeadopvolging:\n- Leads rangschikken op koopkans (websitebezoek, formuliergedrag, eerdere interactie)\n- Automatisch een eerste reactie sturen zodat een klant niet hoeft te wachten\n- AI bepaalt het beste opvolgmoment\n- Berichten (mail, sms, chat) worden aangepast op productinteresse\n- Automatisering stopt of escaleert bij een reactie, klacht of duidelijke koopintentie\n\nVoorheen vs. steeds vaker met AI:\n- Voorheen alle leads gelijk opvolgen, steeds vaker met AI eerst de kansrijkste leads\n- Voorheen zelf standaardmails schrijven, steeds vaker met AI-concepten controleren en aanpassen\n- Voorheen handmatig informatie opzoeken, steeds vaker met AI verschijnt context automatisch tijdens het gesprek\n\nDe kernvaardigheid verschuift van "alleen overtuigen" naar "AI goed aansturen, de output beoordelen, en menselijk contact op het juiste moment inzetten."\n\nRisico\'s en beperkingen: Een foutieve leadscore kan kansrijke klanten onterecht laag prioriteren. Dit is voor mijn eigen werk bij Justlease extra relevant: ik werk met twee scherp afgebakende klantfases (klanten zonder rijdende auto, en klanten met een aflopend contract). Een verkeerd ingesteld model zou iemand in de overgang tussen die fases kunnen missen, met een gemiste lead als gevolg. AI-opvolging moet dus altijd gecontroleerd blijven, niet blind vertrouwd.\n\nGetoetst in de praktijk: Naast deskresearch heb ik dit getoetst bij collega\'s bij Justlease. Hun ervaringen bevestigden de trends uit mijn onderzoek en gaven extra praktijkcontext bij hoe leadopvolging en klantcontact er nu al uitzien.\n\nWelke AI- en digitale vaardigheden heb ik hierdoor nodig? Op basis van deze analyse zie ik voor mezelf drie vaardigheden die ik moet ontwikkelen om hierop voorbereid te zijn:\n1. AI-output kritisch beoordelen: niet blind vertrouwen op een leadscore of een AI-gegenereerde conceptmail, maar leren herkennen wanneer die fout kan zitten (bijvoorbeeld bij klanten die net overgaan tussen mijn twee klantfases).\n2. AI-tools effectief aansturen: weten hoe ik een AI-systeem goede input geef en hoe ik zelf beoordeel of de output klopt, in plaats van AI als black box te gebruiken.\n3. Herkennen wanneer een mens nodig is: AI neemt het standaardwerk over, maar ik moet blijven herkennen wanneer een klant advies, vertrouwen of maatwerk nodig heeft dat AI niet kan bieden.',
+          'Als toekomstig commercieel professional in B2C-sales onderzocht ik hoe AI mijn vakgebied verandert. Ik combineerde deskresearch (Perplexity) met gesprekken met collega\'s bij JustLease, om te toetsen of de trends die ik online vond ook herkenbaar zijn in de dagelijkse praktijk.\n\nHoofdbevinding: AI verschuift het werk van B2C-salesmedewerkers van veel handmatig contact naar sneller, relevanter en datagedreven klantcontact. AI neemt de eerste selectie en een deel van de opvolging over, waardoor medewerkers zich meer kunnen richten op advies, vertrouwen, uitzonderingen en het daadwerkelijk sluiten van de verkoop.\n\nTwee gebieden waar AI het werk verandert:\n\nKlantcontact:\n- Chatbots die veelgestelde vragen beantwoorden en contactgegevens verzamelen, ook buiten kantooruren\n- Personalisatie op basis van klikgedrag en eerdere aankopen\n- Gespreksassistentie: relevante klantinformatie tonen tijdens een gesprek, plus automatische samenvattingen achteraf\n- Sentiment- en intentieanalyse: signaleren of een klant informatie zoekt, koopintentie heeft, twijfelt of ontevreden is\n- Slimme doorverwijzing: eenvoudige vragen bij de bot, complexe of emotionele gesprekken naar een medewerker\n\nLeadopvolging:\n- Leads rangschikken op koopkans (websitebezoek, formuliergedrag, eerdere interactie)\n- Automatisch een eerste reactie sturen zodat een klant niet hoeft te wachten\n- AI bepaalt het beste opvolgmoment\n- Berichten (mail, sms, chat) worden aangepast op productinteresse\n- Automatisering stopt of escaleert bij een reactie, klacht of duidelijke koopintentie\n\nVoorheen vs. steeds vaker met AI:\n- Voorheen alle leads gelijk opvolgen, steeds vaker met AI eerst de kansrijkste leads\n- Voorheen zelf standaardmails schrijven, steeds vaker met AI-concepten controleren en aanpassen\n- Voorheen handmatig informatie opzoeken, steeds vaker met AI verschijnt context automatisch tijdens het gesprek\n\nDe kernvaardigheid verschuift van "alleen overtuigen" naar "AI goed aansturen, de output beoordelen, en menselijk contact op het juiste moment inzetten."\n\nRisico\'s en beperkingen: Een foutieve leadscore kan kansrijke klanten onterecht laag prioriteren. Dit is voor mijn eigen werk bij JustLease extra relevant: ik werk met twee scherp afgebakende klantfases (klanten zonder rijdende auto, en klanten met een aflopend contract). Een verkeerd ingesteld model zou iemand in de overgang tussen die fases kunnen missen, met een gemiste lead als gevolg. AI-opvolging moet dus altijd gecontroleerd blijven, niet blind vertrouwd.\n\nGetoetst in de praktijk: Naast deskresearch heb ik dit getoetst bij collega\'s bij JustLease. Hun ervaringen bevestigden de trends uit mijn onderzoek en gaven extra praktijkcontext bij hoe leadopvolging en klantcontact er nu al uitzien.\n\nWelke AI- en digitale vaardigheden heb ik hierdoor nodig? Op basis van deze analyse zie ik voor mezelf drie vaardigheden die ik moet ontwikkelen om hierop voorbereid te zijn:\n1. AI-output kritisch beoordelen: niet blind vertrouwen op een leadscore of een AI-gegenereerde conceptmail, maar leren herkennen wanneer die fout kan zitten (bijvoorbeeld bij klanten die net overgaan tussen mijn twee klantfases).\n2. AI-tools effectief aansturen: weten hoe ik een AI-systeem goede input geef en hoe ik zelf beoordeel of de output klopt, in plaats van AI als black box te gebruiken.\n3. Herkennen wanneer een mens nodig is: AI neemt het standaardwerk over, maar ik moet blijven herkennen wanneer een klant advies, vertrouwen of maatwerk nodig heeft dat AI niet kan bieden.',
       },
       {
         id: 's2-story-2',
         type: 'user',
-        title: 'Onboarding-assistent voor nieuwe salesmedewerkers bij Justlease',
+        title: 'Onboarding-assistent voor nieuwe salesmedewerkers bij JustLease',
         summary:
-          'Als nieuwe salesmedewerker bij Justlease, wil ik op één plek vragen kunnen stellen over voorwaarden, verzekeringen, de kredietcheck en het verkoopgesprek, zodat ik sneller zelfstandig klanten te woord kan staan zonder steeds een senior te hoeven storen.',
+          'Als nieuwe salesmedewerker bij JustLease, wil ik op één plek vragen kunnen stellen over voorwaarden, verzekeringen, de kredietcheck en het verkoopgesprek, zodat ik sneller zelfstandig klanten te woord kan staan zonder steeds een senior te hoeven storen.',
         details:
-          'Het probleem: op de salesafdeling werken veel studenten en stagiairs die snel wisselen. Nieuwe collega\'s leren door mee te luisteren en vragen te stellen aan een senior. Elke vraag kost dan twee mensen tijd, en nieuwe mensen stellen liever geen domme vragen. Er is al een draaiboek, maar niemand bladert daarin tijdens een gesprek.\n\nWat ik heb gebouwd: een eigen webapp, gebouwd met Claude Code en live gezet op Vercel, met vier onderdelen:\n- Een AI-assistent die vragen beantwoordt op basis van de documenten. Bij elk antwoord toont hij de bron met versiedatum en pagina, hij onthoudt het gesprek zodat vervolgvragen werken, en hij zegt eerlijk "dat weet ik niet" als iets niet in de documenten staat. Een fout antwoord kan gemeld worden.\n- Een verkoopdraaiboek: wie doet wat in fase 1 (nog geen rijdende auto) en fase 2 (rijdende auto) tussen sales, financiële afdeling en klantenservice, plus servicepakketten, gespreksargumenten en eerlijke nadelen.\n- Een kennisquiz als eindtoets: 20 vragen zoals klanten ze aan de telefoon stellen, geslaagd bij maximaal 3 fouten.\n- Achtergrond over Justlease.\nVragen waar de assistent geen antwoord op wist, worden opgeslagen in een database (Supabase), zodat ik weet wat er nog in de kennisbank ontbreekt.\n\nWat het verandert: inwerken verschuift van "meeluisteren en een senior storen" naar "eerst zelf opzoeken, met bron, en pas daarna escaleren". Het meeluisteren blijft nodig voor toon en timing; de assistent is voor de feitenvragen tussendoor.\n\nVerantwoord gebouwd: Justlease hoort bij Arval en BNP Paribas, waar AI gevoelig ligt. Ik heb eerst mijn leidinggevende gevraagd welke informatie ik mag gebruiken. Tot er akkoord is, gebruik ik alleen openbare documenten, zonder klant- of persoonsgegevens. De site is gemarkeerd als studentenproject en afgeschermd voor zoekmachines.',
+          'Het probleem: op de salesafdeling werken veel studenten en stagiairs die snel wisselen. Nieuwe collega\'s leren door mee te luisteren en vragen te stellen aan een senior. Elke vraag kost dan twee mensen tijd, en nieuwe mensen stellen liever geen domme vragen. Er is al een draaiboek, maar niemand bladert daarin tijdens een gesprek.\n\nWat ik heb gebouwd: een eigen webapp, gebouwd met Claude Code en live gezet op Vercel, met vier onderdelen:\n- Een AI-assistent die vragen beantwoordt op basis van de documenten. Bij elk antwoord toont hij de bron met versiedatum en pagina, hij onthoudt het gesprek zodat vervolgvragen werken, en hij zegt eerlijk "dat weet ik niet" als iets niet in de documenten staat. Een fout antwoord kan gemeld worden.\n- Een verkoopdraaiboek: wie doet wat in fase 1 (nog geen rijdende auto) en fase 2 (rijdende auto) tussen sales, financiële afdeling en klantenservice, plus servicepakketten, gespreksargumenten en eerlijke nadelen.\n- Een kennisquiz als eindtoets: 20 vragen zoals klanten ze aan de telefoon stellen, geslaagd bij maximaal 3 fouten.\n- Achtergrond over JustLease.\nVragen waar de assistent geen antwoord op wist, worden opgeslagen in een database (Supabase), zodat ik weet wat er nog in de kennisbank ontbreekt.\n\nWat het verandert: inwerken verschuift van "meeluisteren en een senior storen" naar "eerst zelf opzoeken, met bron, en pas daarna escaleren". Het meeluisteren blijft nodig voor toon en timing; de assistent is voor de feitenvragen tussendoor.\n\nVerantwoord gebouwd: JustLease hoort bij Arval en BNP Paribas, waar AI gevoelig ligt. Ik heb eerst mijn leidinggevende gevraagd welke informatie ik mag gebruiken. Tot er akkoord is, gebruik ik alleen openbare documenten, zonder klant- of persoonsgegevens. De site is gemarkeerd als studentenproject en afgeschermd voor zoekmachines.',
       },
       {
         id: 's2-story-3',
@@ -128,7 +129,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als beginnende AI-bouwer, wil ik vastleggen wat ik deze sprint leer door vast te lopen en problemen op te lossen, zodat mijn leerproces zichtbaar is en ik het kan hergebruiken in latere projecten.',
         details:
-          'Database en Supabase (oefenproject: dagboekje met database)\n- Het dagboekje sloeg niets op: na een refresh was alle data weg. Eerst SQLite geprobeerd, daarna overgestapt op Supabase omdat dat aansluit bij de lesstof en via MCP vanuit de editor aan te sturen is.\n- Een nieuw project starten zonder mijn portfolio te beschadigen: een aparte lege map in een eigen venster, los van de portfolio-repository.\n- De database laten praten met de app zonder sleutels in Git: API-sleutels in een .env-bestand (buiten Git via .gitignore) en Row Level Security ingesteld.\nWat ik hier leerde, heb ik daarna toegepast in de onboarding-assistent.\n\nClaude Code\n- Overgestapt van VS Code met Copilot naar Claude Code. De onboarding-assistent is daarmee gebouwd.\n- Obstakels: Gemini-modellen die niet meer beschikbaar waren (opgelost met herpogingen en een reservemodel), en de assistent die de Keurmerk-voorwaarden voor liet gaan op die van Justlease (opgelost door de Justlease-voorwaarden leidend te maken).\n\nMake.com\n- Eerste scenario gebouwd: productinformatie uit Google Sheets, Claude schrijft een productbeschrijving en zet die terug in de Sheet.\n- Obstakel: de tutorial was voor OpenAI, ik gebruikte Claude. Andere module, andere API-sleutel, en het eerste bericht moet van de "user" komen. Daarnaast leek de koppeling van een veld opgeslagen, maar was die niet bewaard in het scenario.\n- Daarna begonnen aan een opdracht om leads met AI te classificeren en via een Router te verwerken.',
+          'Database en Supabase (oefenproject: dagboekje met database)\n- Het dagboekje sloeg niets op: na een refresh was alle data weg. Eerst SQLite geprobeerd, daarna overgestapt op Supabase omdat dat aansluit bij de lesstof en via MCP vanuit de editor aan te sturen is.\n- Een nieuw project starten zonder mijn portfolio te beschadigen: een aparte lege map in een eigen venster, los van de portfolio-repository.\n- De database laten praten met de app zonder sleutels in Git: API-sleutels in een .env-bestand (buiten Git via .gitignore) en Row Level Security ingesteld.\nWat ik hier leerde, heb ik daarna toegepast in de onboarding-assistent.\n\nClaude Code\n- Overgestapt van VS Code met Copilot naar Claude Code. De onboarding-assistent is daarmee gebouwd.\n- Obstakels: Gemini-modellen die niet meer beschikbaar waren (opgelost met herpogingen en een reservemodel), en de assistent die de Keurmerk-voorwaarden voor liet gaan op die van JustLease (opgelost door de JustLease-voorwaarden leidend te maken).\n\nMake.com\n- Eerste scenario gebouwd: productinformatie uit Google Sheets, Claude schrijft een productbeschrijving en zet die terug in de Sheet.\n- Obstakel: de tutorial was voor OpenAI, ik gebruikte Claude. Andere module, andere API-sleutel, en het eerste bericht moet van de "user" komen. Daarnaast leek de koppeling van een veld opgeslagen, maar was die niet bewaard in het scenario.\n- Daarna begonnen aan een opdracht om leads met AI te classificeren en via een Router te verwerken.',
       },
       {
         id: 's2-story-4',
@@ -148,7 +149,7 @@ export const SPRINTS: Sprint[] = [
     evidenceLinks: [
       {
         id: 's2-ev-1',
-        title: 'Live: Justlease onboarding-assistent',
+        title: 'Live: JustLease onboarding-assistent',
         url: 'https://justlease-onboarding-assistent.vercel.app/',
         type: 'app',
         description: 'Kennisbank met AI-assistent, verkoopdraaiboek en kennisquiz voor nieuwe salesmedewerkers. Studentenproject op basis van openbare documenten.',
@@ -181,7 +182,7 @@ export const SPRINTS: Sprint[] = [
         date: '23-09-2026',
         from: 'Docent (Gert), coaching sprint 2',
         comment:
-          'Als ik nog geen toestemming heb voor interne Justlease-documenten, mag ik de onboarding-assistent ook bouwen met demo-data of openbare informatie. Belangrijkste is dat er een werkende oplossing staat.',
+          'Als ik nog geen toestemming heb voor interne JustLease-documenten, mag ik de onboarding-assistent ook bouwen met demo-data of openbare informatie. Belangrijkste is dat er een werkende oplossing staat.',
         action: 'Niet gewacht op toestemming: de assistent gebouwd op de openbare documenten van justlease.nl.',
       },
       {
@@ -207,27 +208,29 @@ export const SPRINTS: Sprint[] = [
     },
     reflection: {
       learned:
-        'Dat een AI-oplossing in een bedrijf niet alleen een technische vraag is. Bij Justlease bepaalde de vraag "wat mag ik gebruiken?" meer hoe ik bouwde dan de techniek zelf. Technisch leerde ik werken met een database, met Claude Code en met Make.com, en dat een AI-tool kan zeggen dat iets is opgeslagen terwijl het er niet echt staat: altijd zelf controleren.',
+        'Dat een AI-oplossing in een bedrijf niet alleen een technische vraag is. Bij JustLease bepaalde de vraag "wat mag ik gebruiken?" meer hoe ik bouwde dan de techniek zelf. Technisch leerde ik werken met een database, met Claude Code en met Make.com, en dat een AI-tool kan zeggen dat iets is opgeslagen terwijl het er niet echt staat: altijd zelf controleren.',
       keep: 'Per story één afgerond, klikbaar bewijsstuk. En niet wachten als iets vastloopt: met wat er wél mag verder bouwen.',
       change:
-        'Mijn portfolio eerder in de sprint bijwerken in plaats van aan het eind. Bias meenemen bij de lead-classificatie. En de toestemming van Justlease opvolgen, zodat het interne draaiboek kan worden toegevoegd.',
+        'Mijn portfolio eerder in de sprint bijwerken in plaats van aan het eind. Bias meenemen bij de lead-classificatie. En de toestemming van JustLease opvolgen, zodat het interne draaiboek kan worden toegevoegd.',
     },
   },
   {
     id: 3,
     number: 3,
-    title: 'Sprint 3: Justlease klantchatbot',
+    title: 'Sprint 3: JustLease klantchatbot',
     period: 'Week 5 – Week 6',
-    theme: 'Een klantchatbot voor Justlease bouwen die vragen over private lease beantwoordt, met bron, en de onboarding-assistent aanvullen.',
+    theme: 'Een klantchatbot voor JustLease bouwen die vragen over private lease beantwoordt, met bron, en de onboarding-assistent aanvullen.',
     summary:
-      'In deze sprint heb ik een klantchatbot gebouwd die vragen over private lease beantwoordt op basis van de officiële documenten en websiteteksten van Justlease, met een bron onder elk antwoord. Daarnaast heb ik de onboarding-assistent uit sprint 2 aangevuld.',
+      'In deze sprint heb ik een klantchatbot gebouwd die vragen over private lease beantwoordt op basis van de officiële documenten en websiteteksten van JustLease, met een bron onder elk antwoord. Daarnaast heb ik de onboarding-assistent uit sprint 2 aangevuld.',
+    // TODO(owner): fill in the reflection of sprint 3 (learned / keep / change).
+    reflection: undefined,
     stories: [
       {
         id: 's3-story-1',
         type: 'user',
-        title: 'Justlease klantchatbot',
+        title: 'JustLease klantchatbot',
         summary:
-          'Als klant van Justlease wil ik vragen over private lease kunnen stellen aan een chatbot en direct een antwoord met bron krijgen, zodat ik niet hoef te bellen en de klantenservice en sales meer tijd overhouden.',
+          'Als klant van JustLease wil ik vragen over private lease kunnen stellen aan een chatbot en direct een antwoord met bron krijgen, zodat ik niet hoef te bellen en de klantenservice en sales meer tijd overhouden.',
         flow: ['Vraag van de klant', 'Zoeken in de bronnen', 'Model (Gemini)', 'Antwoord met bron'],
         details:
           'Hoe het werkt: de klant stelt een vraag, de chatbot zoekt de passende stukken in de officiële documenten en websiteteksten (38 bronbestanden), Gemini formuleert daaruit een antwoord en de bron staat eronder. Dit heet RAG (Retrieval-Augmented Generation). De chatbot verzint niets: staat het antwoord er niet in, dan zegt hij dat eerlijk en verwijst hij door naar de klantenservice of de leaseadviseurs. De code staat op GitHub, de chatbot draait via Vercel en Supabase bewaart de vragen die niet beantwoord kunnen worden.\n\nWat ik niet aan het model heb overgelaten:\n- De Aanvullende Voorwaarden (geldig sinds 1 oktober 2026) gaan voor op oude versies.\n- Een vaste regel voor twijfel, met doorverwijzing.\n- Een filter voor vragen buiten het onderwerp.\n- Een privacyfilter: vragen met een BSN, e-mailadres, telefoonnummer, IBAN, postcode, adres of kenteken worden niet in de log bewaard. Genoemde namen worden ook herkend, maar dat is een vangnet en geen garantie.\n- Een limiet van 20 vragen per uur per IP, zodat niemand het Gemini-tegoed kan leegmaken.\n\nVerbeteringen:\n- Streaming: het antwoord verschijnt woord voor woord.\n- Server van Washington naar Frankfurt.\n- Minder nadenktijd voor het model.\n- Vaak gestelde vragen worden onthouden.\n- Loggen op de achtergrond.\n- Een zoekstap die de vraag eerst omzet naar zoektermen.\n- Alle contactgegevens op één plek.\n- 33 geautomatiseerde tests.\n\nSnelheid: eerst ruim een minuut wachten op een antwoord, nu ongeveer 5 tot 10 seconden (eigen waarneming op de live site).\n\nObstakels en oplossing:\n- Bronnen die elkaar tegenspraken door nieuwe voorwaarden: voorrangsregel vastgelegd.\n- Niet gokken: twijfelregel en filter.\n- Privacy: niets bewaren met persoonsgegevens.\n- Misbruik: limiet per IP.\n- Trage antwoorden: de server stond in de VS, nu in Frankfurt.\n- Mijn eigen opstelling op een andere laptop: inloggen bij GitHub en Vercel.\n\nEerlijke grenzen en vervolg:\n- Nog niet gemeten of het aantal telefoontjes echt daalt.\n- Naamherkenning is een vangnet.\n- Vervolgstappen: zoeken op betekenis met embeddings en een vectordatabase, regelmatig testen met echte vragen en een bronnenupdate als de voorwaarden veranderen.',
@@ -239,27 +242,28 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Verwerkte feedback, extra informatie over toelatingseisen, medecontractant en kilometerbundels, een kortere quiz en een uitgebreidere kennisbank.',
         details:
-          'Verwerkte feedback: servicepakketten toegevoegd, het processtuk samengevoegd tot één sectie, quizregels aangepast en afbeeldingen bij Over Justlease. Informatie over toelatingseisen, medecontractant en kilometerbundels toegevoegd. De quiz is ingekort en een gekozen antwoord is te deselecteren. De kennisbank is uitgebreid met meer bronbestanden uit de publieke website. De testset van de chatbot draait nu langzamer en hervatbaar zodat het Gemini-quotum niet opraakt. In de voettekst staat een disclaimer dat dit een studentenproject is.\n\nObstakels: het Gemini-quotum raakte op bij het testen (aangepaste runner); feedback van gebruikers leidde tot meerdere aanpassingen na elkaar; wat een nieuwe medewerker nodig heeft stond deels alleen op de website en niet in de officiële documenten (kennisbank daarmee aangevuld).',
+          'Verwerkte feedback: servicepakketten toegevoegd, het processtuk samengevoegd tot één sectie, quizregels aangepast en afbeeldingen bij Over JustLease. Informatie over toelatingseisen, medecontractant en kilometerbundels toegevoegd. De quiz is ingekort en een gekozen antwoord is te deselecteren. De kennisbank is uitgebreid met meer bronbestanden uit de publieke website. De testset van de chatbot draait nu langzamer en hervatbaar zodat het Gemini-quotum niet opraakt. In de voettekst staat een disclaimer dat dit een studentenproject is.\n\nObstakels: het Gemini-quotum raakte op bij het testen (aangepaste runner); feedback van gebruikers leidde tot meerdere aanpassingen na elkaar; wat een nieuwe medewerker nodig heeft stond deels alleen op de website en niet in de officiële documenten (kennisbank daarmee aangevuld).',
       },
     ],
     evidenceLinks: [
       {
         id: 's3-ev-1',
-        title: 'Live: Justlease klantchatbot',
+        title: 'Live: JustLease klantchatbot',
         url: 'https://justlease-klantchatbot.vercel.app',
         type: 'app',
         description: 'De klantchatbot voor vragen over private lease.',
       },
       {
         id: 's3-ev-2',
-        title: 'GitHub: Justlease klantchatbot',
+        title: 'GitHub: JustLease klantchatbot',
         url: 'https://github.com/Bjornmocking/justlease-klantchatbot',
+        private: true,
         type: 'code',
         description: 'Broncode van de klantchatbot.',
       },
       {
         id: 's3-ev-3',
-        title: 'Live: Justlease onboarding-assistent',
+        title: 'Live: JustLease onboarding-assistent',
         url: 'https://justlease-onboarding-assistent.vercel.app/',
         type: 'app',
         description: 'De onboarding-assistent, met de aanvullingen uit deze sprint.',
@@ -291,9 +295,9 @@ export const SPRINTS: Sprint[] = [
         title: 'AI-chatbots in klantcontact bij leasebedrijven',
         outcomes: ['LU1', 'LU3'],
         summary:
-          'Onderzoek naar hoe Nederlandse leasebedrijven AI-chatbots inzetten, welke risico\'s dat heeft en wat dat betekent voor mijn werk in sales bij Justlease.',
+          'Onderzoek naar hoe Nederlandse leasebedrijven AI-chatbots inzetten, welke risico\'s dat heeft en wat dat betekent voor mijn werk in sales bij JustLease.',
         details:
-          'Onderzoek naar hoe Nederlandse leasebedrijven AI-chatbots inzetten in klantcontact, de risico\'s en wat dat betekent voor mijn werk in sales bij Justlease.\n\nUitkomsten:\n• Justlease, Ayvens, Athlon en ANWB hebben geen chatbot op de private-leasepagina.\n• Arval Spanje, het moederbedrijf van Justlease, heeft wel een voicebot.\n\nRisico\'s:\n• Privacy rond de kredietcheck.\n• De meldplicht uit artikel 50 van de AI Act, sinds 2 augustus 2026.\n• Aansprakelijkheid, zoals in de zaak Moffatt tegen Air Canada.\n\nHet onderzoek levert drie vaardigheden op die ik voor mijn beroep nodig heb en drie verbeteringen voor mijn klantchatbot.\n\nHoe betrouwbaar is het? Het onderzoek gebruikt 15 bronnen. Twee van de vijf belangrijkste claims heb ik zelf nagelopen.',
+          'Onderzoek naar hoe Nederlandse leasebedrijven AI-chatbots inzetten in klantcontact, de risico\'s en wat dat betekent voor mijn werk in sales bij JustLease.\n\nUitkomsten:\n• JustLease, Ayvens, Athlon en ANWB hebben geen chatbot op de private-leasepagina.\n• Arval Spanje, het moederbedrijf van JustLease, heeft wel een voicebot.\n\nRisico\'s:\n• Privacy rond de kredietcheck.\n• De meldplicht uit artikel 50 van de AI Act, sinds 2 augustus 2026.\n• Aansprakelijkheid, zoals in de zaak Moffatt tegen Air Canada.\n\nHet onderzoek levert drie vaardigheden op die ik voor mijn beroep nodig heb en drie verbeteringen voor mijn klantchatbot.\n\nHoe betrouwbaar is het? Het onderzoek gebruikt 15 bronnen. Twee van de vijf belangrijkste claims heb ik zelf nagelopen.',
       },
       {
         id: 's4-story-2',
@@ -345,6 +349,7 @@ export const SPRINTS: Sprint[] = [
         id: 's4-ev-3',
         title: 'GitHub: bjorn-dashboard',
         url: 'https://github.com/Bjornmocking/bjorn-dashboard',
+        private: true,
         type: 'code',
         description: 'Broncode van het dashboard. Privé repository.',
       },
@@ -366,13 +371,15 @@ export const SPRINTS: Sprint[] = [
         id: 's4-ev-6',
         title: 'GitHub: Potje Padel',
         url: 'https://github.com/Bjornmocking/potje-padel',
+        private: true,
         type: 'code',
         description: 'Broncode van Potje Padel. Privé repository.',
       },
     ],
     demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
-    outcomePlaceholders: {
-      LU2: '[AANVULLEN: welk werk in sprint 4 is het bewijs voor LU2?]',
+    outcomeNotes: {
+      // TODO(owner): fill in which work in sprint 4 is the evidence for LU2. Shown on /sprints/4 once filled.
+      LU2: '',
     },
     assessmentNote:
       'Beoordeeld door Gert op de Show & Grow van 4 november: LU2, LU4 en LU5 voldoende. LU1 en LU3 zijn in sprint 4 niet behaald.',
@@ -391,6 +398,8 @@ export const SPRINTS: Sprint[] = [
     theme: 'Een zoeklijst-app voor een bedrijfsmakelaar in Utrecht, en onderzoek naar hoe ik tokens bespaar zonder dat de kwaliteit omlaag gaat.',
     summary:
       'Deze sprint kreeg de zoeklijst-app voorrang. Daarnaast heb ik onderzocht en uitgeprobeerd hoe ik minder tokens gebruik. Een paar geplande onderdelen heb ik verplaatst, zie het blok Bijgestuurd.',
+    // TODO(owner): fill in the reflection of sprint 5 (learned / keep / change).
+    reflection: undefined,
     stories: [
       {
         id: 's5-story-1',
@@ -453,6 +462,7 @@ export const SPRINTS: Sprint[] = [
         id: 's5-ev-5',
         title: 'GitHub: bjorn-dashboard',
         url: 'https://github.com/Bjornmocking/bjorn-dashboard',
+        private: true,
         type: 'code',
         description: 'Broncode van het dashboard. Privé repository.',
       },
@@ -474,7 +484,7 @@ export const SPRINTS: Sprint[] = [
     demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
     adjustment: {
       title: 'Bijgestuurd',
-      text: 'Gepland maar niet gedaan en verplaatst: onderzoek met echte belvragen voor de klantchatbot, een biastest en een MCP-server voor Trading 212. Reden: de zoeklijst-app kreeg voorrang. De onboarding-assistent voor Justlease is bewust geparkeerd en staat stil.',
+      text: 'Gepland maar niet gedaan en verplaatst: onderzoek met echte belvragen voor de klantchatbot, een biastest en een MCP-server voor Trading 212. Reden: de zoeklijst-app kreeg voorrang. De onboarding-assistent voor JustLease is bewust geparkeerd en staat stil.',
       outcomes: ['LU5'],
     },
     feedback: [
@@ -542,7 +552,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als accountmanager in private lease voor particulieren, wil ik onderzoeken hoe AI mijn werk de komende jaren verandert, zodat ik weet welke AI en digitale vaardigheden ik nodig heb om mijn rol te behouden en te laten groeien.\n\nClaude zocht de bronnen en vatte ze samen. De ervaring en de conclusie zijn van mij.',
         details:
-          'Onderzoeksvraag: hoe verandert AI de komende jaren het werk van een accountmanager in private lease voor particulieren in Nederland, en welke AI en digitale vaardigheden zijn daarvoor nodig? Ik koos alleen private lease, omdat ik daar werk.\n\nAanpak: acht bronnen, waaronder VNA, AFM en UWV, met per bron waarvoor ik hem gebruik en wat de beperking is. Daarnaast twee losse gesprekken met twee collega accountmanagers bij Justlease. Claude zocht de bronnen en vatte de bevindingen samen. Ik heb de bronnen gelezen en mijn ervaring en conclusie in mijn eigen woorden ingesproken.\n\nWat mijn collega\'s vertelden: zij gebruiken alleen My Companion, de interne AI van Justlease, vooral voor mails en klantvragen. ChatGPT en Claude zijn geblokkeerd op de werklaptops.\n\nWat ik zelf merk: klanten gebruiken AI vaker voor het type auto en een paar klanten ook voor de leasevorm. My Companion geeft bij opties per uitvoering vaak onduidelijke antwoorden.\n\nMijn conclusie:\n• Simpele vragen over de voorwaarden gaan straks naar een chatbot. Ik houd dan vooral salesgesprekken over, wat ik leukere gesprekken vind.\n• Een bedreiging, mijn eigen inschatting en geen bron: minder belletjes betekent minder personeel nodig, en parttimers zoals ik gaan er dan eerder uit.\n• Een vaardigheid die ik al heb: sales, en een klant overtuigen door in te spelen op emoties, wat een AI minder goed kan.\n• Drie vaardigheden die ik ga ontwikkelen: beter vragen stellen aan AI, AI antwoorden controleren voordat ik ze naar een klant stuur, en uitleggen wat een klant bedoelt die met een ChatGPT advies binnenkomt.\n\nBeperkingen: de cijfers gaan vaak over autokeuze of financiële diensten in het algemeen. Het cijfer dat 6 op de 10 consumenten AI verwachten te gebruiken bij hun autokeuze komt uit een advertorial en is geen meting bij private lease. Of Justlease AI bij acceptatie gebruikt heb ik niet onderzocht.',
+          'Onderzoeksvraag: hoe verandert AI de komende jaren het werk van een accountmanager in private lease voor particulieren in Nederland, en welke AI en digitale vaardigheden zijn daarvoor nodig? Ik koos alleen private lease, omdat ik daar werk.\n\nAanpak: acht bronnen, waaronder VNA, AFM en UWV, met per bron waarvoor ik hem gebruik en wat de beperking is. Daarnaast twee losse gesprekken met twee collega accountmanagers bij JustLease. Claude zocht de bronnen en vatte de bevindingen samen. Ik heb de bronnen gelezen en mijn ervaring en conclusie in mijn eigen woorden ingesproken.\n\nWat mijn collega\'s vertelden: zij gebruiken alleen My Companion, de interne AI van JustLease, vooral voor mails en klantvragen. ChatGPT en Claude zijn geblokkeerd op de werklaptops.\n\nWat ik zelf merk: klanten gebruiken AI vaker voor het type auto en een paar klanten ook voor de leasevorm. My Companion geeft bij opties per uitvoering vaak onduidelijke antwoorden.\n\nMijn conclusie:\n• Simpele vragen over de voorwaarden gaan straks naar een chatbot. Ik houd dan vooral salesgesprekken over, wat ik leukere gesprekken vind.\n• Een bedreiging, mijn eigen inschatting en geen bron: minder belletjes betekent minder personeel nodig, en parttimers zoals ik gaan er dan eerder uit.\n• Een vaardigheid die ik al heb: sales, en een klant overtuigen door in te spelen op emoties, wat een AI minder goed kan.\n• Drie vaardigheden die ik ga ontwikkelen: beter vragen stellen aan AI, AI antwoorden controleren voordat ik ze naar een klant stuur, en uitleggen wat een klant bedoelt die met een ChatGPT advies binnenkomt.\n\nBeperkingen: de cijfers gaan vaak over autokeuze of financiële diensten in het algemeen. Het cijfer dat 6 op de 10 consumenten AI verwachten te gebruiken bij hun autokeuze komt uit een advertorial en is geen meting bij private lease. Of JustLease AI bij acceptatie gebruikt heb ik niet onderzocht.',
       },
     ],
     evidenceLinks: [
@@ -696,6 +706,10 @@ export const SPRINTS: Sprint[] = [
     period: 'Week 15 – Week 16',
     theme: 'Wordt ingevuld zodra deze sprint van start gaat.',
     summary: 'Deze sprint moet nog beginnen. Er is nog niets om te laten zien.',
+    // TODO(owner): fill in the result of sprint 8 (one or more sentences) once the sprint is done.
+    result: '',
+    // TODO(owner): fill in the reflection of sprint 8 (learned / keep / change) once the sprint is done.
+    reflection: undefined,
     stories: [],
     evidenceLinks: [],
     demonstratedOutcomes: [],

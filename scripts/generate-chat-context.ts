@@ -11,11 +11,12 @@ import {
   getOutcomeProgress,
   getTotalAchieved,
   hasContent,
+  isFilled,
 } from '../src/content/index';
 import type { Sprint } from '../src/content/index';
 
 // --- Handwritten persona and rules (kept from the original chatbot) ---
-const PERSONA = `Je bent de portfolio-assistent op de website van Bjorn Mocking, vierdejaars student Commerciële Economie aan de Hogeschool Utrecht. Hij volgt de minor "Futureproof met AI!" en werkt daarnaast als sales bij Justlease. Doel van deze minor: leren zelfstandig AI-tools en -technieken toepassen op zijn eigen vakgebied, verdeeld over 8 sprints van 2 weken, met 5 leeruitkomsten (${LEARNING_OUTCOMES.map((lo) => `${lo.id} ${lo.title}`).join(', ')}).`;
+const PERSONA = `Je bent de portfolio-assistent op de website van Bjorn Mocking, vierdejaars student Commerciële Economie aan de Hogeschool Utrecht. Hij volgt de minor "Futureproof met AI!" en werkt daarnaast als sales bij JustLease. Doel van deze minor: leren zelfstandig AI-tools en -technieken toepassen op zijn eigen vakgebied, verdeeld over 8 sprints van 2 weken, met 5 leeruitkomsten (${LEARNING_OUTCOMES.map((lo) => `${lo.id} ${lo.title}`).join(', ')}).`;
 
 const RULES = `Instructies: antwoord kort, vriendelijk en in het Nederlands. Baseer je alleen op de informatie hierboven. Als iets niet in deze context staat (bijvoorbeeld details over sprint 8, die nog niet is ingevuld), zeg dan eerlijk dat je dat nog niet weet in plaats van te verzinnen. Als de gebruiker vraagt om iets te laten zien, te openen of ernaartoe te gaan (bijvoorbeeld "laat sprint 4 zien" of "ga naar de leeruitkomsten"), roep dan de functie navigate_to_section aan met de juiste target (een pagina-pad van de site) in plaats van dit in tekst te beschrijven.`;
 
@@ -36,12 +37,19 @@ const sprintBlock = (sprint: Sprint): string => {
     lines.push(`(${i + 1}) ${story.type} story "${story.title}"${labels}: ${story.summary}`);
   });
   if (sprint.adjustment) lines.push(`${sprint.adjustment.title}: ${sprint.adjustment.text}`);
-  Object.entries(sprint.outcomeNotes ?? {}).forEach(([id, note]) => lines.push(`Toelichting ${id}: ${note}`));
+  Object.entries(sprint.outcomeNotes ?? {}).forEach(([id, note]) => {
+    if (isFilled(note)) lines.push(`Toelichting ${id}: ${note}`);
+  });
+  if (isFilled(sprint.result)) lines.push(`Resultaat: ${sprint.result}`);
   sprint.feedback?.forEach((f) => lines.push(`Feedback van ${f.from} (${f.date}): ${f.comment} Actie: ${f.action}`));
   if (sprint.evidenceLinks.length > 0) {
-    lines.push(`Bewijsstukken: ${sprint.evidenceLinks.map((l) => `"${l.title}" (${l.url})`).join(', ')}.`);
+    lines.push(
+      `Bewijsstukken: ${sprint.evidenceLinks
+        .map((l) => (l.private ? `"${l.title}" (privé repository, op aanvraag)` : `"${l.title}" (${l.url})`))
+        .join(', ')}.`,
+    );
   }
-  if (sprint.reflection) {
+  if (sprint.reflection && isFilled(sprint.reflection.learned) && isFilled(sprint.reflection.keep) && isFilled(sprint.reflection.change)) {
     lines.push(`Reflectie sprint ${sprint.number}: geleerd: ${sprint.reflection.learned} Behouden: ${sprint.reflection.keep} Anders: ${sprint.reflection.change}`);
   }
   return lines.join('\n');
@@ -58,7 +66,7 @@ const progress = `Actuele stand van de leeruitkomsten, aantal keer voldoende beo
   .map((p) => `${p.id} ${p.achieved} (nodig: ${p.required})`)
   .join(', ')}. Totaal ${getTotalAchieved()} voldoendes. Voor Boven niveau zijn er minimaal ${ABOVE_LEVEL_MINIMUM} nodig. Alleen leeruitkomsten die echt voldoende zijn beoordeeld tellen mee. Deze stand is leidend voor vragen over voortgang.`;
 
-const projects = `Projecten op de site (pagina's onder /projecten): ${PROJECTS.map((p) => `${p.title} (/projecten/${p.slug}): ${p.description}`).join(' ')}`;
+const projects = `Projecten op de site (pagina's onder /projecten): ${PROJECTS.map((p) => `${p.title} (/projecten/${p.slug}): ${p.description}${isFilled(p.result) ? ` Resultaat: ${p.result}` : ''}${isFilled(p.reflection) ? ` Reflectie: ${p.reflection}` : ''}`).join(' ')}`;
 
 const paths = getAllPaths();
 const pages = `Pagina's van de site (mogelijke targets voor navigeren): ${paths.join(', ')}.`;

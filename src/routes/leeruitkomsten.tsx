@@ -96,18 +96,16 @@ export default function Leeruitkomsten() {
                   </th>
                   {SPRINTS.map((s) => {
                     const href = `/sprints/${s.number}#lu-${lo.id}`;
-                    const gap = s.outcomePlaceholders?.[lo.id];
                     let cell: React.ReactNode;
                     if (s.demonstratedOutcomes.includes(lo.id)) {
                       cell = (
                         <Link
                           to={href}
                           viewTransition
-                          aria-label={`${lo.id} aangetoond in sprint ${s.number}, bekijk bewijs${gap ? ' (bewijs nog te benoemen)' : ''}`}
+                          aria-label={`${lo.id} aangetoond in sprint ${s.number}, bekijk bewijs`}
                           className="inline-flex min-h-11 min-w-9 items-center justify-center gap-0.5 font-semibold text-accent"
                         >
                           <span aria-hidden="true">✓</span>
-                          {gap && <span aria-hidden="true" className="text-label text-text">*</span>}
                         </Link>
                       );
                     } else if (s.submittedOutcomes?.includes(lo.id) || s.fittingOutcomes?.includes(lo.id)) {
@@ -150,9 +148,6 @@ export default function Leeruitkomsten() {
           </li>
           <li>
             <span aria-hidden="true">–</span> niet in deze sprint
-          </li>
-          <li>
-            <span aria-hidden="true">*</span> bewijs moet nog worden benoemd
           </li>
         </ul>
       </section>

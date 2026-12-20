@@ -37,6 +37,17 @@ const oldAnchors = [...old.matchAll(/anchor:\s*'([^']+)'/g)].map((m) => m[1]);
 const newAnchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => st.anchor)));
 for (const a of oldAnchors) if (!newAnchors.has(a)) fail(`missing story anchor: ${a}`);
 
+// 4. Private repositories keep their URL in the data but are flagged private.
+const privateUrls = [
+  'https://github.com/Bjornmocking/justlease-klantchatbot',
+  'https://github.com/Bjornmocking/Dagboek.git',
+  'https://github.com/Bjornmocking/bjorn-dashboard',
+  'https://github.com/Bjornmocking/potje-padel',
+];
+for (const link of SPRINTS.flatMap((s) => s.evidenceLinks)) {
+  if (privateUrls.includes(link.url) && !link.private) fail(`${link.id}: private repository not flagged private`);
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

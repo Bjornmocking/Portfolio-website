@@ -1,8 +1,7 @@
 import { useSearchParams } from 'react-router';
-import { LEARNING_OUTCOMES, OUTCOME_IDS, SPRINTS, firstSentence, hasContent, sprintShortTitle } from '../content/index';
+import { LEARNING_OUTCOMES, OUTCOME_IDS, SPRINTS, firstSentence, hasContent, isFilled, sprintShortTitle } from '../content/index';
 import type { LearningOutcomeId } from '../content/index';
 import { ItemList, ListItem } from '../components/ui/ListItem';
-import { Placeholder } from '../components/ui/Placeholder';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { ToggleChip } from '../components/ui/ToggleChip';
@@ -58,11 +57,7 @@ export default function Sprints() {
               }
               title={sprintShortTitle(sprint)}
               description={
-                hasContent(sprint) ? (
-                  firstSentence(sprint.summary)
-                ) : (
-                  <Placeholder>{`[AANVULLEN: resultaat van sprint ${sprint.number}]`}</Placeholder>
-                )
+                hasContent(sprint) ? firstSentence(sprint.summary) : isFilled(sprint.result) ? firstSentence(sprint.result) : undefined
               }
               aside={sprint.demonstratedOutcomes.map((id) => (
                 <Tag key={id} id={id} />
