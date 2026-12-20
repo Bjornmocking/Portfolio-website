@@ -9,9 +9,10 @@ import {
   getProjectSprints,
   getProjectStories,
   isFilled,
+  hasReflection,
   sprintShortTitle,
 } from '../content/index';
-import { CaseHeader, CaseLayout, CaseSection, Paragraphs } from '../components/CaseStudy';
+import { CaseHeader, CaseLayout, CaseSection, Paragraphs, ReflectionList } from '../components/CaseStudy';
 import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
 import { StoryBlock } from '../components/StoryBlock';
@@ -47,7 +48,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
     ...(isFilled(project.result) ? [{ id: 'resultaat', label: 'Resultaat' }] : []),
     ...(evidence.length > 0 ? [{ id: 'bewijsstukken', label: 'Bewijsstukken' }] : []),
     ...(outcomes.length > 0 ? [{ id: 'leeruitkomsten', label: 'Leeruitkomsten' }] : []),
-    ...(isFilled(project.reflection) ? [{ id: 'wat-ik-leerde', label: 'Wat ik leerde' }] : []),
+    ...(hasReflection(project.reflection) ? [{ id: 'wat-ik-leerde', label: 'Wat ik leerde' }] : []),
   ];
 
   return (
@@ -108,9 +109,9 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
           </CaseSection>
         )}
 
-        {isFilled(project.reflection) && (
+        {hasReflection(project.reflection) && (
           <CaseSection id="wat-ik-leerde" title="Wat ik leerde">
-            <Paragraphs text={project.reflection} />
+            <ReflectionList reflection={project.reflection} />
             <p className="mt-4 max-w-prose text-small text-muted">
               De reflecties per sprint staan op de sprintpagina's:{' '}
               {sprints.map((n, i) => (

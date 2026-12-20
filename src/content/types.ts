@@ -110,7 +110,7 @@ export interface Project {
   /** Result of the project; not rendered while empty (see isFilled). */
   result?: string;
   /** Reflection on the project; not rendered while empty (see isFilled). */
-  reflection?: string;
+  reflection?: SprintReflection;
 }
 
 export interface SiteInfo {

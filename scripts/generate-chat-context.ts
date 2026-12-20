@@ -12,6 +12,7 @@ import {
   getTotalAchieved,
   hasContent,
   isFilled,
+  hasReflection,
 } from '../src/content/index';
 import type { Sprint } from '../src/content/index';
 
@@ -66,7 +67,7 @@ const progress = `Actuele stand van de leeruitkomsten, aantal keer voldoende beo
   .map((p) => `${p.id} ${p.achieved} (nodig: ${p.required})`)
   .join(', ')}. Totaal ${getTotalAchieved()} voldoendes. Voor Boven niveau zijn er minimaal ${ABOVE_LEVEL_MINIMUM} nodig. Alleen leeruitkomsten die echt voldoende zijn beoordeeld tellen mee. Deze stand is leidend voor vragen over voortgang.`;
 
-const projects = `Projecten op de site (pagina's onder /projecten): ${PROJECTS.map((p) => `${p.title} (/projecten/${p.slug}): ${p.description}${isFilled(p.result) ? ` Resultaat: ${p.result}` : ''}${isFilled(p.reflection) ? ` Reflectie: ${p.reflection}` : ''}`).join(' ')}`;
+const projects = `Projecten op de site (pagina's onder /projecten): ${PROJECTS.map((p) => `${p.title} (/projecten/${p.slug}): ${p.description}${isFilled(p.result) ? ` Resultaat: ${p.result}` : ''}${hasReflection(p.reflection) ? ` Reflectie: ${[['geleerd', p.reflection.learned], ['behouden', p.reflection.keep], ['anders', p.reflection.change]].filter(([, v]) => isFilled(v)).map(([k, v]) => `${k}: ${v}`).join(' ')}` : ''}`).join(' ')}`;
 
 const paths = getAllPaths();
 const pages = `Pagina's van de site (mogelijke targets voor navigeren): ${paths.join(', ')}.`;

@@ -7,10 +7,11 @@ import {
   getSprint,
   hasContent,
   isFilled,
+  hasReflection,
   sprintShortTitle,
 } from '../content/index';
 import type { LearningOutcomeId, Sprint as SprintData } from '../content/index';
-import { CaseHeader, CaseLayout, CaseSection, Paragraphs } from '../components/CaseStudy';
+import { CaseHeader, CaseLayout, CaseSection, Paragraphs, ReflectionList } from '../components/CaseStudy';
 import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
 import { StoryBlock } from '../components/StoryBlock';
@@ -41,12 +42,6 @@ const STATUS_LABELS: Record<Status, string> = {
   fitting: 'Past bij, nog niet ingediend',
 };
 
-const REFLECTION_LABELS = [
-  ['learned', 'Wat ik leerde'],
-  ['keep', 'Wat ik behoud'],
-  ['change', 'Wat ik anders ga doen'],
-] as const;
-
 export default function SprintPage({ params }: Route.ComponentProps) {
   const sprint = find(params.nummer);
   if (!sprint) return <NotFound />;
@@ -65,7 +60,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
   });
   const feedback = sprint.feedback ?? [];
   const reflection = sprint.reflection;
-  const hasReflection = !!reflection && REFLECTION_LABELS.some(([key]) => isFilled(reflection[key]));
+  const showReflection = hasReflection(reflection);
 
   const toc: TocItem[] = [
     { id: 'doel', label: 'Doel' },
@@ -75,7 +70,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
     ...(outcomeRows.length > 0 ? [{ id: 'leeruitkomsten', label: 'Leeruitkomsten' }] : []),
     ...(feedback.length > 0 ? [{ id: 'feedback', label: 'Feedback' }] : []),
     ...(sprint.adjustment ? [{ id: 'bijgestuurd', label: 'Bijgestuurd' }] : []),
-    ...(hasReflection ? [{ id: 'wat-ik-leerde', label: 'Wat ik leerde' }] : []),
+    ...(showReflection ? [{ id: 'wat-ik-leerde', label: 'Wat ik leerde' }] : []),
   ];
 
   return (
@@ -178,16 +173,9 @@ export default function SprintPage({ params }: Route.ComponentProps) {
           </CaseSection>
         )}
 
-        {reflection && hasReflection && (
+        {reflection && showReflection && (
           <CaseSection id="wat-ik-leerde" title="Wat ik leerde">
-            <dl className="max-w-prose space-y-6">
-              {REFLECTION_LABELS.filter(([key]) => isFilled(reflection[key])).map(([key, label]) => (
-                <div key={key}>
-                  <dt className="text-label font-medium uppercase text-subtle">{label}</dt>
-                  <dd className="mt-1 text-muted">{reflection[key]}</dd>
-                </div>
-              ))}
-            </dl>
+            <ReflectionList reflection={reflection} />
           </CaseSection>
         )}
 

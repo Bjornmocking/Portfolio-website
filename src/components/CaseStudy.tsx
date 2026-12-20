@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { SectionHeading } from './ui/SectionHeading';
+import { isFilled } from '../content/index';
+import type { SprintReflection } from '../content/types';
 
 /** Splits text on blank lines into paragraphs, keeping single line breaks. */
 export function Paragraphs({ text, className = '' }: { text: string; className?: string }) {
@@ -73,5 +75,25 @@ export function CaseLayout({ toc, children }: { toc: TocItem[]; children: ReactN
         </div>
       </nav>
     </div>
+  );
+}
+
+const REFLECTION_LABELS = [
+  ['learned', 'Wat ik leerde'],
+  ['keep', 'Wat ik behoud'],
+  ['change', 'Wat ik anders ga doen'],
+] as const;
+
+/** Learned / keep / change list; parts without text are skipped. */
+export function ReflectionList({ reflection }: { reflection: SprintReflection }) {
+  return (
+    <dl className="max-w-prose space-y-6">
+      {REFLECTION_LABELS.filter(([key]) => isFilled(reflection[key])).map(([key, label]) => (
+        <div key={key}>
+          <dt className="text-label font-medium uppercase text-subtle">{label}</dt>
+          <dd className="mt-1 text-muted">{reflection[key]}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

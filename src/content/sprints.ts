@@ -222,8 +222,11 @@ export const SPRINTS: Sprint[] = [
     theme: 'Een klantchatbot voor JustLease bouwen die vragen over private lease beantwoordt, met bron, en de onboarding-assistent aanvullen.',
     summary:
       'In deze sprint heb ik een klantchatbot gebouwd die vragen over private lease beantwoordt op basis van de officiële documenten en websiteteksten van JustLease, met een bron onder elk antwoord. Daarnaast heb ik de onboarding-assistent uit sprint 2 aangevuld.',
-    // TODO(owner): fill in the reflection of sprint 3 (learned / keep / change).
-    reflection: undefined,
+    reflection: {
+      learned: "Ik had te veel gepland. Alleen wat echt af is hoort in het logboek.",
+      keep: "Eén project goed afmaken, zoals de klantchatbot.",
+      change: "Minder stories plannen en die wel afmaken.",
+    },
     stories: [
       {
         id: 's3-story-1',
@@ -398,8 +401,11 @@ export const SPRINTS: Sprint[] = [
     theme: 'Een zoeklijst-app voor een bedrijfsmakelaar in Utrecht, en onderzoek naar hoe ik tokens bespaar zonder dat de kwaliteit omlaag gaat.',
     summary:
       'Deze sprint kreeg de zoeklijst-app voorrang. Daarnaast heb ik onderzocht en uitgeprobeerd hoe ik minder tokens gebruik. Een paar geplande onderdelen heb ik verplaatst, zie het blok Bijgestuurd.',
-    // TODO(owner): fill in the reflection of sprint 5 (learned / keep / change).
-    reflection: undefined,
+    reflection: {
+      learned: "Door bewust lichtere modellen te gebruiken daalde mijn Opus-aandeel van 96% naar 57%.",
+      keep: "Bouwen voor een echte klant, dat gaf de meeste energie.",
+      change: "De belvragentest en de biastest heb ik laten liggen. Die moet ik eerder inplannen.",
+    },
     stories: [
       {
         id: 's5-story-1',

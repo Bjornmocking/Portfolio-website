@@ -10,6 +10,12 @@ export * from './projects';
 export * from './site';
 
 /** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
+/** True when at least one part of a reflection has real text. */
+import type { SprintReflection } from './types';
+
+export const hasReflection = (r: SprintReflection | undefined): r is SprintReflection =>
+  !!r && [r.learned, r.keep, r.change].some((v) => isFilled(v));
+
 export const isFilled = (value: string | null | undefined): value is string =>
   typeof value === 'string' && value.trim() !== '' && !value.includes('[AANVULLEN');
 
