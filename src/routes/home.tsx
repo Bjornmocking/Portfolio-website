@@ -1,18 +1,26 @@
 import { useEffect } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import {
   ABOVE_LEVEL_MINIMUM,
   SITE,
   firstSentence,
+  getProjectOutcomes,
+  sprintShortTitle,
   getFeaturedProjects,
   getLatestSprints,
   getOutcomeProgress,
   getTotalAchieved,
 } from '../content/index';
 import { GeminiChatbot } from '../components/GeminiChatbot';
+import { HomeSectionNav } from '../components/HomeSectionNav';
+import { Button } from '../components/ui/Button';
+import { ItemList, ListItem } from '../components/ui/ListItem';
+import { Reveal } from '../components/ui/Reveal';
+import { SectionHeading } from '../components/ui/SectionHeading';
+import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
 
-export const meta = () => pageMeta(SITE.name, SITE.introText);
+export const meta = () => pageMeta(SITE.name, SITE.heroText);
 
 /** Old single-page anchors (/#tokens) mapped to their new page. */
 const LEGACY_HASHES: Record<string, string> = {
@@ -38,76 +46,101 @@ export default function Home() {
   }, [hash, navigate]);
 
   const progress = getOutcomeProgress();
+  const total = getTotalAchieved();
 
   return (
-    <div className="space-y-16">
-      <section id="hero" className="space-y-4">
-        <h1 className="text-4xl font-semibold">{SITE.name}</h1>
-        <p className="max-w-prose text-muted">{SITE.introText}</p>
-        <p className="flex gap-4">
-          <Link to="/sprints" viewTransition className="text-accent underline">
-            Bekijk de sprints
-          </Link>
-          <Link to="/over-mij#contact" viewTransition className="text-accent underline">
+    <div>
+      <section id="hero" className="pb-16 pt-4 sm:pb-24">
+        <p className="mb-4 text-label font-medium uppercase text-subtle">{SITE.minorTitle}</p>
+        <h1 className="text-display font-semibold text-text">{SITE.name}</h1>
+        <p className="mt-6 max-w-prose text-h3 text-muted">{SITE.heroText}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button to="/sprints">Bekijk de sprints</Button>
+          <Button to="/over-mij#contact" variant="secondary">
             Contact
-          </Link>
-        </p>
+          </Button>
+        </div>
       </section>
 
-      <section id="sprints" className="space-y-4">
-        <h2 className="text-2xl font-semibold">Laatste sprints</h2>
-        <ul className="space-y-3">
-          {getLatestSprints(3).map((sprint) => (
-            <li key={sprint.number}>
-              <Link to={`/sprints/${sprint.number}`} viewTransition className="font-medium text-accent">
-                {sprint.title}
-              </Link>
-              <p className="text-sm text-muted">{firstSentence(sprint.summary)}</p>
-            </li>
-          ))}
-        </ul>
-        <Link to="/sprints" viewTransition className="text-accent underline">
-          Bekijk alles
-        </Link>
-      </section>
+      <HomeSectionNav />
 
-      <section id="projecten" className="space-y-4">
-        <h2 className="text-2xl font-semibold">Uitgelichte projecten</h2>
-        <ul className="space-y-3">
-          {getFeaturedProjects().map((project) => (
-            <li key={project.slug}>
-              <Link to={`/projecten/${project.slug}`} viewTransition className="font-medium text-accent">
-                {project.title}
-              </Link>
-              <p className="text-sm text-muted">{project.description}</p>
-            </li>
-          ))}
-        </ul>
-        <Link to="/projecten" viewTransition className="text-accent underline">
-          Bekijk alles
-        </Link>
-      </section>
+      <div className="space-y-20 pt-12 sm:space-y-24 sm:pt-16">
+        <Reveal as="section">
+          <div id="sprints" className="scroll-mt-28">
+            <SectionHeading title="Laatste sprints" href="/sprints" />
+            <ItemList>
+              {getLatestSprints(3).map((sprint) => (
+                <ListItem
+                  key={sprint.number}
+                  to={`/sprints/${sprint.number}`}
+                  meta={
+                    <>
+                      <span className="block font-medium text-muted">Sprint {sprint.number}</span>
+                      <span className="block">{sprint.period}</span>
+                    </>
+                  }
+                  title={sprintShortTitle(sprint)}
+                  description={firstSentence(sprint.summary)}
+                  aside={sprint.demonstratedOutcomes.map((id) => (
+                    <Tag key={id} id={id} />
+                  ))}
+                />
+              ))}
+            </ItemList>
+          </div>
+        </Reveal>
 
-      <section id="leeruitkomsten" className="space-y-4">
-        <h2 className="text-2xl font-semibold">Leeruitkomsten</h2>
-        <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-          {progress.map((p) => (
-            <li key={p.id}>
-              {p.id}: {p.achieved} van {p.required}
-            </li>
-          ))}
-        </ul>
-        <p className="text-sm text-muted">
-          Totaal {getTotalAchieved()} voldoendes. Voor Boven niveau zijn er minimaal {ABOVE_LEVEL_MINIMUM} nodig.
-        </p>
-        <Link to="/leeruitkomsten" viewTransition className="text-accent underline">
-          Bekijk alles
-        </Link>
-      </section>
+        <Reveal as="section">
+          <div id="projecten" className="scroll-mt-28">
+            <SectionHeading title="Uitgelichte projecten" href="/projecten" />
+            <ItemList>
+              {getFeaturedProjects().map((project) => {
+                const outcomes = getProjectOutcomes(project);
+                return (
+                  <ListItem
+                    key={project.slug}
+                    to={`/projecten/${project.slug}`}
+                    title={project.title}
+                    description={project.description}
+                    aside={outcomes.map((id) => (
+                      <Tag key={id} id={id} variant="fitting" statusLabel={false} />
+                    ))}
+                  />
+                );
+              })}
+            </ItemList>
+          </div>
+        </Reveal>
 
-      <section id="chatbot">
-        <GeminiChatbot />
-      </section>
+        <Reveal as="section">
+          <div id="leeruitkomsten" className="scroll-mt-28">
+            <SectionHeading title="Leeruitkomsten in één oogopslag" href="/leeruitkomsten" />
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-5">
+              {progress.map((p) => (
+                <li key={p.id}>
+                  <Tag id={p.id} />
+                  <p className="mt-2 text-h2 font-semibold text-text">
+                    {p.achieved}
+                    <span className="text-body font-normal text-muted"> van {p.required}</span>
+                  </p>
+                  <p className="text-small text-subtle">{p.achieved >= p.required ? 'aangetoond' : 'nog te behalen'}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 max-w-prose text-muted">
+              Totaal {total} voldoendes, waar {ABOVE_LEVEL_MINIMUM} nodig zijn voor Boven niveau. Alleen beoordeelde
+              voldoendes tellen mee.
+            </p>
+          </div>
+        </Reveal>
+
+        <Reveal as="section">
+          <div id="chatbot" className="scroll-mt-28">
+            <SectionHeading title="Vraag het de chatbot" />
+            <GeminiChatbot />
+          </div>
+        </Reveal>
+      </div>
     </div>
   );
 }

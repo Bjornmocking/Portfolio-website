@@ -1,7 +1,7 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { getProject } from '../content/index';
-import { MessageSquareText, SendHorizonal, Sparkles, AlertCircle } from 'lucide-react';
+import { SendHorizonal, Sparkles, AlertCircle } from 'lucide-react';
 
 type ChatMessage = {
   role: 'user' | 'assistant';
@@ -82,15 +82,14 @@ export const GeminiChatbot: React.FC = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        const message = data?.error || 'Er ging iets mis bij het ophalen van het antwoord.';
-        throw new Error(message);
+        throw new Error('chat request failed');
       }
 
       if (data?.functionCall?.name === 'navigate_to_section') {
         const target = data.functionCall.args?.target as string | undefined;
         const label = target ? labelForPath(target) : 'dat onderdeel';
 
-        if (target) {
+        if (target && target.startsWith('/')) {
           navigate(target, { viewTransition: true });
         }
 
@@ -98,7 +97,7 @@ export const GeminiChatbot: React.FC = () => {
           const updated = [...prev];
           updated[updated.length - 1] = {
             role: 'assistant',
-            text: `Ik breng je naar ${label} 👇`,
+            text: `Ik breng je naar ${label}.`,
           };
           return updated;
         });
@@ -128,21 +127,9 @@ export const GeminiChatbot: React.FC = () => {
   };
 
   return (
-    <section id="gemini-chatbot-section" aria-labelledby="chatbot-title">
-      <div className="mb-6 flex items-center gap-3">
-        <div className="flex size-9 items-center justify-center rounded-md border border-border bg-accent-soft text-accent">
-          <MessageSquareText className="size-4" aria-hidden="true" />
-        </div>
-        <div>
-          <p className="text-label font-medium uppercase text-subtle">Gemini AI Chatbot</p>
-          <h2 id="chatbot-title" className="text-h3 font-semibold text-text">
-            Mini chatbot
-          </h2>
-        </div>
-      </div>
-
+    <div>
       <div className="rounded-lg border border-border bg-surface p-4 sm:p-5">
-        <p className="mb-4 text-small text-subtle">Veilig verbonden via je eigen backend.</p>
+        <p className="mb-4 text-small text-subtle">Stel een vraag over mijn portfolio, of vraag om naar een pagina te gaan. De antwoorden komen van een AI en kunnen onvolledig zijn.</p>
 
         {error && (
           <div role="alert" className="mb-4 flex items-center gap-2 rounded-md border border-border bg-surface-raised px-3 py-2 text-small text-text">
@@ -155,6 +142,7 @@ export const GeminiChatbot: React.FC = () => {
           ref={messagesContainerRef}
           role="log"
           aria-live="polite"
+          aria-relevant="additions text"
           aria-label="Gesprek met de portfolio-assistent"
           className="mb-4 max-h-80 space-y-3 overflow-y-auto rounded-md border border-border bg-bg p-4"
         >
@@ -176,16 +164,17 @@ export const GeminiChatbot: React.FC = () => {
           ))}
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
-          <label htmlFor="chatbot-input" className="sr-only">
+        <form onSubmit={handleSubmit}>
+          <label htmlFor="chatbot-input" className="mb-2 block text-small font-medium text-text">
             Jouw vraag
           </label>
+          <div className="flex flex-col gap-3 sm:flex-row">
           <input
             id="chatbot-input"
             type="text"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
-            placeholder="Vraag iets over Bjorns portfolio..."
+            placeholder="Bijvoorbeeld: wat heb je in sprint 5 gebouwd?"
             className="min-h-11 flex-1 rounded-md border border-border bg-bg px-3.5 py-2.5 text-small text-text placeholder:text-subtle focus:border-accent"
           />
           <button
@@ -205,8 +194,9 @@ export const GeminiChatbot: React.FC = () => {
               </>
             )}
           </button>
+          </div>
         </form>
       </div>
-    </section>
+    </div>
   );
 };

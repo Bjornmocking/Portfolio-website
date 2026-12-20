@@ -116,6 +116,8 @@ export interface SiteInfo {
   portfolioTitle: string;
   minorTitle: string;
   introText: string;
+  /** Short hero line, condensed from the bio. */
+  heroText: string;
   bio: string;
   productionUrl: string;
   contact: { linkedin: string; email: string };
