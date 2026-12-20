@@ -291,7 +291,7 @@ export const SPRINTS: Sprint[] = [
         id: 's4-story-2',
         type: 'learning',
         title: 'Persoonlijk dashboard (bjorn-dashboard)',
-        outcomes: ['LU3', 'LU4', 'LU5'],
+        outcomes: ['LU2', 'LU3', 'LU4', 'LU5'],
         summary:
           'Een persoonlijke app die mijn eigen data van Whoop, Google Agenda, Gmail en Trading 212 combineert, met een ochtendkrant met AI-redactie.',
         details:
@@ -366,8 +366,7 @@ export const SPRINTS: Sprint[] = [
     ],
     demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
     outcomeNotes: {
-      // TODO(owner): fill in which work in sprint 4 is the evidence for LU2. Shown on /sprints/4 once filled.
-      LU2: '',
+      LU2: 'Ik bouwde een werkend dashboard dat Whoop, Google en Trading 212 koppelt en met de Claude API twee functies met AI uitvoert.',
     },
     assessmentNote:
       'Beoordeeld door Gert op de Show & Grow van 4 november: LU2, LU4 en LU5 voldoende. LU1 en LU3 zijn in sprint 4 niet behaald.',
