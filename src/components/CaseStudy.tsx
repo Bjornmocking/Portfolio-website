@@ -1,0 +1,77 @@
+import type { ReactNode } from 'react';
+import { SectionHeading } from './ui/SectionHeading';
+
+/** Splits text on blank lines into paragraphs, keeping single line breaks. */
+export function Paragraphs({ text, className = '' }: { text: string; className?: string }) {
+  return (
+    <div className={`max-w-prose space-y-4 text-muted ${className}`}>
+      {text.split('\n\n').map((paragraph, i) => (
+        <p key={i} className="whitespace-pre-line">
+          {paragraph}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+/** Case-study section with a heading and a stable anchor id. */
+export function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 border-t border-border pt-12">
+      <SectionHeading id={`${id}-heading`} title={title} />
+      {children}
+    </section>
+  );
+}
+
+/** Page header: eyebrow, h1 and lead. The lead carries the "doel" anchor. */
+export function CaseHeader({
+  eyebrow,
+  title,
+  lead,
+  children,
+}: {
+  eyebrow: ReactNode;
+  title: string;
+  lead: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="mb-14">
+      <p className="mb-3 text-small text-subtle">{eyebrow}</p>
+      <h1 className="max-w-prose text-h1 font-semibold text-text">{title}</h1>
+      <p id="doel" className="mt-5 max-w-prose scroll-mt-24 text-muted">
+        {lead}
+      </p>
+      {children}
+    </header>
+  );
+}
+
+export interface TocItem {
+  id: string;
+  label: string;
+}
+
+/** Two-column layout with a sticky "Op deze pagina" list from 1024px. */
+export function CaseLayout({ toc, children }: { toc: TocItem[]; children: ReactNode }) {
+  return (
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_11rem] lg:gap-12">
+      <div className="min-w-0 space-y-14">{children}</div>
+      <nav aria-label="Op deze pagina" className="hidden lg:block">
+        <div className="sticky top-24">
+          <p className="mb-3 text-label font-medium uppercase text-subtle">Op deze pagina</p>
+          <ul className="space-y-2 text-small">
+            {toc.map((item) => (
+              <li key={item.id}>
+                <a href={`#${item.id}`} className="text-muted transition-colors duration-150 hover:text-accent">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </div>
+  );
+}

@@ -1,7 +1,11 @@
-import { Link, useSearchParams } from 'react-router';
-import { LEARNING_OUTCOMES, OUTCOME_IDS, SPRINTS, firstSentence, hasContent } from '../content/index';
+import { useSearchParams } from 'react-router';
+import { LEARNING_OUTCOMES, OUTCOME_IDS, SPRINTS, firstSentence, hasContent, sprintShortTitle } from '../content/index';
 import type { LearningOutcomeId } from '../content/index';
+import { ItemList, ListItem } from '../components/ui/ListItem';
+import { Placeholder } from '../components/ui/Placeholder';
+import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
+import { ToggleChip } from '../components/ui/ToggleChip';
 import { pageMeta } from '../lib/meta';
 
 export const meta = () =>
@@ -10,44 +14,68 @@ export const meta = () =>
 export default function Sprints() {
   const [params, setParams] = useSearchParams();
   const raw = params.get('lu');
-  const filter = OUTCOME_IDS.find((id) => id === raw) as LearningOutcomeId | undefined;
+  const filter = OUTCOME_IDS.find((id) => id === raw);
   const sprints = filter ? SPRINTS.filter((s) => s.demonstratedOutcomes.includes(filter)) : SPRINTS;
 
+  const select = (id?: LearningOutcomeId) =>
+    setParams(id ? { lu: id } : {}, { replace: true, preventScrollReset: true });
+
   return (
-    <div className="space-y-6">
-      <h1 className="text-3xl font-semibold">Sprints</h1>
-      <div className="flex flex-wrap gap-2 text-sm" role="group" aria-label="Filter op leeruitkomst">
-        <button type="button" aria-pressed={!filter} onClick={() => setParams({})} className={!filter ? 'text-accent' : 'text-muted'}>
+    <div>
+      <SectionHeading as="h1" eyebrow="Minor Futureproof met AI!" title="Sprints" />
+      <p className="-mt-4 mb-10 max-w-prose text-muted">
+        Acht sprints van twee weken. Per sprint zie je wat ik deed, wat het opleverde en welke leeruitkomsten zijn aangetoond.
+      </p>
+
+      <div role="group" aria-label="Filter op leeruitkomst" className="flex flex-wrap gap-2">
+        <ToggleChip pressed={!filter} onClick={() => select()}>
           Alle
-        </button>
+        </ToggleChip>
         {LEARNING_OUTCOMES.map((lo) => (
-          <button
-            key={lo.id}
-            type="button"
-            aria-pressed={filter === lo.id}
-            onClick={() => setParams({ lu: lo.id })}
-            className={filter === lo.id ? 'text-accent' : 'text-muted'}
-          >
+          <ToggleChip key={lo.id} pressed={filter === lo.id} onClick={() => select(lo.id)}>
             {lo.id}
-          </button>
+          </ToggleChip>
         ))}
       </div>
-      <ol className="space-y-5">
-        {sprints.map((sprint) => (
-          <li key={sprint.number}>
-            <Link to={`/sprints/${sprint.number}`} viewTransition className="font-medium text-accent">
-              {sprint.title}
-            </Link>
-            <p className="text-sm text-muted">{sprint.period}</p>
-            <p>{hasContent(sprint) ? firstSentence(sprint.summary) : sprint.summary}</p>
-            <p className="mt-1 flex flex-wrap gap-1.5">
-              {sprint.demonstratedOutcomes.map((id) => (
+      <p className="mb-8 mt-3 text-small text-subtle">
+        Het filter kijkt alleen naar leeruitkomsten die in die sprint zijn beoordeeld als voldoende.
+      </p>
+
+      <p role="status" className="sr-only">
+        {sprints.length} {sprints.length === 1 ? 'sprint' : 'sprints'} getoond
+      </p>
+
+      {sprints.length > 0 ? (
+        <ItemList>
+          {sprints.map((sprint) => (
+            <ListItem
+              key={sprint.number}
+              to={`/sprints/${sprint.number}`}
+              meta={
+                <>
+                  <span className="block font-medium text-muted">Sprint {sprint.number}</span>
+                  <span className="block">{sprint.period}</span>
+                </>
+              }
+              title={sprintShortTitle(sprint)}
+              description={
+                hasContent(sprint) ? (
+                  firstSentence(sprint.summary)
+                ) : (
+                  <Placeholder>{`[AANVULLEN: resultaat van sprint ${sprint.number}]`}</Placeholder>
+                )
+              }
+              aside={sprint.demonstratedOutcomes.map((id) => (
                 <Tag key={id} id={id} />
               ))}
-            </p>
-          </li>
-        ))}
-      </ol>
+            />
+          ))}
+        </ItemList>
+      ) : (
+        <p className="rounded-md border border-dashed border-border px-4 py-6 text-muted">
+          Geen sprints gevonden waarin {filter} is aangetoond.
+        </p>
+      )}
     </div>
   );
 }

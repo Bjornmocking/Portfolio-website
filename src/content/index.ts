@@ -107,3 +107,6 @@ export const getAllPaths = (): string[] => [
   '/dagboek',
   '/over-mij',
 ];
+
+/** Sprint title without the "Sprint N: " prefix (the number is shown separately). */
+export const sprintShortTitle = (sprint: Sprint): string => sprint.title.replace(/^Sprint \d+:\s*/, '');

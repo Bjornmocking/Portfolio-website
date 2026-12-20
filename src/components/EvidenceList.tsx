@@ -1,5 +1,13 @@
 import { ArrowUpRight } from 'lucide-react';
-import type { EvidenceLink } from '../content/index';
+import type { EvidenceLink, EvidenceType } from '../content/index';
+
+const TYPE_LABELS: Record<EvidenceType, string> = {
+  app: 'Live app',
+  document: 'Document',
+  video: 'Video',
+  code: 'Code',
+  other: 'Overig',
+};
 
 export function EvidenceList({ links }: { links: EvidenceLink[] }) {
   return (
@@ -13,7 +21,8 @@ export function EvidenceList({ links }: { links: EvidenceLink[] }) {
             className="group flex items-start justify-between gap-4 py-4"
           >
             <span className="min-w-0">
-              <span className="block font-medium text-text transition-colors duration-150 group-hover:text-accent">
+              <span className="block text-label font-medium uppercase text-subtle">{TYPE_LABELS[link.type]}</span>
+              <span className="mt-1 block font-medium text-text transition-colors duration-150 group-hover:text-accent">
                 {link.title}
               </span>
               {link.description && (
