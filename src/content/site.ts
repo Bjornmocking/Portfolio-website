@@ -6,7 +6,7 @@ export const SITE: SiteInfo = {
   role: 'Commerciële economie, JustLease',
   subheading: 'Commercieel denken, AI-gedreven bouwen.',
   portfolioTitle: 'Portfolio Minor: Futureproof met AI!',
-  minorTitle: 'Minor Futureproof met AI! (30 EC)',
+  minorTitle: 'Minor Futureproof met AI (30 EC)',
   introText:
     'Welkom op mijn persoonlijke portfolio voor de minor "Futureproof met AI!". In deze online leeromgeving documenteer ik chronologisch mijn ontwikkeling, verkenningen, gebouwde AI-oplossingen en reflecties verdeeld over 8 intensieve sprints van elk twee weken.',
   heroText:

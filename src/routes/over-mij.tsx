@@ -10,7 +10,7 @@ export default function OverMij() {
   return (
     <div className="space-y-16">
       <header>
-        <SectionHeading as="h1" eyebrow={SITE.role} title="Over mij" />
+        <SectionHeading as="h1" title="Over mij" />
         <div className="-mt-2 flex flex-col gap-8 sm:flex-row sm:items-center">
           <img
             src={profilePhoto}
