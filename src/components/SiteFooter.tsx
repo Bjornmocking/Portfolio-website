@@ -1,0 +1,44 @@
+import { Link } from 'react-router';
+import { SITE, isPlaceholder } from '../content/index';
+import { Container } from './ui/Container';
+import { MaybePlaceholder } from './ui/Placeholder';
+import { NAV_ITEMS } from './SiteHeader';
+
+export function SiteFooter() {
+  return (
+    <footer className="mt-24 border-t border-border py-12">
+      <Container className="grid gap-10 sm:grid-cols-[1fr_auto]">
+        <div>
+          <p className="font-semibold text-text">{SITE.name}</p>
+          <p className="mt-1 text-small text-muted">{SITE.minorTitle}</p>
+          <ul className="mt-4 space-y-1 text-small text-muted">
+            <li>
+              E-mail: <MaybePlaceholder value={SITE.contact.email} />
+            </li>
+            <li>
+              LinkedIn:{' '}
+              {isPlaceholder(SITE.contact.linkedin) ? (
+                <MaybePlaceholder value={SITE.contact.linkedin} />
+              ) : (
+                <a href={SITE.contact.linkedin} className="text-accent hover:text-accent-hover" target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              )}
+            </li>
+          </ul>
+        </div>
+        <nav aria-label="Voettekst">
+          <ul className="space-y-1 text-small">
+            {NAV_ITEMS.map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} viewTransition className="inline-flex min-h-8 items-center text-muted transition-colors duration-150 hover:text-accent">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Container>
+    </footer>
+  );
+}

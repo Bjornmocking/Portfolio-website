@@ -11,25 +11,31 @@ const TYPE_LABELS: Record<Story['type'], string> = {
 /** One story with an optional "Lees meer" disclosure. The anchor stays as element id. */
 export function StoryBlock({ story }: { story: Story }) {
   return (
-    <article id={story.anchor ?? story.id} className="scroll-mt-24 space-y-2">
-      <p className="text-xs text-muted">{TYPE_LABELS[story.type]}</p>
-      <h3 className="text-lg font-semibold">{story.title}</h3>
-      <p className="whitespace-pre-line">{story.summary}</p>
-      {story.screenshotPlaceholder && <p className="text-sm text-muted">{story.screenshotPlaceholder}</p>}
+    <article id={story.anchor ?? story.id} className="scroll-mt-24 space-y-3">
+      <p className="text-label font-medium uppercase text-subtle">{TYPE_LABELS[story.type]}</p>
+      <h3 className="text-h3 font-semibold text-text">{story.title}</h3>
+      <p className="max-w-prose whitespace-pre-line text-muted">{story.summary}</p>
+      {story.screenshotPlaceholder && (
+        <p className="max-w-prose rounded-md border border-dashed border-subtle px-3 py-2 text-small text-muted">
+          {story.screenshotPlaceholder}
+        </p>
+      )}
       {story.outcomes && story.outcomes.length > 0 && (
-        <p className="flex flex-wrap items-center gap-1.5 text-sm text-muted">
+        <p className="flex flex-wrap items-center gap-1.5 text-small text-muted">
           {story.outcomesPrefix && <span>{story.outcomesPrefix}</span>}
           {story.outcomes.map((id) => (
-            <Tag key={id} id={id} />
+            <Tag key={id} id={id} variant={story.outcomesPrefix ? 'fitting' : 'achieved'} statusLabel={!story.outcomesPrefix} />
           ))}
         </p>
       )}
       {(story.details || story.flow || story.chart) && (
-        <details>
-          <summary className="cursor-pointer text-accent">Lees meer</summary>
-          <div className="mt-3 space-y-3">
-            {story.flow && <p className="text-sm text-muted">{story.flow.join(' → ')}</p>}
-            {story.details && <p className="whitespace-pre-line">{story.details}</p>}
+        <details className="group/details">
+          <summary className="inline-flex min-h-8 cursor-pointer items-center text-small text-accent transition-colors duration-150 hover:text-accent-hover">
+            Lees meer
+          </summary>
+          <div className="mt-3 space-y-4 border-l border-border pl-4">
+            {story.flow && <p className="text-small text-muted">{story.flow.join(' → ')}</p>}
+            {story.details && <p className="max-w-prose whitespace-pre-line text-muted">{story.details}</p>}
             {story.chart && <ShareBarChart chart={story.chart} />}
           </div>
         </details>

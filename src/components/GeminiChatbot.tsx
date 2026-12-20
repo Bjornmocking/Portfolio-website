@@ -128,84 +128,84 @@ export const GeminiChatbot: React.FC = () => {
   };
 
   return (
-    <section
-      id="gemini-chatbot-section"
-      className="border-b border-stone-200 bg-stone-50 py-14 sm:py-18"
-    >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-teal-300 bg-teal-50 text-teal-700">
-            <MessageSquareText className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="text-sm font-bold text-teal-700">
-              Gemini AI Chatbot
-            </div>
-            <h2 className="text-2xl font-bold tracking-tight text-stone-900">Mini chatbot</h2>
-          </div>
+    <section id="gemini-chatbot-section" aria-labelledby="chatbot-title">
+      <div className="mb-6 flex items-center gap-3">
+        <div className="flex size-9 items-center justify-center rounded-md border border-border bg-accent-soft text-accent">
+          <MessageSquareText className="size-4" aria-hidden="true" />
         </div>
+        <div>
+          <p className="text-label font-medium uppercase text-subtle">Gemini AI Chatbot</p>
+          <h2 id="chatbot-title" className="text-h3 font-semibold text-text">
+            Mini chatbot
+          </h2>
+        </div>
+      </div>
 
-        <div className="rounded-3xl border border-stone-200 bg-white p-4 sm:p-6 shadow-xl">
-          <div className="mb-4 rounded-xl border border-teal-300 bg-teal-50 px-3 py-2 text-sm text-teal-700">
-            Veilig verbonden via je eigen backend.
+      <div className="rounded-lg border border-border bg-surface p-4 sm:p-5">
+        <p className="mb-4 text-small text-subtle">Veilig verbonden via je eigen backend.</p>
+
+        {error && (
+          <div role="alert" className="mb-4 flex items-center gap-2 rounded-md border border-border bg-surface-raised px-3 py-2 text-small text-text">
+            <AlertCircle className="size-4 shrink-0 text-accent" aria-hidden="true" />
+            <span>{error}</span>
           </div>
+        )}
 
-          {error && (
-            <div className="mb-4 flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-800">
-              <AlertCircle className="h-4 w-4" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          <div
-            ref={messagesContainerRef}
-            className="mb-4 max-h-80 space-y-3 overflow-y-auto rounded-2xl border border-stone-200 bg-stone-50 p-4"
-          >
-            {messages.map((message, index) => (
-              <div
-                key={`${message.role}-${index}`}
-                className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
-              >
-                <div
-                  className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
-                    message.role === 'user'
-                      ? 'bg-teal-700 text-white'
-                      : 'border border-stone-300 bg-white text-stone-800'
-                  }`}
-                >
-                  {message.text}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
-            <input
-              type="text"
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              placeholder="Vraag iets over Bjorns portfolio..."
-              className="flex-1 rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-stone-900 placeholder-stone-400 focus:border-teal-600 focus:outline-none"
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
+        <div
+          ref={messagesContainerRef}
+          role="log"
+          aria-live="polite"
+          aria-label="Gesprek met de portfolio-assistent"
+          className="mb-4 max-h-80 space-y-3 overflow-y-auto rounded-md border border-border bg-bg p-4"
+        >
+          {messages.map((message, index) => (
+            <div
+              key={`${message.role}-${index}`}
+              className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
-              {loading ? (
-                <>
-                  <Sparkles className="h-4 w-4 animate-pulse" />
-                  <span>Bezig...</span>
-                </>
-              ) : (
-                <>
-                  <SendHorizonal className="h-4 w-4" />
-                  <span>Verstuur</span>
-                </>
-              )}
-            </button>
-          </form>
+              <div
+                className={`max-w-[85%] rounded-lg px-3 py-2 text-small ${
+                  message.role === 'user'
+                    ? 'bg-accent text-bg'
+                    : 'border border-border bg-surface-raised text-text'
+                }`}
+              >
+                {message.text}
+              </div>
+            </div>
+          ))}
         </div>
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+          <label htmlFor="chatbot-input" className="sr-only">
+            Jouw vraag
+          </label>
+          <input
+            id="chatbot-input"
+            type="text"
+            value={prompt}
+            onChange={(e) => setPrompt(e.target.value)}
+            placeholder="Vraag iets over Bjorns portfolio..."
+            className="min-h-11 flex-1 rounded-md border border-border bg-bg px-3.5 py-2.5 text-small text-text placeholder:text-subtle focus:border-accent"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-4 py-2.5 text-small font-medium text-bg transition-colors duration-150 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? (
+              <>
+                <Sparkles className="size-4 animate-pulse" aria-hidden="true" />
+                <span>Bezig...</span>
+              </>
+            ) : (
+              <>
+                <SendHorizonal className="size-4" aria-hidden="true" />
+                <span>Verstuur</span>
+              </>
+            )}
+          </button>
+        </form>
       </div>
     </section>
   );
