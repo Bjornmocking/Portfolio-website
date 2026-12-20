@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShareChart } from '../types';
+import { ShareChart } from '../content/index';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 interface ShareBarChartProps {

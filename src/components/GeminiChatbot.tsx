@@ -1,4 +1,6 @@
 import React, { FormEvent, useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router';
+import { getProject } from '../content/index';
 import { MessageSquareText, SendHorizonal, Sparkles, AlertCircle } from 'lucide-react';
 
 type ChatMessage = {
@@ -6,33 +8,23 @@ type ChatMessage = {
   text: string;
 };
 
-interface GeminiChatbotProps {
-  onNavigate?: (target: string) => void;
-}
-
-const model = (import.meta.env.VITE_GEMINI_MODEL as string | undefined) || 'gemini-flash-lite-latest';
-
-// Vriendelijke labels voor de navigate_to_section functie, gebruikt in het
-// bevestigingsbericht dat de chatbot toont zodra hij de pagina laat scrollen.
-const NAVIGATION_LABELS: Record<string, string> = {
-  hero: 'de homepage',
-  'about-me': '"Over mij"',
-  sprints: 'het sprintoverzicht',
-  'learning-outcomes': 'de leeruitkomsten',
-  'sprint-card-1': 'Sprint 1',
-  'sprint-card-2': 'Sprint 2',
-  'sprint-card-3': 'Sprint 3',
-  'sprint-card-4': 'Sprint 4',
-  'sprint-card-5': 'Sprint 5',
-  'sprint-card-6': 'Sprint 6',
-  'sprint-card-7': 'Sprint 7',
-  'sprint-card-8': 'Sprint 8',
-  'zoeklijst-app': 'de zoeklijst-app',
-  tokens: 'de story over tokens',
-  dashboard: 'het persoonlijke dashboard',
+/** Friendly label for a route path, shown in the confirmation message after navigating. */
+const labelForPath = (path: string): string => {
+  if (path === '/') return 'de homepage';
+  if (path === '/sprints') return 'het sprintoverzicht';
+  if (path === '/projecten') return 'de projecten';
+  if (path === '/leeruitkomsten') return 'de leeruitkomsten';
+  if (path === '/dagboek') return 'het dagboek';
+  if (path === '/over-mij') return '"Over mij"';
+  const sprint = path.match(/^\/sprints\/(\d+)$/);
+  if (sprint) return `Sprint ${sprint[1]}`;
+  const project = path.match(/^\/projecten\/(.+)$/);
+  if (project) return getProject(project[1])?.title ?? 'dat project';
+  return 'dat onderdeel';
 };
 
-export const GeminiChatbot: React.FC<GeminiChatbotProps> = ({ onNavigate }) => {
+export const GeminiChatbot: React.FC = () => {
+  const navigate = useNavigate();
   const [prompt, setPrompt] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -96,10 +88,10 @@ export const GeminiChatbot: React.FC<GeminiChatbotProps> = ({ onNavigate }) => {
 
       if (data?.functionCall?.name === 'navigate_to_section') {
         const target = data.functionCall.args?.target as string | undefined;
-        const label = (target && NAVIGATION_LABELS[target]) || 'dat onderdeel';
+        const label = target ? labelForPath(target) : 'dat onderdeel';
 
         if (target) {
-          onNavigate?.(target);
+          navigate(target, { viewTransition: true });
         }
 
         setMessages((prev) => {
@@ -120,15 +112,13 @@ export const GeminiChatbot: React.FC<GeminiChatbotProps> = ({ onNavigate }) => {
         updated[updated.length - 1] = { role: 'assistant', text: answer };
         return updated;
       });
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : 'Er ging iets mis bij het ophalen van het antwoord.';
-      setError(message);
+    } catch {
+      setError('Het antwoord kon niet worden opgehaald. Probeer het later opnieuw.');
       setMessages((prev) => {
         const updated = [...prev];
         updated[updated.length - 1] = {
           role: 'assistant',
-          text: 'Er ging iets mis. Controleer je API-key en probeer het opnieuw.',
+          text: 'Er ging iets mis bij het ophalen van het antwoord. Probeer het later opnieuw.',
         };
         return updated;
       });
@@ -158,9 +148,6 @@ export const GeminiChatbot: React.FC<GeminiChatbotProps> = ({ onNavigate }) => {
         <div className="rounded-3xl border border-stone-200 bg-white p-4 sm:p-6 shadow-xl">
           <div className="mb-4 rounded-xl border border-teal-300 bg-teal-50 px-3 py-2 text-sm text-teal-700">
             Veilig verbonden via je eigen backend.
-            {model && (
-              <span className="ml-2">Model: {model}</span>
-            )}
           </div>
 
           {error && (

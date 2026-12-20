@@ -1,12 +1,10 @@
 import 'dotenv/config';
 import tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
+import { reactRouter } from '@react-router/dev/vite';
 import {defineConfig, type Plugin} from 'vite';
 
-// Draait de Vercel serverless function (api/chat.js) rechtstreeks binnen de
-// Vite dev-server, zodat "npm run dev" alleen al genoeg is om de chatbot
-// lokaal te testen (geen losse "npm run dev:server" nodig).
+// Runs the Vercel serverless function (api/chat.js) inside the Vite dev server,
+// so "npm run dev" alone is enough to test the chatbot locally.
 const localApiPlugin = (): Plugin => ({
   name: 'local-api-chat',
   configureServer(server) {
@@ -54,12 +52,7 @@ const localApiPlugin = (): Plugin => ({
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), localApiPlugin()],
-    resolve: {
-      alias: {
-        '@': path.resolve(__dirname, '.'),
-      },
-    },
+    plugins: [tailwindcss(), reactRouter(), localApiPlugin()],
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify: file watching is disabled to prevent flickering during agent edits.
