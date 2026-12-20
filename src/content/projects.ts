@@ -93,18 +93,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: 'dagboekje',
-    title: 'Digitaal dagboekje',
-    description:
-      'Een werkend digitaal dagboekje met dagvragen, lokale opslag, een AI-spreuk via Gemini en Excel-export.',
-    featured: false,
-    stories: [{ sprint: 1, story: 's1-story-2' }],
-    evidenceIds: ['s1-ev-1', 's1-ev-2'],
-    result: "Losse app waarin ik voor het eerst met een eigen database (Supabase) werkte.",
-    // TODO(owner): optional reflection on this project (learned / keep / change).
-    reflection: undefined,
-  },
-  {
     slug: 'portfolio-website',
     title: 'Portfolio-website',
     description: 'Een portfolio-website die mijn minor-voortgang per sprint laat zien, met een chatbot.',

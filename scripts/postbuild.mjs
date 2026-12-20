@@ -1,8 +1,9 @@
 // Post-build steps:
 // 1. Copy the prerendered 404 page to build/client/404.html so Vercel serves the styled page for unknown URLs.
-// 2. Guard: fail the build when placeholders or private repository URLs leak into the output.
+// 2. Guard: fail the build when placeholders, private repository URLs or the removed practice app leak into the output.
 import { copyFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { GUARD_EXEMPT_LINES, NAVIGATION_TARGETS, SYSTEM_CONTEXT } from '../api/_context.js';
 
 const source = 'build/client/404/index.html';
 if (!existsSync(source)) {
@@ -20,6 +21,18 @@ const PRIVATE_REPOS = [
 ];
 const FORBIDDEN = ['[AANVULLEN', 'AANVULLEN:', 'Justlease'];
 
+// The removed practice app must not show up anywhere, except in the sprint 1 story that describes it.
+// HTML: that story is rendered as <article id="s1-story-2">, which is cut out before scanning.
+// Chat context: the generator lists the exact line(s) of that story in GUARD_EXEMPT_LINES.
+const REMOVED_APP = /dagboek/i;
+const EXEMPT_STORY_ID = 's1-story-2';
+const stripExemptStory = (html) =>
+  html.replace(new RegExp(`<article\\b[^>]*\\bid="${EXEMPT_STORY_ID}"[^>]*>[\\s\\S]*?</article>`, 'g'), '');
+const scannedContext = [
+  ...SYSTEM_CONTEXT.split('\n').filter((line) => !GUARD_EXEMPT_LINES.includes(line)),
+  ...NAVIGATION_TARGETS,
+].join('\n');
+
 const htmlFiles = [];
 const walk = (dir) => {
   for (const name of readdirSync(dir)) {
@@ -33,6 +46,8 @@ walk('build/client');
 const problems = [];
 for (const file of [...htmlFiles, 'api/_context.js']) {
   const text = readFileSync(file, 'utf8');
+  const scanned = file.endsWith('.html') ? stripExemptStory(text) : scannedContext;
+  if (REMOVED_APP.test(scanned)) problems.push(`${file}: mentions the removed practice app outside the sprint 1 story`);
   for (const needle of FORBIDDEN) {
     if (text.includes(needle)) problems.push(`${file}: contains "${needle}"`);
   }
@@ -45,4 +60,4 @@ if (problems.length > 0) {
   console.error(`postbuild guard FAILED:\n${problems.map((p) => `  - ${p}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`postbuild guard ok: ${htmlFiles.length} html files + api/_context.js have no placeholders or private repo URLs`);
+console.log(`postbuild guard ok: ${htmlFiles.length} html files + api/_context.js have no placeholders, private repo URLs or mentions of the removed practice app`);

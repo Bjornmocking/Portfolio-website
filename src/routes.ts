@@ -8,7 +8,6 @@ export default [
     route('projecten', 'routes/projecten.tsx'),
     route('projecten/:slug', 'routes/project.tsx'),
     route('leeruitkomsten', 'routes/leeruitkomsten.tsx'),
-    route('dagboek', 'routes/dagboek.tsx'),
     route('over-mij', 'routes/over-mij.tsx'),
     route('*', 'routes/not-found.tsx'),
   ]),

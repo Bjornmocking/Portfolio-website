@@ -10,7 +10,6 @@ export const NAV_ITEMS = [
   { to: '/sprints', label: 'Sprints' },
   { to: '/projecten', label: 'Projecten' },
   { to: '/leeruitkomsten', label: 'Leeruitkomsten' },
-  { to: '/dagboek', label: 'Dagboek' },
   { to: '/over-mij', label: 'Over mij' },
 ];
 

@@ -114,7 +114,6 @@ export const getAllPaths = (): string[] => [
   '/projecten',
   ...PROJECTS.map((p) => `/projecten/${p.slug}`),
   '/leeruitkomsten',
-  '/dagboek',
   '/over-mij',
 ];
 

@@ -30,10 +30,6 @@ const STATIC_PAGES: Record<string, { title: string; description: string }> = {
     title: 'Leeruitkomsten',
     description: 'Matrix van leeruitkomsten LU1 t/m LU5 tegen sprint 1 t/m 8, met een link naar het bewijs per cel.',
   },
-  '/dagboek': {
-    title: 'Dagboek',
-    description: getProject('dagboekje')?.description ?? 'Mijn digitale dagboekje.',
-  },
   '/over-mij': { title: 'Over mij', description: `${SITE.role}. ${SITE.subheading}` },
   '/404': { title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet of is verplaatst.' },
 };

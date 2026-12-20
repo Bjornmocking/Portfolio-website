@@ -29,10 +29,13 @@ for (const project of PROJECTS) {
 }
 
 // 3. Every evidence URL (and story anchor) of the old data file still exists.
-const old = execSync('git show main:src/data/initialData.ts', { encoding: 'utf8', maxBuffer: 10_000_000 });
+// The old data file was removed from main by the multipage redesign (d7f61b8); read it from the commit before.
+const old = execSync('git show d7f61b8^:src/data/initialData.ts', { encoding: 'utf8', maxBuffer: 10_000_000 });
 const oldUrls = new Set([...old.matchAll(/url:\s*'([^']+)'/g)].map((m) => m[1]));
 const newUrls = new Set(SPRINTS.flatMap((s) => s.evidenceLinks.map((l) => l.url)));
-for (const url of oldUrls) if (!newUrls.has(url)) fail(`missing evidence URL: ${url}`);
+// Evidence links of the removed practice app were dropped on purpose.
+const REMOVED_URLS = new Set(['https://dagboek-ten.vercel.app/', 'https://github.com/Bjornmocking/Dagboek.git']);
+for (const url of oldUrls) if (!newUrls.has(url) && !REMOVED_URLS.has(url)) fail(`missing evidence URL: ${url}`);
 const oldAnchors = [...old.matchAll(/anchor:\s*'([^']+)'/g)].map((m) => m[1]);
 const newAnchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => st.anchor)));
 for (const a of oldAnchors) if (!newAnchors.has(a)) fail(`missing story anchor: ${a}`);

@@ -14,7 +14,6 @@ const labelForPath = (path: string): string => {
   if (path === '/sprints') return 'het sprintoverzicht';
   if (path === '/projecten') return 'de projecten';
   if (path === '/leeruitkomsten') return 'de leeruitkomsten';
-  if (path === '/dagboek') return 'het dagboek';
   if (path === '/over-mij') return '"Over mij"';
   const sprint = path.match(/^\/sprints\/(\d+)$/);
   if (sprint) return `Sprint ${sprint[1]}`;

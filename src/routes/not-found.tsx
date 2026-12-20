@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router';
 import { Button } from '../components/ui/Button';
 import { ItemList, ListItem } from '../components/ui/ListItem';
 import { SectionHeading } from '../components/ui/SectionHeading';
@@ -9,7 +11,20 @@ export const meta = () => [
   { name: 'robots', content: 'noindex' },
 ];
 
+/** Removed pages that now point to sprint 1 (vercel.json does the same on the server). */
+const MOVED: Record<string, string> = {
+  '/dagboek': '/sprints/1',
+  '/projecten/dagboekje': '/sprints/1',
+};
+
 export default function NotFound() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const moved = MOVED[pathname.replace(/\/$/, '')];
+  useEffect(() => {
+    if (moved) navigate(moved, { replace: true });
+  }, [moved, navigate]);
+
   return (
     <div>
       <SectionHeading as="h1" eyebrow="404" title="Pagina niet gevonden" />

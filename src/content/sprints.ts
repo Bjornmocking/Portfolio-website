@@ -22,7 +22,7 @@ export const SPRINTS: Sprint[] = [
         type: 'learning',
         title: 'Vibe-coden leren met Google AI Studio, GitHub en Vercel',
         summary:
-          'Als beginnende AI-bouwer, wil ik leren vibe-coden, zodat ik zelf kleine AI-applicaties kan bouwen en live kan publiceren zonder te kunnen programmeren. Een werkend digitaal dagboekje gebouwd (met dagvragen, lokale opslag, een AI-spreuk via Gemini en Excel-export), gepubliceerd via GitHub naar Vercel en getest op desktop en mobiel.',
+          'Als beginnende AI-bouwer, wil ik leren vibe-coden, zodat ik zelf kleine AI-applicaties kan bouwen en live kan publiceren zonder te kunnen programmeren. Ik bouwde mijn eerste eigen app, met dagvragen, lokale opslag, een AI-spreuk via Gemini en Excel-export. Ik publiceerde de app via GitHub op Vercel en testte hem op desktop en mobiel. In sprint 2 koppelde ik deze oefenapp aan een eigen database (Supabase). Het was dus mijn eerste app met een eigen database.',
       },
       {
         id: 's1-story-3',
@@ -40,21 +40,6 @@ export const SPRINTS: Sprint[] = [
       },
     ],
     evidenceLinks: [
-      {
-        id: 's1-ev-1',
-        title: 'Live dagboekje',
-        url: 'https://dagboek-ten.vercel.app/',
-        type: 'app',
-        description: 'Werkend digitaal dagboekje (dagvragen, AI-spreuk via Gemini, Excel-export), gebouwd als leeroefening in vibe-coding.',
-      },
-      {
-        id: 's1-ev-2',
-        title: 'GitHub: Dagboek',
-        url: 'https://github.com/Bjornmocking/Dagboek.git',
-        private: true,
-        type: 'code',
-        description: 'Broncode van het dagboekje.',
-      },
       {
         id: 's1-ev-3',
         title: 'Live portfolio-website',
@@ -129,7 +114,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als beginnende AI-bouwer, wil ik vastleggen wat ik deze sprint leer door vast te lopen en problemen op te lossen, zodat mijn leerproces zichtbaar is en ik het kan hergebruiken in latere projecten.',
         details:
-          'Database en Supabase (oefenproject: dagboekje met database)\n- Het dagboekje sloeg niets op: na een refresh was alle data weg. Eerst SQLite geprobeerd, daarna overgestapt op Supabase omdat dat aansluit bij de lesstof en via MCP vanuit de editor aan te sturen is.\n- Een nieuw project starten zonder mijn portfolio te beschadigen: een aparte lege map in een eigen venster, los van de portfolio-repository.\n- De database laten praten met de app zonder sleutels in Git: API-sleutels in een .env-bestand (buiten Git via .gitignore) en Row Level Security ingesteld.\nWat ik hier leerde, heb ik daarna toegepast in de onboarding-assistent.\n\nClaude Code\n- Overgestapt van VS Code met Copilot naar Claude Code. De onboarding-assistent is daarmee gebouwd.\n- Obstakels: Gemini-modellen die niet meer beschikbaar waren (opgelost met herpogingen en een reservemodel), en de assistent die de Keurmerk-voorwaarden voor liet gaan op die van JustLease (opgelost door de JustLease-voorwaarden leidend te maken).\n\nMake.com\n- Eerste scenario gebouwd: productinformatie uit Google Sheets, Claude schrijft een productbeschrijving en zet die terug in de Sheet.\n- Obstakel: de tutorial was voor OpenAI, ik gebruikte Claude. Andere module, andere API-sleutel, en het eerste bericht moet van de "user" komen. Daarnaast leek de koppeling van een veld opgeslagen, maar was die niet bewaard in het scenario.\n- Daarna begonnen aan een opdracht om leads met AI te classificeren en via een Router te verwerken.',
+          'Database en Supabase (oefenproject: mijn oefenapp uit sprint 1, nu met database)\n- Ik koppelde de oefenapp aan een database, zodat de data na een refresh blijft staan. Eerst probeerde ik SQLite, daarna koos ik Supabase omdat dat aansluit bij de lesstof en via MCP vanuit de editor aan te sturen is.\n- Een nieuw project starten zonder mijn portfolio te beschadigen: een aparte lege map in een eigen venster, los van de portfolio-repository.\n- De database laten praten met de app zonder sleutels in Git: API-sleutels in een .env-bestand (buiten Git via .gitignore) en Row Level Security ingesteld.\nWat ik hier leerde, heb ik daarna toegepast in de onboarding-assistent.\n\nClaude Code\n- Overgestapt van VS Code met Copilot naar Claude Code. De onboarding-assistent is daarmee gebouwd.\n- Obstakels: Gemini-modellen die niet meer beschikbaar waren (opgelost met herpogingen en een reservemodel), en de assistent die de Keurmerk-voorwaarden voor liet gaan op die van JustLease (opgelost door de JustLease-voorwaarden leidend te maken).\n\nMake.com\n- Eerste scenario gebouwd: productinformatie uit Google Sheets, Claude schrijft een productbeschrijving en zet die terug in de Sheet.\n- Obstakel: de tutorial was voor OpenAI, ik gebruikte Claude. Andere module, andere API-sleutel, en het eerste bericht moet van de "user" komen. Daarnaast leek de koppeling van een veld opgeslagen, maar was die niet bewaard in het scenario.\n- Daarna begonnen aan een opdracht om leads met AI te classificeren en via een Router te verwerken.',
       },
       {
         id: 's2-story-4',
