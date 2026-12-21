@@ -720,7 +720,7 @@ export const SPRINTS: Sprint[] = [
     reflection: {
       learned:
         'Ik heb deze sprint geleerd hoe ik veilig omga met echte klantdata en hoe ik een demo app omzet in een werkende app met echte gegevens. Ook heb ik geleerd hoe ik inlogmogelijkheden maak voor de gebruikers van mijn app en hoe ik geld kan ontvangen voor iets wat ik zelf heb gemaakt. En hoe ik een schoolproject omzet in een business idee.',
-      keep: 'In sprint 8 wil ik de app verder uitbreiden, zodat hij helemaal naar wens is voordat de proefmaand eindigt. Ik wil een goede betaalmethode regelen en een KvK aanvragen.',
+      keep: 'In sprint 8 wil ik de proefmaand afronden en afspraken maken over het vervolg met de makelaar.',
       change:
         'Ik wil tijdens de proefmaand wekelijks contact hebben met de makelaar. De feedback van de week komt op zondagavond, ik werk er maandag aan en dinsdag staat het in de app. Ook na de proefmaand wil ik afspreken dat feedback binnen een week verwerkt is, behalve bij grote uitbreidingen.',
     },
