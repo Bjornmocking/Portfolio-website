@@ -1,11 +1,10 @@
 import { Link } from 'react-router';
 import {
-  ABOVE_LEVEL_MINIMUM,
   LEARNING_OUTCOMES,
   visibleSprints,
-  getOutcomeProgress,
-  getTotalAchieved,
 } from '../content/index';
+import { OutcomeCards } from '../components/OutcomeCards';
+import { ExplainedText } from '../components/glossary/ExplainedText';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
@@ -13,51 +12,18 @@ import { pageMeta } from '../lib/meta';
 export const meta = () => pageMeta('/leeruitkomsten');
 
 export default function Leeruitkomsten() {
-  const progress = getOutcomeProgress();
-  const total = getTotalAchieved();
-  const short = ABOVE_LEVEL_MINIMUM - total;
-  const belowMinimum = progress.filter((p) => p.achieved < p.required);
-
   return (
     <div>
       <SectionHeading as="h1" eyebrow="Beoordeling" title="Leeruitkomsten" />
       <p className="-mt-4 mb-10 max-w-prose text-muted">
-        Per leeruitkomst zie je in welke sprint die is aangetoond. Alleen leeruitkomsten die als voldoende zijn beoordeeld tellen mee.
+        <ExplainedText text="Een leeruitkomst is iets wat ik aan het eind van de minor moet kunnen. Hier zie je hoe vaak ik elke leeruitkomst heb aangetoond en in welke sprint. Alleen wat mijn docent met een voldoende beoordeelde, telt mee." />
       </p>
 
       <section aria-labelledby="voortgang" className="mb-14">
         <h2 id="voortgang" className="sr-only">
           Voortgang per leeruitkomst
         </h2>
-        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
-          {progress.map((p) => {
-            const lo = LEARNING_OUTCOMES.find((l) => l.id === p.id)!;
-            const pct = Math.min(100, Math.round((p.achieved / p.required) * 100));
-            return (
-              <li key={p.id}>
-                <p className="flex items-baseline gap-2">
-                  <Tag id={p.id} />
-                  <span className="text-small text-muted">{lo.title}</span>
-                </p>
-                <p className="mt-2 text-h3 font-semibold text-text">
-                  {p.achieved} <span className="text-small font-normal text-subtle">{p.achieved === 1 ? 'voldoende' : 'voldoendes'}, minimaal {p.required} nodig</span>
-                </p>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-sm bg-surface-raised" aria-hidden="true">
-                  <div className="h-full rounded-sm bg-accent" style={{ width: `${pct}%` }} />
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="mt-8 max-w-prose text-text">
-          Totaal {total} voldoendes
-          {short > 0 ? `, nog ${short} te gaan voor Boven niveau.` : ', genoeg voor Boven niveau.'}{' '}
-          <span className="text-muted">
-            {belowMinimum.length === 0
-              ? 'Alle minimumeisen per leeruitkomst zijn gehaald.'
-              : `Nog te gaan voor het minimum: ${belowMinimum.map((p) => p.id).join(', ')}.`}
-          </span>
-        </p>
+        <OutcomeCards />
       </section>
 
       <section aria-labelledby="matrix">

@@ -169,6 +169,18 @@ body[data-scroll-locked] {
   overflow: hidden;
 }
 
+/* === Outcome cards: progress ring draw-in (armed after hydration) === */
+.outcome-ring[data-ring="pending"] .outcome-arc {
+  stroke-dashoffset: 101;
+}
+.outcome-ring[data-ring="shown"] .outcome-arc {
+  transition: stroke-dashoffset 700ms ease-out;
+}
+.outcome-ring[data-ring="shown"] .outcome-arc-extra {
+  transition: stroke-dashoffset 400ms ease-out 500ms;
+}
+/* === End outcome cards === */
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
