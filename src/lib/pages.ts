@@ -20,15 +20,15 @@ const STATIC_PAGES: Record<string, { title: string; description: string }> = {
   '/': { title: SITE.name, description: SITE.heroText },
   '/sprints': {
     title: 'Sprints',
-    description: 'Overzicht van sprint 1 t/m 8 van de minor Futureproof met AI!, met de aangetoonde leeruitkomsten per sprint.',
+    description: 'Alle sprints van de minor Futureproof met AI. Per sprint zie je wat ik deed en welke leeruitkomsten ik aantoonde.',
   },
   '/projecten': {
     title: 'Projecten',
-    description: 'Mijn losse projecten uit de minor Futureproof met AI!, als case studies.',
+    description: 'De projecten die ik bouwde tijdens de minor Futureproof met AI, en hoe ze samenhangen.',
   },
   '/leeruitkomsten': {
     title: 'Leeruitkomsten',
-    description: 'Matrix van leeruitkomsten LU1 t/m LU5 tegen alle sprints, met een link naar het bewijs per cel.',
+    description: 'Vijf dingen die ik aan het eind van de minor moet kunnen, en in welke sprints ik ze heb aangetoond.',
   },
   '/over-mij': { title: 'Over mij', description: `${SITE.role}. ${SITE.subheading}` },
   '/404': { title: 'Pagina niet gevonden', description: 'Deze pagina bestaat niet of is verplaatst.' },
@@ -47,7 +47,7 @@ export function getPageInfo(path: string): PageInfo {
       return {
         path,
         title: `Sprint ${s.number}: ${sprintShortTitle(s)}`,
-        description: clampDescription(result || `Sprint ${s.number} van de minor Futureproof met AI! (${s.period}).`),
+        description: clampDescription(result || `Sprint ${s.number} van de minor Futureproof met AI (${s.period}).`),
       };
     }
   }

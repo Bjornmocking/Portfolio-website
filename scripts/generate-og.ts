@@ -45,7 +45,7 @@ async function render(title: string, slug: string) {
     ]),
     el('div', { flexDirection: 'column' }, [
       el('div', { fontSize: 38, fontWeight: 700, color: colors.text }, SITE.name),
-      el('div', { fontSize: 28, color: colors.muted, marginTop: 8 }, 'Minor Futureproof met AI!'),
+      el('div', { fontSize: 28, color: colors.muted, marginTop: 8 }, 'Minor Futureproof met AI'),
     ]),
   ]);
   const svg = await satori(tree as never, { width: 1200, height: 630, fonts });

@@ -5,10 +5,8 @@ export const SITE: SiteInfo = {
   name: 'Bjorn Mocking',
   role: 'Commerciële economie, JustLease',
   subheading: 'Commercieel denken, bouwen met AI.',
-  portfolioTitle: 'Portfolio Minor: Futureproof met AI!',
+  portfolioTitle: 'Portfolio Minor: Futureproof met AI',
   minorTitle: 'Minor Futureproof met AI (30 EC)',
-  introText:
-    'Welkom op mijn persoonlijke portfolio voor de minor "Futureproof met AI!". In deze online leeromgeving documenteer ik chronologisch mijn ontwikkeling, verkenningen, gebouwde AI-oplossingen en reflecties verdeeld over 8 intensieve sprints van elk twee weken.',
   heroText:
     'Accountmanager bij JustLease en student Commerciële Economie. In de minor Futureproof met AI bouw ik AI-tools die echte problemen oplossen.',
   bio:
@@ -21,3 +19,13 @@ export const SITE: SiteInfo = {
   },
 };
 
+
+/** Short explanation for visitors who have never heard of the minor. */
+export const WHAT_IS_THIS = {
+  title: 'Wat is dit?',
+  steps: [
+    { title: 'Een minor over AI', text: 'Futureproof met AI is een onderdeel van mijn studie. Ik leer er hoe ik AI kan gebruiken in mijn vak.' },
+    { title: 'Werken in sprints', text: 'Ik werk in sprints van een paar weken. Elke sprint laat ik mijn werk zien aan mijn docent.' },
+    { title: 'Vijf leeruitkomsten', text: 'Aan het eind moet ik vijf dingen kunnen. Dat zijn de leeruitkomsten, en die toon ik aan met mijn projecten.' },
+  ],
+};
