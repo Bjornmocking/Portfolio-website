@@ -1,0 +1,46 @@
+import { useId } from 'react';
+
+/** Native range input with a visible label and value. */
+export function Slider({
+  label,
+  value,
+  valueText,
+  min,
+  max,
+  step,
+  onChange,
+}: {
+  label: string;
+  value: number;
+  /** Value with its unit, shown next to the label and read by screen readers. */
+  valueText: string;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (value: number) => void;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-4 text-small">
+        <label htmlFor={id} className="font-medium text-text">
+          {label}
+        </label>
+        <span aria-hidden="true" className="tabular-nums text-accent">
+          {valueText}
+        </span>
+      </div>
+      <input
+        id={id}
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        aria-valuetext={valueText}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="h-11 w-full cursor-pointer accent-accent"
+      />
+    </div>
+  );
+}
