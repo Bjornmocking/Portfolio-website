@@ -1,15 +1,21 @@
 import type { ReactNode } from 'react';
+import { ExplainedText } from './glossary/ExplainedText';
 import { SectionHeading } from './ui/SectionHeading';
 import { isFilled } from '../content/index';
+import { splitTerms } from '../lib/glossary';
 import type { SprintReflection } from '../content/types';
 
 /** Splits text on blank lines into paragraphs, keeping single line breaks. */
 export function Paragraphs({ text, className = '' }: { text: string; className?: string }) {
+  const paragraphs = text.split('\n\n');
+  // A word is explained once per text: each paragraph skips what an earlier one already explains.
+  const explained = (end: number) =>
+    new Set(splitTerms(paragraphs.slice(0, end).join('\n\n')).flatMap((p) => (typeof p === 'string' ? [] : [p.entry.id])));
   return (
     <div className={`max-w-prose space-y-4 text-muted ${className}`}>
-      {text.split('\n\n').map((paragraph, i) => (
+      {paragraphs.map((paragraph, i) => (
         <p key={i} className="whitespace-pre-line">
-          {paragraph}
+          <ExplainedText text={paragraph} skip={explained(i)} />
         </p>
       ))}
     </div>
@@ -43,7 +49,7 @@ export function CaseHeader({
       <p className="mb-3 text-small text-subtle">{eyebrow}</p>
       <h1 className="max-w-prose text-h1 font-semibold text-text">{title}</h1>
       <p id="doel" className="mt-5 max-w-prose scroll-mt-24 text-muted">
-        {lead}
+        {typeof lead === 'string' ? <ExplainedText text={lead} /> : lead}
       </p>
       {children}
     </header>
@@ -91,7 +97,9 @@ export function ReflectionList({ reflection }: { reflection: SprintReflection })
       {REFLECTION_LABELS.filter(([key]) => isFilled(reflection[key])).map(([key, label]) => (
         <div key={key}>
           <dt className="text-label font-medium uppercase text-subtle">{label}</dt>
-          <dd className="mt-1 text-muted">{reflection[key]}</dd>
+          <dd className="mt-1 text-muted">
+            <ExplainedText text={reflection[key] ?? ''} />
+          </dd>
         </div>
       ))}
     </dl>
