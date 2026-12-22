@@ -9,6 +9,7 @@
     "build": "react-router build",
     "postbuild": "node scripts/postbuild.mjs",
     "preview": "vite preview --outDir build/client",
+    "test": "tsx --test src/lib/matchscore.test.ts",
     "check:content": "tsx scripts/check-content.ts",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "npm run typecheck",
