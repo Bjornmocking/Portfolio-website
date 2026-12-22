@@ -1,11 +1,11 @@
 import { PROJECT_KEYWORDS } from './chat';
-import { PROJECT_CONNECTIONS } from './connections';
+import { BASIS_LABEL, CONNECTION_LABELS, PROJECT_CONNECTIONS } from './connections';
 import { GLOSSARY } from './glossary';
 import { LEARNING_OUTCOMES, REQUIRED_COUNTS } from './outcomes';
 import { PLAYGROUND } from './playground';
 import { SPRINTS } from './sprints';
 import { PROJECTS } from './projects';
-import type { ConnectionKind, EvidenceLink, LearningOutcomeId, Project, Sprint, SprintFeedback, Story } from './types';
+import type { EvidenceLink, LearningOutcomeId, Project, Sprint, SprintFeedback, Story } from './types';
 
 export * from './types';
 export * from './outcomes';
@@ -16,6 +16,7 @@ export * from './playground';
 export * from './chat';
 export * from './glossary';
 export * from './connections';
+export * from './project-page';
 
 /** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
 /** True when at least one part of a reflection has real text. */
@@ -122,7 +123,8 @@ export const getProjectSprints = (project: Project): number[] =>
 
 export interface RelatedProject {
   project: Project;
-  kind: ConnectionKind;
+  /** Kind of connection, seen from the given project. */
+  label: string;
   reason: string;
 }
 
@@ -131,7 +133,7 @@ export const getRelatedProjects = (slug: string): RelatedProject[] =>
   PROJECT_CONNECTIONS.flatMap((c) => {
     const other = c.from === slug ? c.to : c.to === slug ? c.from : undefined;
     const project = other && getProject(other);
-    return project ? [{ project, kind: c.kind, reason: c.reason }] : [];
+    return project ? [{ project, label: c.kind === 'builds-on' && c.to === slug ? BASIS_LABEL : CONNECTION_LABELS[c.kind], reason: c.reason }] : [];
   });
 
 export const getGlossaryEntry = (id: string) => GLOSSARY.find((g) => g.id === id);

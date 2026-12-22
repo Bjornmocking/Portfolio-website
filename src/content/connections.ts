@@ -21,6 +21,9 @@ export const CONNECTION_LABELS: Record<ConnectionKind, string> = {
   sprint: 'Zelfde sprint',
 };
 
+/** Label seen from the earlier project of a "builds-on" connection. */
+export const BASIS_LABEL = 'Basis voor';
+
 export const NETWORK_TEXT = {
   title: 'Hoe mijn projecten samenhangen',
   intro: 'Elk bolletje is een project. Een lijn betekent dat twee projecten iets met elkaar te maken hebben. Wijs een bolletje aan om te zien wat.',
