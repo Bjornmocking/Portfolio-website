@@ -35,8 +35,12 @@ for (const project of PROJECTS) {
 const old = execSync('git show d7f61b8^:src/data/initialData.ts', { encoding: 'utf8', maxBuffer: 10_000_000 });
 const oldUrls = new Set([...old.matchAll(/url:\s*'([^']+)'/g)].map((m) => m[1]));
 const newUrls = new Set(SPRINTS.flatMap((s) => s.evidenceLinks.map((l) => l.url)));
-// Evidence links of the removed practice app were dropped on purpose.
-const REMOVED_URLS = new Set(['https://dagboek-ten.vercel.app/', 'https://github.com/Bjornmocking/Dagboek.git']);
+// Dropped on purpose: the removed practice app, and the client's own app (now a label without a link).
+const REMOVED_URLS = new Set([
+  'https://dagboek-ten.vercel.app/',
+  'https://github.com/Bjornmocking/Dagboek.git',
+  'https://zoeklijst-app.vercel.app/vandaag',
+]);
 for (const url of oldUrls) if (!newUrls.has(url) && !REMOVED_URLS.has(url)) fail(`missing evidence URL: ${url}`);
 const oldAnchors = [...old.matchAll(/anchor:\s*'([^']+)'/g)].map((m) => m[1]);
 const newAnchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => st.anchor)));
@@ -50,7 +54,7 @@ const privateUrls = [
   'https://github.com/Bjornmocking/potje-padel',
 ];
 for (const link of SPRINTS.flatMap((s) => s.evidenceLinks)) {
-  if (privateUrls.includes(link.url) && !link.private) fail(`${link.id}: private repository not flagged private`);
+  if (link.url && privateUrls.includes(link.url) && !link.private) fail(`${link.id}: private repository not flagged private`);
 }
 
 // 5. Teacher feedback: every Gert entry has parts, and every part is an exact substring of the comment.
@@ -73,6 +77,9 @@ for (const sprint of SPRINTS) {
     if (!f.from.startsWith('Docent (Gert)')) continue;
     if (f.comment.includes('nog niet op niveau')) fail(`sprint ${sprint.number}: unachieved teacher quote is visible`);
   }
+}
+for (const link of SPRINTS.flatMap((s) => s.evidenceLinks)) {
+  if (!link.url && !link.accessNote) fail(`${link.id}: evidence has neither a URL nor an access note`);
 }
 if (visibleSprints().some((s) => s.stories.length === 0)) fail('a sprint without stories is visible');
 

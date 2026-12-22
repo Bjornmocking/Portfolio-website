@@ -88,17 +88,22 @@ export const getProjectStories = (project: Project): ProjectStory[] =>
     return sprint && story ? [{ sprint, story }] : [];
   });
 
-/** Evidence links of a project, de-duplicated by URL. */
+/** Evidence links of a project, de-duplicated by URL, or by title when there is no URL. */
 export const getProjectEvidence = (project: Project): EvidenceLink[] => {
   const all = SPRINTS.flatMap((s) => s.evidenceLinks);
   const seen = new Set<string>();
   return project.evidenceIds.flatMap((id) => {
     const link = all.find((l) => l.id === id);
-    if (!link || seen.has(link.url)) return [];
-    seen.add(link.url);
+    const key = link?.url ?? link?.title;
+    if (!link || !key || seen.has(key)) return [];
+    seen.add(key);
     return [link];
   });
 };
+
+/** Text that replaces the link of an evidence item, or undefined when it can be opened. */
+export const evidenceNote = (link: EvidenceLink): string | undefined =>
+  link.accessNote ?? (link.private ? 'Privé repository, op aanvraag' : undefined);
 
 /** Outcomes the project's stories are labelled with ("Past bij", not an assessment). */
 export const getProjectOutcomes = (project: Project): LearningOutcomeId[] => {

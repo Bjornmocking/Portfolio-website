@@ -6,6 +6,7 @@ import {
   ABOVE_LEVEL_MINIMUM,
   LEARNING_OUTCOMES,
   PLAYGROUND,
+  evidenceNote,
   PROJECTS,
   visibleFeedback,
   visibleSprints,
@@ -54,7 +55,7 @@ const sprintBlock = (sprint: Sprint): string => {
   if (sprint.evidenceLinks.length > 0) {
     lines.push(
       `Bewijsstukken: ${sprint.evidenceLinks
-        .map((l) => (l.private ? `"${l.title}" (privé repository, op aanvraag)` : `"${l.title}" (${l.url})`))
+        .map((l) => (evidenceNote(l) ? `"${l.title}" (${evidenceNote(l)})` : `"${l.title}" (${l.url})`))
         .join(', ')}.`,
     );
   }

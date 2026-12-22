@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { evidenceNote } from '../content/index';
 import type { EvidenceLink, EvidenceType } from '../content/index';
 
 const TYPE_LABELS: Record<EvidenceType, string> = {
@@ -13,11 +14,11 @@ export function EvidenceList({ links }: { links: EvidenceLink[] }) {
   return (
     <ul className="dim-list divide-y divide-border border-y border-border">
       {links.map((link) =>
-        link.private ? (
+        evidenceNote(link) ? (
           <li key={link.id} className="py-4">
             <span className="block text-label font-medium uppercase text-subtle">{TYPE_LABELS[link.type]}</span>
             <span className="mt-1 block font-medium text-text">{link.title}</span>
-            <span className="mt-1 block text-small text-muted">Privé repository, op aanvraag</span>
+            <span className="mt-1 block text-small text-muted">{evidenceNote(link)}</span>
           </li>
         ) : (
         <li key={link.id}>

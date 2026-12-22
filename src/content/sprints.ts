@@ -416,7 +416,7 @@ export const SPRINTS: Sprint[] = [
           'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik bij een vrijgekomen pand direct zien welke zoekende bedrijven erbij passen, met een matchscore, zodat ik sneller de juiste klant bel en geen kansen op de zoeklijst mis.\n\nStatus: testfase. De makelaar en zijn collega testen deze week, hun feedback verwerk ik in sprint 6.',
         screenshotPlaceholder: 'Screenshots volgen. Ik lever ze later aan, met verzonnen data.',
         details:
-          'Probleem: de zoeklijst in Excel, het CRM en Mailchimp liepen door elkaar.\n\nWat er staat:\n• Een app met zoekers en panden en een matchscore van 0 tot 100.\n• Bestemming is een harde eis. Daarna tellen oppervlakte, budget en gebied mee, met een marge per kenmerk.\n• De lijst staat op kansscore: de matchscore keer een factor voor hoe recent er contact was.\n• Een zoekformulier waarin klanten zelf hun wensen invullen. De makelaar beoordeelt het eerst.\n• Een overzicht van nieuwe zoekers die nog in Mailchimp moeten.\n• Een klantkaart met status en contactmomenten.\n• Inloggen per gebruiker.\n\nTechniek, in één zin:\n• Next.js: het framework waarmee de app als website is gebouwd.\n• Vercel: de dienst die de app online zet.\n• Supabase (Postgres) in een EU-regio (Frankfurt): de database en het inloggen, met de gegevens in Frankfurt.\n• Row Level Security (RLS): een regel in de database waardoor een gebruiker alleen de gegevens van het eigen kantoor ziet, aan op alle tabellen.\n• Database-functies (RPC): kleine functies in de database die het openbare formulier aanroept, zodat dat formulier niet zelf in de tabellen schrijft.\n• PLAN.md: het plan waarop Claude Code de app in fases bouwde.\n\nHoe: ik deed de intake met de makelaar via een vriend die er werkt. De matchregels hebben we samen afgestemd, daarna is de app gebouwd. Claude Code schreef de code, ik was opdrachtgever, product owner en tester.\n\nVervolg:\n• De AVG afwegingen heb ik in sprint 6 uitgezocht: verwerkersovereenkomst, bewaartermijn, Mailchimp en welke data met AI in aanraking komt.\n\nDe klant blijft anoniem en er staan geen echte klantgegevens op deze site. Onder bewijsstukken staat een link naar de zoeklijst van de app.',
+          'Probleem: de zoeklijst in Excel, het CRM en Mailchimp liepen door elkaar.\n\nWat er staat:\n• Een app met zoekers en panden en een matchscore van 0 tot 100.\n• Bestemming is een harde eis. Daarna tellen oppervlakte, budget en gebied mee, met een marge per kenmerk.\n• De lijst staat op kansscore: de matchscore keer een factor voor hoe recent er contact was.\n• Een zoekformulier waarin klanten zelf hun wensen invullen. De makelaar beoordeelt het eerst.\n• Een overzicht van nieuwe zoekers die nog in Mailchimp moeten.\n• Een klantkaart met status en contactmomenten.\n• Inloggen per gebruiker.\n\nTechniek, in één zin:\n• Next.js: het framework waarmee de app als website is gebouwd.\n• Vercel: de dienst die de app online zet.\n• Supabase (Postgres) in een EU-regio (Frankfurt): de database en het inloggen, met de gegevens in Frankfurt.\n• Row Level Security (RLS): een regel in de database waardoor een gebruiker alleen de gegevens van het eigen kantoor ziet, aan op alle tabellen.\n• Database-functies (RPC): kleine functies in de database die het openbare formulier aanroept, zodat dat formulier niet zelf in de tabellen schrijft.\n• PLAN.md: het plan waarop Claude Code de app in fases bouwde.\n\nHoe: ik deed de intake met de makelaar via een vriend die er werkt. De matchregels hebben we samen afgestemd, daarna is de app gebouwd. Claude Code schreef de code, ik was opdrachtgever, product owner en tester.\n\nVervolg:\n• De AVG afwegingen heb ik in sprint 6 uitgezocht: verwerkersovereenkomst, bewaartermijn, Mailchimp en welke data met AI in aanraking komt.\n\nDe klant blijft anoniem en er staan geen echte klantgegevens op deze site.',
       },
       {
         id: 's5-story-2',
@@ -473,7 +473,7 @@ export const SPRINTS: Sprint[] = [
       {
         id: 's5-ev-3',
         title: 'Zoeklijst-app: de zoeklijst van vandaag',
-        url: 'https://zoeklijst-app.vercel.app/vandaag',
+        accessNote: 'Live bij de klant, achter login',
         type: 'app',
         description: 'De zoeklijst in de app, voor de makelaar.',
       },
@@ -541,7 +541,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik de zoeklijst-app kunnen gebruiken om bij elk vrijgekomen pand direct de juiste zoeker te bellen, zodat ik niet meer met losse lijsten werk.\n\nStatus: de app wordt getest met testgegevens. Deze sprint heb ik de demogegevens actueel gemaakt en een demo van vijf minuten voorbereid.',
         details:
-          'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo opgenomen wat er nog komt: echte klantgegevens pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.\n\nVerder:\n• De leadbronnen en de export voor Mailchimp bouwde ik in sprint 5.\n• Er staan alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login. Onder bewijsstukken staat een link naar de zoeklijst.',
+          'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo opgenomen wat er nog komt: echte klantgegevens pas na akkoord van de opdrachtgever en na de maatregelen uit het AVG onderzoek.\n\nVerder:\n• De leadbronnen en de export voor Mailchimp bouwde ik in sprint 5.\n• Er staan alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login.',
       },
       {
         id: 's6-story-2',
@@ -586,7 +586,7 @@ export const SPRINTS: Sprint[] = [
       {
         id: 's6-ev-4',
         title: 'Zoeklijst-app: de zoeklijst van vandaag',
-        url: 'https://zoeklijst-app.vercel.app/vandaag',
+        accessNote: 'Live bij de klant, achter login',
         type: 'app',
         description: 'De zoeklijst in de app, voor de makelaar.',
       },

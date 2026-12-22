@@ -23,7 +23,7 @@ const PRIVATE_REPOS = [
 ];
 // 'nog niet op niveau' is a teacher quote about an outcome that was not achieved; it is filtered at display time.
 // A hidden sprint (without stories) must not leave a page, a link or a chat context block behind.
-const FORBIDDEN = ['[AANVULLEN', 'AANVULLEN:', 'Justlease', 'nog niet op niveau', 'sprints/8', 'Sprint 8 (', 'KvK', 'betaalmethode'];
+const FORBIDDEN = ['[AANVULLEN', 'AANVULLEN:', 'Justlease', 'nog niet op niveau', 'sprints/8', 'Sprint 8 (', 'KvK', 'betaalmethode', 'zoeklijst-app.vercel.app'];
 if (existsSync('build/client/sprints/8')) {
   console.error('postbuild: build/client/sprints/8 exists; a sprint without stories must stay hidden');
   process.exit(1);
