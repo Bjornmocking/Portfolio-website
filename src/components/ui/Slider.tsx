@@ -5,6 +5,7 @@ export function Slider({
   label,
   value,
   valueText,
+  spokenText = valueText,
   min,
   max,
   step,
@@ -12,8 +13,10 @@ export function Slider({
 }: {
   label: string;
   value: number;
-  /** Value with its unit, shown next to the label and read by screen readers. */
+  /** Value with its unit, shown next to the label. */
   valueText: string;
+  /** What screen readers hear, when that should be more than `valueText`. */
+  spokenText?: string;
   min: number;
   max: number;
   step: number;
@@ -37,9 +40,9 @@ export function Slider({
         max={max}
         step={step}
         value={value}
-        aria-valuetext={valueText}
+        aria-valuetext={spokenText}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-11 w-full cursor-pointer accent-accent"
+        className="h-11 w-full cursor-pointer accent-accent focus-visible:outline-offset-0"
       />
     </div>
   );

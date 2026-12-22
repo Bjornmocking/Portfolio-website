@@ -45,6 +45,15 @@
   --text-label--line-height: 1.2;
   --text-label--letter-spacing: 0.08em;
 
+  /* Presentation slides: scale with the screen so they are readable on a projector, and fit its height. */
+  --text-slide-title: clamp(1.875rem, min(1rem + 3.6vw, 11vh), 6rem);
+  --text-slide-title--line-height: 1.1;
+  --text-slide-title--letter-spacing: -0.03em;
+  --text-slide-body: clamp(1.25rem, min(0.75rem + 1.8vw, 5.5vh), 3.25rem);
+  --text-slide-body--line-height: 1.4;
+  --text-slide-small: clamp(1rem, min(0.7rem + 0.9vw, 3.4vh), 2rem);
+  --text-slide-small--line-height: 1.4;
+
   /* Radius */
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -138,6 +147,17 @@ body {
 ::view-transition-new(root) {
   animation-duration: var(--duration-base);
   animation-timing-function: var(--ease-out-soft);
+}
+
+/* New slide in the presentation mode. */
+.slide-in {
+  animation: slide-in var(--duration-base) var(--ease-out-soft);
+}
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 /* Subtle accent glow behind the header area. */

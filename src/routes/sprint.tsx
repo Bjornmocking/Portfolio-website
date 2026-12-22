@@ -15,6 +15,7 @@ import type { LearningOutcomeId, Sprint as SprintData } from '../content/index';
 import { CaseHeader, CaseLayout, CaseSection, Paragraphs, ReflectionList } from '../components/CaseStudy';
 import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
+import { PresentButton } from '../components/PresentButton';
 import { StoryBlock } from '../components/StoryBlock';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { PrevNext } from '../components/ui/PrevNext';
@@ -78,7 +79,11 @@ export default function SprintPage({ params }: Route.ComponentProps) {
   return (
     <article>
       <Breadcrumb items={[{ label: 'Home', to: '/' }, { label: 'Sprints', to: '/sprints' }, { label: `Sprint ${sprint.number}` }]} />
-      <CaseHeader eyebrow={`Sprint ${sprint.number} · ${sprint.period}`} title={title} lead={sprint.theme} />
+      <CaseHeader eyebrow={`Sprint ${sprint.number} · ${sprint.period}`} title={title} lead={sprint.theme}>
+        <div className="mt-6">
+          <PresentButton key={sprint.number} sprint={sprint} />
+        </div>
+      </CaseHeader>
 
       <CaseLayout toc={toc}>
         {started && (
