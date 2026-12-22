@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import type { Route } from './+types/project';
 import {
+  PLAYGROUND,
   PROJECTS,
   getOutcome,
   getProject,
@@ -15,6 +16,7 @@ import {
 import { CaseHeader, CaseLayout, CaseSection, Paragraphs, ReflectionList } from '../components/CaseStudy';
 import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
+import { MatchPlaygroundSection } from '../components/MatchPlaygroundSection';
 import { StoryBlock } from '../components/StoryBlock';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { PrevNext } from '../components/ui/PrevNext';
@@ -36,6 +38,8 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   const prev = PROJECTS[index - 1];
   const next = PROJECTS[index + 1];
 
+  const hasPlayground = project.slug === PLAYGROUND.projectSlug;
+
   // Stories grouped by sprint, in sprint order.
   const groups = sprints.map((n) => ({
     sprint: stories.find((s) => s.sprint.number === n)!.sprint,
@@ -45,6 +49,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   const toc: TocItem[] = [
     { id: 'doel', label: 'Doel' },
     { id: 'wat-ik-deed', label: 'Wat ik deed' },
+    ...(hasPlayground ? [{ id: PLAYGROUND.anchor, label: PLAYGROUND.title }] : []),
     ...(isFilled(project.result) ? [{ id: 'resultaat', label: 'Resultaat' }] : []),
     ...(evidence.length > 0 ? [{ id: 'bewijsstukken', label: 'Bewijsstukken' }] : []),
     ...(outcomes.length > 0 ? [{ id: 'leeruitkomsten', label: 'Leeruitkomsten' }] : []),
@@ -58,7 +63,18 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
         eyebrow={`Project · ${sprints.length > 1 ? 'Sprints' : 'Sprint'} ${sprints.join(', ')}`}
         title={project.title}
         lead={project.description}
-      />
+      >
+        {hasPlayground && (
+          <p className="mt-4">
+            <a
+              href={`#${PLAYGROUND.anchor}`}
+              className="inline-flex min-h-11 items-center text-small text-accent transition-colors duration-150 hover:text-accent-hover"
+            >
+              {PLAYGROUND.headerLink}
+            </a>
+          </p>
+        )}
+      </CaseHeader>
 
       <CaseLayout toc={toc}>
         <CaseSection id="wat-ik-deed" title="Wat ik deed">
@@ -78,6 +94,8 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
             ))}
           </div>
         </CaseSection>
+
+        {hasPlayground && <MatchPlaygroundSection />}
 
         {isFilled(project.result) && (
           <CaseSection id="resultaat" title="Resultaat">

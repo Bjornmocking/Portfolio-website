@@ -8,6 +8,7 @@ export * from './outcomes';
 export * from './sprints';
 export * from './projects';
 export * from './site';
+export * from './playground';
 
 /** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
 /** True when at least one part of a reflection has real text. */

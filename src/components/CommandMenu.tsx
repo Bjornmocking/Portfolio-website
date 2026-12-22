@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
-import { PROJECTS, visibleSprints, sprintShortTitle } from '../content/index';
+import { PLAYGROUND, PROJECTS, visibleSprints, sprintShortTitle } from '../content/index';
 import { NAV_ITEMS } from './SiteHeader';
 
 interface Command {
@@ -20,6 +20,12 @@ const COMMANDS: Command[] = [
     to: `/sprints/${s.number}`,
   })),
   ...PROJECTS.map((p) => ({ id: `project-${p.slug}`, group: 'Projecten', label: p.title, to: `/projecten/${p.slug}` })),
+  {
+    id: 'playground',
+    group: 'Projecten',
+    label: PLAYGROUND.commandLabel,
+    to: `/projecten/${PLAYGROUND.projectSlug}#${PLAYGROUND.anchor}`,
+  },
 ];
 
 const GROUP_ORDER = ["Pagina's", 'Sprints', 'Projecten'];
@@ -77,7 +83,8 @@ export function CommandMenu() {
     inputRef.current?.focus();
     return () => {
       document.body.removeAttribute('data-scroll-locked');
-      previousFocus.current?.focus();
+      // Without preventScroll the page jumps back when the command points to an anchor on this page.
+      previousFocus.current?.focus({ preventScroll: true });
     };
   }, [open]);
 
