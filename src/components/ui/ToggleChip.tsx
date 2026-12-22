@@ -15,7 +15,7 @@ export function ToggleChip({
       type="button"
       aria-pressed={pressed}
       onClick={onClick}
-      className={`inline-flex min-h-11 items-center rounded-md border px-3 text-small font-medium transition-colors duration-150 sm:min-h-9 ${
+      className={`inline-flex min-h-11 items-center rounded-md border px-3 text-small font-medium press sm:min-h-9 ${
         pressed
           ? 'border-accent/40 bg-accent-soft text-accent'
           : 'border-border text-muted hover:border-subtle hover:text-text'

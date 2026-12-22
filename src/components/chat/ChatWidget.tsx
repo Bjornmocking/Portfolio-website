@@ -9,7 +9,7 @@ import type { ChatMessage } from './ChatPanel';
 export const CHAT_LAYER = { viewTransitionName: 'chat' } as const;
 
 const FAB =
-  'fixed bottom-4 right-4 z-[45] inline-flex size-14 items-center justify-center rounded-full! bg-accent text-bg shadow-lg transition-colors duration-150 hover:bg-accent-hover';
+  'fixed bottom-4 right-4 z-[45] inline-flex size-14 items-center justify-center rounded-full! bg-accent text-bg shadow-lg press hover:bg-accent-hover';
 
 const loadPanel = () => import('./ChatPanel');
 const preload = () => void loadPanel().catch(() => {});

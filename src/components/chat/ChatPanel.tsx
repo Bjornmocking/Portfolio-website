@@ -173,7 +173,7 @@ export function ChatPanel(props: Props) {
           type="button"
           onClick={onClose}
           aria-label={CHAT_TEXT.close}
-          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:text-accent"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted press hover:text-accent"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
@@ -198,7 +198,7 @@ export function ChatPanel(props: Props) {
                     type="button"
                     onClick={() => void send(example)}
                     disabled={loading}
-                    className="min-h-11 w-full rounded-md border border-border px-3 py-2 text-left text-muted transition-colors duration-150 hover:border-accent hover:text-accent"
+                    className="min-h-11 w-full rounded-md border border-border px-3 py-2 text-left text-muted press hover:border-accent hover:text-accent"
                   >
                     {example}
                   </button>
@@ -275,7 +275,7 @@ export function ChatPanel(props: Props) {
             type="submit"
             disabled={loading}
             aria-label={CHAT_TEXT.send}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-accent text-bg transition-colors duration-150 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-accent text-bg press hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             <SendHorizonal className="size-5" aria-hidden="true" />
           </button>

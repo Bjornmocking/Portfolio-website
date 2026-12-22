@@ -10,7 +10,7 @@ const VARIANTS: Record<Variant, string> = {
 };
 
 const BASE =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-small font-medium transition-colors duration-150';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-small font-medium press';
 
 type Common = { variant?: Variant; className?: string; children: ReactNode };
 

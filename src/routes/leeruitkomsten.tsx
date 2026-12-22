@@ -11,6 +11,11 @@ import { pageMeta } from '../lib/meta';
 
 export const meta = () => pageMeta('/leeruitkomsten');
 
+/** Outcomes that are submitted or fit, but are not assessed yet. Only then the legend needs their labels. */
+const hasPending = visibleSprints().some((s) =>
+  [...(s.submittedOutcomes ?? []), ...(s.fittingOutcomes ?? [])].some((id) => !s.demonstratedOutcomes.includes(id)),
+);
+
 export default function Leeruitkomsten() {
   return (
     <div>
@@ -28,7 +33,7 @@ export default function Leeruitkomsten() {
 
       <section aria-labelledby="matrix">
         <h2 id="matrix" className="mb-4 text-h2 font-semibold text-text">
-          Matrix per sprint
+          Overzicht per sprint
         </h2>
         <div
           role="region"
@@ -111,9 +116,9 @@ export default function Leeruitkomsten() {
           <li>
             <span className="font-semibold text-accent" aria-hidden="true">✓</span> aangetoond (beoordeeld als voldoende)
           </li>
-          <li>
+          {hasPending && <li>
             <span className="text-label underline decoration-dotted underline-offset-4">ingediend</span> / <span className="text-label underline decoration-dotted underline-offset-4">past bij</span> telt nog niet mee
-          </li>
+          </li>}
           <li>
             <span aria-hidden="true">–</span> niet in deze sprint
           </li>
@@ -122,7 +127,7 @@ export default function Leeruitkomsten() {
 
       <section aria-labelledby="omschrijvingen" className="mt-16">
         <h2 id="omschrijvingen" className="mb-6 text-h2 font-semibold text-text">
-          Wat elke leeruitkomst inhoudt
+          De officiële omschrijving
         </h2>
         <dl className="divide-y divide-border border-y border-border">
           {LEARNING_OUTCOMES.map((lo) => (

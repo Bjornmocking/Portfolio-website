@@ -72,7 +72,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Sluit menu"
-          className="inline-flex size-11 items-center justify-center rounded-md text-text hover:text-accent"
+          className="press inline-flex size-11 items-center justify-center rounded-md text-text hover:text-accent"
         >
           <X className="size-6" aria-hidden="true" />
         </button>
@@ -103,7 +103,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
             onClose();
             openCommandMenu();
           }}
-          className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 text-small text-muted hover:text-accent"
+          className="press mt-8 inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-4 text-small text-muted hover:text-accent"
         >
           <Search className="size-4" aria-hidden="true" /> Zoeken
         </button>
@@ -146,7 +146,7 @@ export function SiteHeader() {
             type="button"
             onClick={openCommandMenu}
             aria-label="Zoeken en snel navigeren"
-            className="inline-flex min-h-9 items-center gap-2 rounded-md border border-border px-3 text-small text-muted transition-colors duration-150 hover:border-accent hover:text-accent"
+            className="inline-flex min-h-9 items-center gap-2 rounded-md border border-border px-3 text-small text-muted press hover:border-accent hover:text-accent"
           >
             <Search className="size-4" aria-hidden="true" />
             <kbd className="hidden font-sans text-label sm:inline" aria-hidden="true">
@@ -159,7 +159,7 @@ export function SiteHeader() {
             aria-label="Open menu"
             aria-haspopup="dialog"
             aria-expanded={open}
-            className="inline-flex size-11 items-center justify-center rounded-md text-text hover:text-accent md:hidden"
+            className="press inline-flex size-11 items-center justify-center rounded-md text-text hover:text-accent md:hidden"
           >
             <Menu className="size-6" aria-hidden="true" />
           </button>

@@ -5,6 +5,7 @@ import {
   SITE,
   firstSentence,
   getProjectOutcomes,
+  getProjectSprints,
   sprintShortTitle,
   getFeaturedProjects,
   getLatestSprints,
@@ -98,6 +99,7 @@ export default function Home() {
                   <ListItem
                     key={project.slug}
                     to={`/projecten/${project.slug}`}
+                    meta={`${getProjectSprints(project).length > 1 ? 'Sprints' : 'Sprint'} ${getProjectSprints(project).join(', ')}`}
                     title={project.title}
                     description={project.description}
                     aside={outcomes.map((id) => (

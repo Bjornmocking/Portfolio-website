@@ -132,7 +132,7 @@ function OutcomeCard({ outcome, progress, compact }: { outcome: LearningOutcome;
   );
   const count = (
     <p className="text-small text-subtle">
-      {progress.achieved} keer aangetoond, minimaal {progress.required}
+      {progress.achieved} keer aangetoond, minimaal{'\u00a0'}{progress.required}
     </p>
   );
   const question = <p className={compact ? 'mt-2 text-small text-muted' : 'mt-4 text-text'}>{outcome.question}</p>;
