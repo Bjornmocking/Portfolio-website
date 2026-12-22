@@ -1,0 +1,25 @@
+/** Interface texts of the presentation mode. The slides themselves only use existing sprint texts. */
+export const PRESENTATION_TEXT = {
+  open: 'Presenteer',
+  close: 'Sluit presentatie',
+  previous: 'Vorige slide',
+  next: 'Volgende slide',
+  dialog: (sprint: number) => `Presentatie van sprint ${sprint}`,
+  position: (current: number, total: number) => `Slide ${current} van ${total}`,
+  headings: {
+    goal: 'Doel',
+    result: 'Resultaat',
+    evidence: 'Bewijsstukken',
+    timeline: 'Leeruitkomsten',
+    learned: 'Wat ik leerde',
+  },
+  newTab: '(opent in nieuw tabblad)',
+  outcomeColumn: 'Leeruitkomst',
+  total: 'Totaal',
+  slider: 'Tot en met',
+  sprint: (n: number) => `Sprint ${n}`,
+  achievedCount: (n: number) => `${n} ${n === 1 ? 'voldoende' : 'voldoendes'}`,
+  achieved: 'aangetoond',
+  notInSprint: 'niet in deze sprint',
+  notShownYet: 'nog niet getoond',
+};
