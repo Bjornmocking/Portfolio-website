@@ -353,7 +353,7 @@ export const SPRINTS: Sprint[] = [
         url: 'https://github.com/Bjornmocking/bjorn-dashboard',
         private: true,
         type: 'code',
-        description: 'Broncode van het dashboard. Privé repository.',
+        description: 'Broncode van het dashboard.',
       },
       {
         id: 's4-ev-4',
@@ -375,7 +375,7 @@ export const SPRINTS: Sprint[] = [
         url: 'https://github.com/Bjornmocking/potje-padel',
         private: true,
         type: 'code',
-        description: 'Broncode van Potje Padel. Privé repository.',
+        description: 'Broncode van Potje Padel.',
       },
     ],
     demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
@@ -467,7 +467,7 @@ export const SPRINTS: Sprint[] = [
         url: 'https://github.com/Bjornmocking/bjorn-dashboard',
         private: true,
         type: 'code',
-        description: 'Broncode van het dashboard. Privé repository.',
+        description: 'Broncode van het dashboard.',
       },
       {
         id: 's5-ev-3',
