@@ -133,6 +133,31 @@ h3 {
   scale: 0.98;
 }
 
+/* Text links and buttons: the underline grows from left to right. Put on the label inside an <a> or <button>. */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--duration-slow) var(--ease-out-soft);
+}
+.link-arrow {
+  display: inline-block;
+  transition: translate var(--duration-slow) var(--ease-out-soft);
+}
+:is(a, button):focus-visible .link-line {
+  background-size: 100% 1px;
+}
+:is(a, button):focus-visible .link-arrow {
+  translate: 3px 0;
+}
+@media (hover: hover) {
+  :is(a, button):hover .link-line {
+    background-size: 100% 1px;
+  }
+  :is(a, button):hover .link-arrow {
+    translate: 3px 0;
+  }
+}
+
 /* Skip link: hidden until focused. */
 .skip-link {
   position: fixed;
@@ -298,8 +323,14 @@ h3 {
 /* Page transitions (React Router `viewTransition`). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: var(--duration-base);
   animation-timing-function: var(--ease-out-soft);
+}
+/* The old page leaves a little faster than the new one arrives. */
+::view-transition-old(root) {
+  animation-duration: 120ms;
+}
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
 }
 
 /* New slide in the presentation mode. */

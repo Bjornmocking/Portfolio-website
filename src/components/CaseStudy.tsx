@@ -85,8 +85,8 @@ export function CaseLayout({ toc, children }: { toc: TocItem[]; children: ReactN
           <ul className="text-small">
             {toc.map((item) => (
               <li key={item.id}>
-                <a href={`#${item.id}`} className="inline-block py-1 text-muted transition-colors duration-150 hover:text-accent">
-                  {item.label}
+                <a href={`#${item.id}`} className="press inline-block py-1 text-muted hover:text-accent">
+                  <span className="link-line">{item.label}</span>
                 </a>
               </li>
             ))}

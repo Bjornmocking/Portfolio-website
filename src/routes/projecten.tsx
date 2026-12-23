@@ -20,9 +20,9 @@ export default function Projecten() {
       <Link
         to={`/#${TECH_MAP_ID}`}
         viewTransition
-        className="mb-8 mt-2 inline-flex min-h-11 items-center text-small font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
+        className="press mb-8 mt-2 inline-flex min-h-11 items-center text-small font-medium text-accent hover:text-accent-hover"
       >
-        {TECH_MAP_TEXT.link} <span aria-hidden="true" className="ml-1">→</span>
+        <span className="link-line">{TECH_MAP_TEXT.link}</span> <span aria-hidden="true" className="link-arrow ml-1">→</span>
       </Link>
       <h2 className="sr-only">Alle projecten</h2>
       <ProjectGrid projects={ORDERED}>

@@ -101,7 +101,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
                   {projects.map((p) => (
                     <li key={p.slug}>
                       <Button to={`/projecten/${p.slug}`} variant="secondary">
-                        {p.title} <span aria-hidden="true">→</span>
+                        {p.title} <span aria-hidden="true" className="link-arrow">→</span>
                       </Button>
                     </li>
                   ))}

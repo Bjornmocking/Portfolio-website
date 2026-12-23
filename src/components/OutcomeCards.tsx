@@ -88,10 +88,10 @@ function OutcomeCard({ outcome, progress, index }: { outcome: LearningOutcome; p
       <Link
         to={outcome.example.to}
         viewTransition
-        className="col-span-full mt-1 inline-flex min-h-11 items-center self-end text-small font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
+        className="press col-span-full mt-1 inline-flex min-h-11 items-center self-end text-small font-medium text-accent hover:text-accent-hover"
       >
-        {outcome.example.label}
-        <span aria-hidden="true" className="ml-1">→</span>
+        <span className="link-line">{outcome.example.label}</span>
+        <span aria-hidden="true" className="link-arrow ml-1">→</span>
       </Link>
     </Reveal>
   );

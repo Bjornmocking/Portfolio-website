@@ -30,9 +30,9 @@ export function SectionHeading({
         <Link
           to={href}
           viewTransition
-          className="shrink-0 py-2 text-small text-accent transition-colors duration-150 hover:text-accent-hover"
+          className="press shrink-0 py-2 text-small text-accent hover:text-accent-hover"
         >
-          {hrefLabel} <span aria-hidden="true">→</span>
+          <span className="link-line">{hrefLabel}</span> <span aria-hidden="true" className="link-arrow">→</span>
         </Link>
       )}
     </div>

@@ -44,9 +44,9 @@ export function HomeSectionNav() {
             <a
               href={`#${s.id}`}
               aria-current={active === s.id ? 'true' : undefined}
-              className="inline-flex min-h-10 items-center px-3 text-small text-muted transition-colors duration-150 hover:text-text aria-[current=true]:text-accent"
+              className="press inline-flex min-h-10 items-center px-3 text-small text-muted hover:text-text aria-[current=true]:text-accent"
             >
-              {s.label}
+              <span className="link-line">{s.label}</span>
             </a>
           </li>
         ))}

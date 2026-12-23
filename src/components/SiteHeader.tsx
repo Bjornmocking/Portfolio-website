@@ -14,7 +14,7 @@ export const NAV_ITEMS = [
 ];
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
-  `rounded-md px-3 py-2 text-small transition-colors duration-150 ${
+  `press inline-block rounded-md px-3 py-2 text-small ${
     isActive ? 'text-accent' : 'text-muted hover:text-text'
   }`;
 
@@ -134,7 +134,7 @@ export function SiteHeader() {
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <NavLink to={item.to} end={item.end} viewTransition className={linkClass}>
-                  {item.label}
+                  <span className="link-line">{item.label}</span>
                 </NavLink>
               </li>
             ))}
