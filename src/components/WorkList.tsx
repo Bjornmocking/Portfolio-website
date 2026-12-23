@@ -68,10 +68,10 @@ export function WorkList({ projects }: { projects: Project[] }) {
                   <span aria-hidden="true" className="text-small tabular-nums text-subtle max-md:hidden md:col-start-1 md:row-start-1">
                     {number}
                   </span>
-                  <span className="min-w-0 md:col-start-2 md:row-start-1">
+                  <div className="min-w-0 md:col-start-2 md:row-start-1">
                     <h3 className="text-work font-semibold text-text">{project.title}</h3>
-                    <span className="mt-1 block text-small text-accent">{fact}</span>
-                  </span>
+                    <p className="mt-1 text-small text-accent">{fact}</p>
+                  </div>
                   <img
                     src={thumbnail(preview)}
                     alt=""
