@@ -619,9 +619,9 @@ export const SPRINTS: Sprint[] = [
         date: '02-12-2026',
         from: 'Docent (Gert), Show & Grow sprint 6',
         comment:
-          'LU5: Goed dat je na het bouwen nu bent gaan kijken naar AVG en opnieuw naar impact AI op je beroep. Laat steeds weer zien een goed plan voor nieuwe learnings op te pakken en te realiseren. Beoordeling: voldoende.',
+          'LU5: Goed dat je na het bouwen nu bent gaan kijken naar AVG en opnieuw naar impact AI op je beroep. Laat steeds weer zien een goed plan voor nieuwe learnings op te pakken en te realiseren. Beoordeling: voldoende. Mondeling: [...], en volgende sprint kan ik naar security kijken met een learning story.',
         parts: [
-          { outcome: 'LU5', text: "LU5: Goed dat je na het bouwen nu bent gaan kijken naar AVG en opnieuw naar impact AI op je beroep. Laat steeds weer zien een goed plan voor nieuwe learnings op te pakken en te realiseren. Beoordeling: voldoende." },
+          { outcome: 'LU5', text: "LU5: Goed dat je na het bouwen nu bent gaan kijken naar AVG en opnieuw naar impact AI op je beroep. Laat steeds weer zien een goed plan voor nieuwe learnings op te pakken en te realiseren. Beoordeling: voldoende. Mondeling: [...], en volgende sprint kan ik naar security kijken met een learning story." },
         ],
         action: 'Volgende sprint kijk ik naar security en doe ik daar een learning story over.',
       },
@@ -695,7 +695,7 @@ export const SPRINTS: Sprint[] = [
         date: '09-12-2026 en 14-12-2026',
         from: 'Bedrijfsmakelaar in Utrecht, gesprek en eerste gebruik',
         comment:
-          'Enthousiast over de app, er komt een proefmaand met echte gegevens. Wensen: licht en donker modus, makelaarstaal in de teksten en één QR code voor alle borden. Na het eerste gebruik: straten kunnen uitsluiten bij locatie en een optie voor korte huur, zoals een pop-up store. 2FA vinden ze niet nodig, inloggen moet snel blijven.',
+          'Enthousiast over de app, er komt een proefmaand met echte gegevens. Wensen: licht en donker modus, makelaarstaal in de teksten en één QR code voor alle borden. Na het eerste gebruik: straten kunnen uitsluiten bij locatie en een optie voor korte huur, zoals een pop-up store.',
         action: 'De kleine wensen die nu al in versie 1 kunnen, pak ik op. Een deel heb ik al verwerkt, zoals straten uitsluiten bij locatie en de optie voor korte huur. De rest doe ik deze week. Grotere wensen, zoals een AI chatbot, komen na de proefmaand in versie 2.',
       },
       {
@@ -714,8 +714,8 @@ export const SPRINTS: Sprint[] = [
     ],
     outcomeNotes: {
       LU2: 'Ik heb de demoversie van de zoeklijst-app vervangen door echte klantgegevens van de makelaar. Die heb ik veilig bewaard in een aparte map op mijn laptop, zodat ze niet door een taalmodel gaan. Ik heb accounts gemaakt voor de medewerkers, met een wachtwoord van minimaal twaalf tekens. De makelaar vond de app mooi en ging er meteen mee aan de slag. Op de eerste dag hadden al klanten het zoekformulier ingevuld. Ik paste een paar woorden aan hun vakjargon aan, want ik zit zelf niet in het vak.',
-      LU3: 'Voordat de echte gegevens in de app kwamen, heb ik een verwerkersovereenkomst opgesteld en met de makelaar afgesloten. Zij zijn de verwerkingsverantwoordelijke en ik ben de verwerker. In de privacyverklaring staat dat zoekers op elk moment kunnen vragen om hun gegevens te wissen, en dat doen we dan. Vorige sprint stelde ik tweestapsverificatie en een automatische bewaartermijn voor. De makelaar wil tweestapsverificatie niet, omdat inloggen dan te lang duurt, en vindt de bewaartermijn nu niet nodig. Zij bepalen dat, want ik werk voor hen.',
-      LU4: 'Ik gebruik Supabase om mijn gegevens te verzamelen en op te slaan. De klantgegevens uit hun Excel heb ik niet in een AI model gezet, maar los in een map op mijn laptop bewaard, waar Supabase de data vandaan haalt. Medewerkers loggen in met een wachtwoord van minimaal twaalf tekens. Via Cloudflare heb ik een bot controle op het zoekformulier gezet, zodat bots het niet kunnen volspammen. Over tweestapsverificatie en de automatische bewaartermijn heeft de makelaar gekozen, zie LU3.',
+      LU3: 'Voordat de echte gegevens in de app kwamen, heb ik een verwerkersovereenkomst opgesteld en met de makelaar afgesloten. Zij zijn de verwerkingsverantwoordelijke en ik ben de verwerker. In de privacyverklaring staat dat zoekers op elk moment kunnen vragen om hun gegevens te wissen, en dat doen we dan. Vorige sprint stelde ik tweestapsverificatie en een automatische bewaartermijn voor. Ik besprak de beveiligingsmaatregelen met de makelaar en we kozen samen wat past bij hoe zij werken.',
+      LU4: 'Ik gebruik Supabase om mijn gegevens te verzamelen en op te slaan. De klantgegevens uit hun Excel heb ik niet in een AI model gezet, maar los in een map op mijn laptop bewaard, waar Supabase de data vandaan haalt. Medewerkers loggen in met een wachtwoord van minimaal twaalf tekens. Via Cloudflare heb ik een bot controle op het zoekformulier gezet, zodat bots het niet kunnen volspammen.',
       LU5: 'De makelaar is mijn eerste klant. Ik wilde niet meteen een groot bedrag vragen voor de overname van de app. Ik blijf hem daarom zelf hosten, zodat ik maandelijks inkomsten heb en dingen kan aanpassen als zij dat willen. Ik koos voor een proefmaand, zodat ze zien wat de app toevoegt aan hun dagelijkse werk en na een maand kunnen inschatten wat hij waard is. Ik denk dat ik zo maandelijks meer verdien dan als ik ze meteen in het diepe gooi.',
     },
     reflection: {
