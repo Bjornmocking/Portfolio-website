@@ -27,7 +27,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
     const area = e.currentTarget.getBoundingClientRect();
     const pointer = e.clientX - area.left;
     // Stays between the project name on the left and the arrow on the right, so both can be read.
-    const x = Math.min(Math.max(pointer + GAP, area.width * 0.54), area.width - WIDTH - 56);
+    const x = Math.min(Math.max(pointer + GAP, area.width * 0.565), area.width - WIDTH - 56);
     box.current.style.translate = `${x}px ${e.clientY - area.top - HEIGHT / 2}px`;
   };
 
@@ -59,7 +59,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
                 <Link
                   to={`/projecten/${project.slug}`}
                   viewTransition
-                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-6 active:bg-surface md:grid-cols-[3rem_minmax(0,1fr)_auto_7rem_1.5rem] md:gap-x-6 md:py-10"
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-6 active:bg-surface md:grid-cols-[3rem_minmax(0,1fr)_auto_6rem_1.5rem] md:gap-x-6 md:py-10"
                 >
                   <span className="col-span-2 flex items-center justify-between text-small tabular-nums text-subtle md:hidden">
                     <span>
