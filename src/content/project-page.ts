@@ -16,6 +16,12 @@ export const PROJECT_TEXT = {
   learned: 'Wat ik leerde',
 };
 
+/** The numbered list of selected work on the home page. */
+export const WORK_TEXT = {
+  title: 'Geselecteerd werk',
+  all: (count: number) => `Alle ${count} projecten`,
+};
+
 /** Row labels of a project card. */
 export const PROJECT_CARD_TEXT = {
   sprint: 'Sprint',
@@ -24,8 +30,6 @@ export const PROJECT_CARD_TEXT = {
   outcomes: 'Leeruitkomsten',
   /** Instead of the outcomes, for a project whose stories have no outcome labels. */
   builtIn: 'Gebouwd in',
-  all: 'Alle projecten',
-  allText: 'Bekijk ook de andere projecten die ik tijdens de minor bouwde.',
 };
 
 /** Shown on every evidence card that can be opened. */

@@ -11,6 +11,7 @@ export const PROJECTS: Project[] = [
     description:
       'Een app voor een bedrijfsmakelaar in Utrecht: bij een vrijgekomen pand direct zien welke zoekende bedrijven erbij passen, met een matchscore.',
     featured: true,
+    highlight: { kind: 'Web-app', fact: '174 echte zoekers · in gebruik', preview: 'zoeklijst-matching' },
     problem: "Een bedrijfsmakelaar houdt bij welke bedrijven een pand zoeken. Die gegevens stonden in Excel, een klantsysteem en een mailprogramma, en liepen door elkaar.",
     solution: "Ik bouwde één app met alle zoekers en panden. Komt er een pand vrij, dan ziet de makelaar direct wie hij het beste kan bellen.",
     howItWorks: "De app vergelijkt een pand met de wensen van elke zoeker. De bestemming, zoals kantoor, moet altijd kloppen. Daarna tellen de oppervlakte, het budget en het gebied mee. Zo krijgt elke zoeker een score van 0 tot 100.",
@@ -36,6 +37,7 @@ export const PROJECTS: Project[] = [
     title: 'JustLease klantchatbot',
     description: 'Een chatbot die vragen over private lease beantwoordt, direct met bron.',
     featured: true,
+    highlight: { kind: 'Chatbot', fact: "Werkende demo · 38 openbare pagina's als bron", preview: 'klantchatbot-gesprek-desktop' },
     problem: "Wie een vraag heeft over private lease, belt naar JustLease. Dat kost tijd, voor de klant en voor de medewerkers.",
     solution: "Ik bouwde een chatbot die de vraag direct beantwoordt en laat zien waar het antwoord vandaan komt.",
     howItWorks: "De chatbot zoekt eerst de juiste stukken in de documenten en websiteteksten van JustLease. Met die stukken schrijft een AI-model het antwoord. Staat het antwoord er niet in, dan zegt hij dat eerlijk en verwijst hij door.",
@@ -77,6 +79,7 @@ export const PROJECTS: Project[] = [
     description:
       'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen. De app boekt zelf niets.',
     featured: true,
+    highlight: { kind: 'Web-app', fact: 'Sprint 4 · voor mijn vrienden', preview: 'potje-padel-overzicht' },
     problem: "In de regio Utrecht gebruiken padelclubs vijf verschillende boekingssystemen. Een vrije baan zoeken betekent dus op veel plekken kijken.",
     solution: "Potje Padel zet de vrije banen bij elkaar in één overzicht. Je deelt ze met vrienden via WhatsApp.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons.",
     howItWorks: "De app haalt op welke banen vrij zijn en toont ze samen met de reistijd en het weer. Hij bewaart de gegevens even, zodat hij de andere websites niet te vaak bezoekt. De app boekt zelf niets.",

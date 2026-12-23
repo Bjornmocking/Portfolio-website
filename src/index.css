@@ -32,6 +32,9 @@
   --text-lead: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
   --text-lead--line-height: 1.35;
   --text-lead--letter-spacing: -0.015em;
+  --text-work: clamp(1.75rem, 1.1rem + 2.6vw, 3rem);
+  --text-work--line-height: 1.15;
+  --text-work--letter-spacing: -0.03em;
   --text-h1: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem);
   --text-h1--line-height: 1.15;
   --text-h1--letter-spacing: -0.025em;
@@ -155,6 +158,26 @@ h3 {
 }
 .dim-list > li {
   transition: opacity var(--duration-base) var(--ease-out-soft);
+}
+
+/*
+ * Selected work: a mouse gets one preview that floats along, everyone else (phone, touch tablet,
+ * reduced motion) a small fixed image in each row. Exactly one of the two shows.
+ */
+.work-float {
+  display: none;
+  transition:
+    translate 250ms var(--ease-out-soft),
+    opacity var(--duration-base) var(--ease-out-soft),
+    scale var(--duration-base) var(--ease-out-soft);
+}
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-float {
+    display: block;
+  }
+  .work-thumb {
+    display: none;
+  }
 }
 
 /* Reveal on scroll: armed only after hydration so prerendered HTML is visible without JS. */

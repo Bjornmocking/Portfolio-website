@@ -53,6 +53,8 @@ export const SCREENSHOT_TEXT = {
   intro: 'Klik op een beeld voor de grote versie',
   introTouch: 'Tik op een beeld voor de grote versie',
   inventedData: 'Schermafbeeldingen met verzonnen gegevens.',
+  /** The same, as a hint under the small previews on the home page. */
+  inventedDataHint: 'Beelden met verzonnen gegevens',
   dialog: 'Schermafbeelding',
   close: 'Sluit het beeld',
   previous: 'Vorig beeld',

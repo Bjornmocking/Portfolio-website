@@ -70,6 +70,23 @@ for (const [slug, shots] of Object.entries(SCREENSHOTS)) {
   }
 }
 
+// Selected work on the home page: every featured project has facts, and every number in them is recorded.
+for (const project of PROJECTS.filter((p) => p.featured)) {
+  const { highlight } = project;
+  if (!highlight) {
+    fail(`${project.slug}: featured project without highlight`);
+    continue;
+  }
+  if (!SCREENSHOTS[project.slug]?.some((s) => s.file === highlight.preview)) fail(`${project.slug}: preview ${highlight.preview} is not a screenshot of it`);
+  for (const [, n] of highlight.fact.matchAll(/Sprint (\d+)/g)) {
+    if (!getProjectSprints(project).includes(Number(n))) fail(`${project.slug}: highlight names sprint ${n}, which is not one of its sprints`);
+  }
+  const recorded = new Set(project.result?.match(/\d+/g));
+  for (const n of highlight.fact.replace(/Sprint \d+/g, '').match(/\d+/g) ?? []) {
+    if (!recorded.has(n)) fail(`${project.slug}: highlight number ${n} is not in the result`);
+  }
+}
+
 // 5. Teacher feedback: every Gert entry has parts, and every part is an exact substring of the comment.
 for (const sprint of SPRINTS) {
   for (const f of sprint.feedback ?? []) {

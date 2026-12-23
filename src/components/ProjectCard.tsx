@@ -96,23 +96,6 @@ export function TechMapCard() {
   );
 }
 
-/** Fourth card on the home page: the projects that are not featured. */
-export function MoreProjectsCard({ projects }: { projects: Project[] }) {
-  return (
-    <Link to="/projecten" viewTransition className={CARD}>
-      <CardTitle>{TEXT.all}</CardTitle>
-      <p className="mb-4 mt-2 text-small text-muted">{TEXT.allText}</p>
-      <ul className="-mb-2 mt-auto">
-        {projects.map((p) => (
-          <li key={p.slug} className="flex min-h-10 items-center border-t border-border text-small text-text">
-            {p.title}
-          </li>
-        ))}
-      </ul>
-    </Link>
-  );
-}
-
 export function ProjectGrid({ projects, children }: { projects: Project[]; children?: ReactNode }) {
   return (
     <ul className="grid auto-rows-fr gap-4 md:grid-cols-2">

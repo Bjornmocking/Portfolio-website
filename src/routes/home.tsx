@@ -7,12 +7,13 @@ import {
   sprintShortTitle,
   getFeaturedProjects,
   getLatestSprints,
+  WORK_TEXT,
 } from '../content/index';
 import { Hero } from '../components/Hero';
 import { OutcomeCards } from '../components/OutcomeCards';
-import { MoreProjectsCard, ProjectGrid } from '../components/ProjectCard';
 import { TechSphereSection } from '../components/TechSphereSection';
 import { WhatIsThis } from '../components/WhatIsThis';
+import { WorkList } from '../components/WorkList';
 import { HomeSectionNav } from '../components/HomeSectionNav';
 import { Button } from '../components/ui/Button';
 import { ItemList, ListItem } from '../components/ui/ListItem';
@@ -83,10 +84,8 @@ export default function Home() {
 
         <Reveal as="section">
           <div id="projecten" className="scroll-mt-28">
-            <SectionHeading title="Uitgelichte projecten" href="/projecten" />
-            <ProjectGrid projects={getFeaturedProjects()}>
-              <MoreProjectsCard projects={PROJECTS.filter((p) => !p.featured)} />
-            </ProjectGrid>
+            <SectionHeading title={WORK_TEXT.title} href="/projecten" hrefLabel={WORK_TEXT.all(PROJECTS.length)} />
+            <WorkList projects={getFeaturedProjects()} />
           </div>
         </Reveal>
 
