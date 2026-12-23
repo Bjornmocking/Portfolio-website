@@ -9,6 +9,7 @@ import {
   getLatestSprints,
   WORK_TEXT,
 } from '../content/index';
+import { Faq } from '../components/Faq';
 import { Hero } from '../components/Hero';
 import { OutcomeCards } from '../components/OutcomeCards';
 import { TechBand } from '../components/TechBand';
@@ -111,6 +112,12 @@ export default function Home() {
             <SectionHeading title={CHAT_TEXT.title} />
             <p className="mb-6 max-w-prose text-muted">{CHAT_TEXT.homeIntro}</p>
             <Button onClick={() => window.dispatchEvent(new CustomEvent('open-chat'))}>{CHAT_TEXT.homeButton}</Button>
+          </div>
+        </Reveal>
+
+        <Reveal as="section">
+          <div id="vragen" className="scroll-mt-28">
+            <Faq />
           </div>
         </Reveal>
       </div>

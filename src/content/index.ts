@@ -19,6 +19,7 @@ export * from './glossary';
 export * from './connections';
 export * from './project-page';
 export * from './screenshots';
+export * from './faq';
 export * from './next-steps';
 export * from './tech-map';
 

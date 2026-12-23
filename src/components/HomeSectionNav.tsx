@@ -7,6 +7,7 @@ export const HOME_SECTIONS = [
   { id: TECH_MAP_ID, label: TECH_MAP_TEXT.nav },
   { id: 'leeruitkomsten', label: 'Leeruitkomsten' },
   { id: 'chatbot', label: 'Chatbot' },
+  { id: 'vragen', label: 'Vragen' },
 ];
 
 /** In-page section nav for the home page. Marks the section in view (scroll-spy). Hidden on mobile. */
