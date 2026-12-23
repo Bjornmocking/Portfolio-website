@@ -7,8 +7,8 @@ import type { Project } from '../content/index';
 import { Hint } from './ui/Hint';
 
 /** Size of the floating preview (4:3, like the thumbnails) and its distance from the pointer. */
-const WIDTH = 304;
-const HEIGHT = 228;
+const WIDTH = 272;
+const HEIGHT = 204;
 const GAP = 28;
 
 const thumbnail = (file: string) => `/screenshots/${file}-klein.webp`;
@@ -26,8 +26,8 @@ export function WorkList({ projects }: { projects: Project[] }) {
     if (!box.current) return;
     const area = e.currentTarget.getBoundingClientRect();
     const pointer = e.clientX - area.left;
-    const right = pointer + GAP;
-    const x = right + WIDTH > area.width ? pointer - GAP - WIDTH : right;
+    // Stays between the project name on the left and the arrow on the right, so both can be read.
+    const x = Math.min(Math.max(pointer + GAP, area.width * 0.54), area.width - WIDTH - 56);
     box.current.style.translate = `${x}px ${e.clientY - area.top - HEIGHT / 2}px`;
   };
 
@@ -61,9 +61,12 @@ export function WorkList({ projects }: { projects: Project[] }) {
                   viewTransition
                   className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-6 active:bg-surface md:grid-cols-[3rem_minmax(0,1fr)_auto_7rem_1.5rem] md:gap-x-6 md:py-10"
                 >
-                  <span className="col-span-2 text-small tabular-nums text-subtle md:hidden">
-                    <span aria-hidden="true">{number} · </span>
-                    {kind}
+                  <span className="col-span-2 flex items-center justify-between text-small tabular-nums text-subtle md:hidden">
+                    <span>
+                      <span aria-hidden="true">{number} · </span>
+                      {kind}
+                    </span>
+                    <ArrowRight aria-hidden="true" className="size-5" />
                   </span>
                   <span aria-hidden="true" className="text-small tabular-nums text-subtle max-md:hidden md:col-start-1 md:row-start-1">
                     {number}

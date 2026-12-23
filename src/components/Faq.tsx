@@ -48,7 +48,8 @@ export function Faq() {
                   isOpen ? 'visible grid-rows-[1fr] opacity-100' : 'invisible grid-rows-[0fr] opacity-0'
                 }`}
               >
-                <div className="min-h-0 overflow-hidden">
+                {/* Room on the sides, or the focus outline of the link is cut off. */}
+                <div className="-mx-2 min-h-0 overflow-hidden px-2">
                   <div className="max-w-prose pb-5 text-muted">
                     <p>{item.a}</p>
                     {item.link && (
