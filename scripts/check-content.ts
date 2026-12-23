@@ -1,10 +1,15 @@
 // Sanity checks for the content in src/content. Run with: npx tsx scripts/check-content.ts
 import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import {
+  CHAT_REPLIES,
+  CHAT_TEXT,
   GLOSSARY,
   LEARNING_OUTCOMES,
   PROJECTS,
   PROJECT_CONNECTIONS,
+  SCREENSHOTS,
+  SITE,
   SPRINTS,
   getAllPaths,
   getGlossaryEntry,
@@ -16,6 +21,7 @@ import {
   visibleFeedback,
   visibleSprints,
 } from '../src/content/index';
+import { findRemoved } from './removed.mjs';
 
 const errors: string[] = [];
 const fail = (msg: string) => errors.push(msg);
@@ -42,28 +48,23 @@ for (const project of PROJECTS) {
 const old = execSync('git show d7f61b8^:src/data/initialData.ts', { encoding: 'utf8', maxBuffer: 10_000_000 });
 const oldUrls = new Set([...old.matchAll(/url:\s*'([^']+)'/g)].map((m) => m[1]));
 const newUrls = new Set(SPRINTS.flatMap((s) => s.evidenceLinks.map((l) => l.url)));
-// Dropped on purpose: the removed practice app, and the client's own app (now a label without a link).
-const REMOVED_URLS = new Set([
-  'https://dagboek-ten.vercel.app/',
-  'https://github.com/Bjornmocking/Dagboek.git',
-  'https://zoeklijst-app.vercel.app/vandaag',
-]);
-// The security report is only shared on request. This repo is public, so only the start of its id is here.
-for (const url of oldUrls) if (url.includes('/QHkPqRrB')) REMOVED_URLS.add(url);
-for (const url of oldUrls) if (!newUrls.has(url) && !REMOVED_URLS.has(url)) fail(`missing evidence URL: ${url}`);
+// Addresses that not everyone can open were dropped on purpose (see scripts/removed.mjs).
+for (const url of oldUrls) if (!newUrls.has(url) && findRemoved(url).length === 0) fail(`missing evidence URL: ${url}`);
 const oldAnchors = [...old.matchAll(/anchor:\s*'([^']+)'/g)].map((m) => m[1]);
 const newAnchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => st.anchor)));
 for (const a of oldAnchors) if (!newAnchors.has(a)) fail(`missing story anchor: ${a}`);
 
-// 4. Private repositories keep their URL in the data but are flagged private.
-const privateUrls = [
-  'https://github.com/Bjornmocking/justlease-klantchatbot',
-  'https://github.com/Bjornmocking/Dagboek.git',
-  'https://github.com/Bjornmocking/bjorn-dashboard',
-  'https://github.com/Bjornmocking/potje-padel',
-];
-for (const link of SPRINTS.flatMap((s) => s.evidenceLinks)) {
-  if (link.url && privateUrls.includes(link.url) && !link.private) fail(`${link.id}: private repository not flagged private`);
+// 4. The content has no removed address or label, and every screenshot has its files and texts.
+const siteContent = { SPRINTS, PROJECTS, SITE, GLOSSARY, CHAT_REPLIES, CHAT_TEXT, SCREENSHOTS };
+for (const name of findRemoved(JSON.stringify(siteContent))) fail(`content contains ${name}, which was removed on purpose`);
+for (const [slug, shots] of Object.entries(SCREENSHOTS)) {
+  if (!getProject(slug)) fail(`screenshots: unknown project ${slug}`);
+  for (const shot of shots) {
+    for (const file of [`${shot.file}.webp`, `${shot.file}-klein.webp`]) {
+      if (!existsSync(`public/screenshots/${file}`)) fail(`screenshots: ${file} is missing`);
+    }
+    if (!shot.alt || !/^[^.]+\.$/.test(shot.caption)) fail(`screenshots: ${shot.file} needs an alt text and a caption of one sentence`);
+  }
 }
 
 // 5. Teacher feedback: every Gert entry has parts, and every part is an exact substring of the comment.
@@ -86,9 +87,6 @@ for (const sprint of SPRINTS) {
     if (!f.from.startsWith('Docent (Gert)')) continue;
     if (f.comment.includes('nog niet op niveau')) fail(`sprint ${sprint.number}: unachieved teacher quote is visible`);
   }
-}
-for (const link of SPRINTS.flatMap((s) => s.evidenceLinks)) {
-  if (!link.url && !link.accessNote) fail(`${link.id}: evidence has neither a URL nor an access note`);
 }
 if (visibleSprints().some((s) => s.stories.length === 0)) fail('a sprint without stories is visible');
 

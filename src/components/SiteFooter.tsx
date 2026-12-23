@@ -13,8 +13,7 @@ export function SiteFooter() {
           <ul className="mt-4 space-y-1 text-small text-muted">
             {isFilled(SITE.contact.email) && (
               <li>
-                E-mail:{' '}
-                <a href={`mailto:${SITE.contact.email}`} className="text-accent hover:text-accent-hover">
+                <a href={`mailto:${SITE.contact.email}`} className="inline-flex min-h-8 items-center text-accent hover:text-accent-hover">
                   {SITE.contact.email}
                 </a>
               </li>

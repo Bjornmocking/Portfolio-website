@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode, TouchEvent } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { evidenceNote } from '../content/index';
 import type { EvidenceLink, Sprint } from '../content/index';
 import { PRESENTATION_TEXT as TEXT } from '../content/presentation';
 import { buildSlides, buildTimeline } from '../lib/presentation';
@@ -19,30 +18,20 @@ const Heading = ({ children }: { children: ReactNode }) => (
 function EvidenceSlide({ links }: { links: EvidenceLink[] }) {
   return (
     <ul className="grid gap-x-12 sm:grid-cols-2">
-      {links.map((link) => {
-        const note = evidenceNote(link);
-        return (
-          <li key={link.id} className="border-t border-border py-4 text-slide-small">
-            {note ? (
-              <>
-                <span className="block text-text">{link.title}</span>
-                <span className="block text-muted">{note}</span>
-              </>
-            ) : (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-start gap-2 text-accent transition-colors duration-150 hover:text-accent-hover"
-              >
-                {link.title}
-                <ArrowUpRight className="mt-[0.3em] size-[1em] shrink-0" aria-hidden="true" />
-                <span className="sr-only">{TEXT.newTab}</span>
-              </a>
-            )}
-          </li>
-        );
-      })}
+      {links.map((link) => (
+        <li key={link.id} className="border-t border-border py-4 text-slide-small">
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-start gap-2 text-accent transition-colors duration-150 hover:text-accent-hover"
+          >
+            {link.title}
+            <ArrowUpRight className="mt-[0.3em] size-[1em] shrink-0" aria-hidden="true" />
+            <span className="sr-only">{TEXT.newTab}</span>
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

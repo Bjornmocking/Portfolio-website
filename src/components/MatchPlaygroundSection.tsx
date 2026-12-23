@@ -35,15 +35,12 @@ export function MatchPlaygroundSection() {
   }, [hash, key]);
 
   // Same height as the loaded block (default property), so the sections below barely move.
-  const placeholder = <p className="min-h-[160rem] text-small text-subtle sm:min-h-[113rem] md:min-h-[106rem]"><LoaderCircle className="mr-2 inline size-4 animate-spin text-accent motion-reduce:animate-none" aria-hidden="true" />{PLAYGROUND.loading}</p>;
+  const placeholder = <p className="min-h-[92rem] text-small text-subtle sm:min-h-[76rem] md:min-h-[79rem]"><LoaderCircle className="mr-2 inline size-4 animate-spin text-accent motion-reduce:animate-none" aria-hidden="true" />{PLAYGROUND.loading}</p>;
 
   return (
     <CaseSection id={PLAYGROUND.anchor} title={PLAYGROUND.title}>
-      <div ref={ref} tabIndex={-1} className="outline-none">
-        <p className="max-w-prose text-muted">{PLAYGROUND.intro}</p>
-        <p className="mb-8 mt-4 max-w-prose rounded-md border border-dashed border-subtle px-3 py-2 text-small text-muted">
-          {PLAYGROUND.disclaimer}
-        </p>
+      <div ref={ref} tabIndex={-1} className="outline-none!">
+        <p className="mb-5 max-w-prose text-h3 text-text">{PLAYGROUND.intro}</p>
         {near ? (
           <Suspense fallback={placeholder}>
             <MatchPlayground />
@@ -51,6 +48,7 @@ export function MatchPlaygroundSection() {
         ) : (
           placeholder
         )}
+        <p className="mt-4 max-w-prose text-small text-subtle">{PLAYGROUND.disclaimer}</p>
       </div>
     </CaseSection>
   );

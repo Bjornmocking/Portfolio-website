@@ -23,7 +23,7 @@ export const PROJECTS: Project[] = [
       { sprint: 7, story: 's7-story-2' },
       { sprint: 7, story: 's7-story-3' },
     ],
-    evidenceIds: ['s5-ev-3', 's6-ev-1', 's6-ev-4', 's7-ev-1', 's7-ev-2'],
+    evidenceIds: ['s6-ev-1', 's7-ev-2'],
     result: "Sinds 14 december in gebruik bij een bedrijfsmakelaar in Utrecht met 174 echte zoekers. Er loopt een proefmaand, met een verwerkersovereenkomst die de eigenaar heeft getekend.",
     reflection: {
       learned: "Ik ontdekte dat de klant de app vooral gebruikt om gesprekken te loggen. Daar bouw ik nu op verder.",
@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
     howItWorks: "De chatbot zoekt eerst de juiste stukken in de documenten en websiteteksten van JustLease. Met die stukken schrijft een AI-model het antwoord. Staat het antwoord er niet in, dan zegt hij dat eerlijk en verwijst hij door.",
     techniques: ['rag', 'gemini', 'supabase', 'vercel'],
     stories: [{ sprint: 3, story: 's3-story-1' }],
-    evidenceIds: ['s3-ev-1', 's3-ev-2'],
+    evidenceIds: [],
     result: "Werkende demo die vragen over private lease beantwoordt op basis van 38 openbare pagina's van justlease.nl. Hij noemt zijn bron, zegt dat hij AI is, verwijst door bij twijfel en slaat geen persoonsgegevens op.",
     reflection: {
       learned: "Hoe RAG werkt en hoe je een chatbot veilig begrenst.",
@@ -63,7 +63,7 @@ export const PROJECTS: Project[] = [
       { sprint: 2, story: 's2-story-2' },
       { sprint: 3, story: 's3-story-2' },
     ],
-    evidenceIds: ['s2-ev-1', 's2-ev-2', 's3-ev-3', 's3-ev-4'],
+    evidenceIds: [],
     result: "Live demo waarin nieuwe salescollega's vragen kunnen stellen over het verkoopdraaiboek. Intern voorgelegd, maar binnen Arval bewust geparkeerd vanwege de voorwaarden voor AI-projecten.",
     reflection: {
       learned: "Binnen een bank ligt AI gevoelig. Toestemming is daar belangrijker dan de techniek.",
@@ -82,7 +82,7 @@ export const PROJECTS: Project[] = [
     howItWorks: "De app haalt op welke banen vrij zijn en toont ze samen met de reistijd en het weer. Hij bewaart de gegevens even, zodat hij de andere websites niet te vaak bezoekt. De app boekt zelf niets.",
     techniques: ['claude-code', 'vercel'],
     stories: [{ sprint: 4, story: 's4-story-3' }],
-    evidenceIds: ['s4-ev-4', 's4-ev-5', 's4-ev-6'],
+    evidenceIds: [],
     result: "Toont vrije padelbanen rond Houten van Playtomic, KNLTB Meet & Play en clubsites in één overzicht, met reistijd, weer en delen via WhatsApp. Mijn vriendengroep gebruikt hem.",
     reflection: {
       learned: "Ik leerde dat ik zelf moet testen, ook als de AI zegt dat iets klaar is.",
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
       { sprint: 4, story: 's4-story-2' },
       { sprint: 5, story: 's5-story-3' },
     ],
-    evidenceIds: ['s4-ev-2', 's4-ev-3', 's5-ev-4', 's5-ev-5'],
+    evidenceIds: [],
     result: "Eén app met mijn Whoop-data, agenda, taken, gymtrainingen, financiën en een zondagplanning, plus een chatbot met een vaste budgetlimiet. Ik gebruik hem dagelijks.",
     reflection: {
       learned: "Meer tabs zorgde voor minder gebruik. Simpeler maken werkte beter.",

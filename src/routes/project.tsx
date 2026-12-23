@@ -6,6 +6,7 @@ import {
   PLAYGROUND,
   PROJECTS,
   PROJECT_TEXT as TEXT,
+  SCREENSHOT_TEXT,
   getGlossaryEntry,
   getOutcome,
   getProject,
@@ -14,6 +15,7 @@ import {
   getProjectSprints,
   getProjectStories,
   getRelatedProjects,
+  getScreenshots,
   hasReflection,
   isFilled,
   sprintShortTitle,
@@ -23,6 +25,7 @@ import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
 import { MatchPlaygroundSection } from '../components/MatchPlaygroundSection';
 import { RelatedProjects } from '../components/RelatedProjects';
+import { ScreenshotGallery } from '../components/ScreenshotGallery';
 import { ExplainedText, Term } from '../components/glossary/ExplainedText';
 import { Disclosure } from '../components/ui/Disclosure';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
@@ -39,6 +42,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
 
   const stories = getProjectStories(project);
   const evidence = getProjectEvidence(project);
+  const shots = getScreenshots(project.slug);
   const outcomes = getProjectOutcomes(project);
   const sprints = getProjectSprints(project);
   const index = PROJECTS.findIndex((p) => p.slug === project.slug);
@@ -59,6 +63,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   const toc: TocItem[] = [
     { id: 'probleem', label: TEXT.problem },
     { id: 'oplossing', label: TEXT.solution },
+    ...(shots.length > 0 ? [{ id: 'beelden', label: SCREENSHOT_TEXT.title }] : []),
     { id: 'hoe-het-werkt', label: TEXT.howItWorks },
     ...(hasPlayground ? [{ id: PLAYGROUND.anchor, label: PLAYGROUND.title }] : []),
     { id: 'techniek', label: TEXT.techniques },
@@ -98,6 +103,12 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
         <CaseSection id="oplossing" title={TEXT.solution}>
           <Paragraphs text={project.solution} />
         </CaseSection>
+
+        {shots.length > 0 && (
+          <CaseSection id="beelden" title={SCREENSHOT_TEXT.title}>
+            <ScreenshotGallery key={project.slug} shots={shots} />
+          </CaseSection>
+        )}
 
         <CaseSection id="hoe-het-werkt" title={TEXT.howItWorks}>
           <Paragraphs text={project.howItWorks} />

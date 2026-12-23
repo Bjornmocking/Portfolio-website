@@ -14,8 +14,7 @@ export const SITE: SiteInfo = {
   productionUrl: 'https://portfolio-website-azure-psi-52.vercel.app',
   contact: {
     linkedin: 'https://www.linkedin.com/in/bjorn-mocking-664a61224',
-    // TODO(owner): fill in your e-mail address. It then appears in the footer and on /over-mij#contact.
-    email: '',
+    email: 'bjorn.mocking@gmail.com',
   },
 };
 
