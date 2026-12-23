@@ -3,12 +3,12 @@ import { useLocation, useNavigate } from 'react-router';
 import {
   CHAT_TEXT,
   PROJECTS,
-  SITE,
   firstSentence,
   sprintShortTitle,
   getFeaturedProjects,
   getLatestSprints,
 } from '../content/index';
+import { Hero } from '../components/Hero';
 import { OutcomeCards } from '../components/OutcomeCards';
 import { MoreProjectsCard, ProjectGrid } from '../components/ProjectCard';
 import { TechSphereSection } from '../components/TechSphereSection';
@@ -49,17 +49,7 @@ export default function Home() {
 
   return (
     <div>
-      <section id="hero" className="pb-12 pt-4 sm:pb-16">
-        <p className="mb-4 text-label font-medium uppercase text-subtle">{SITE.minorTitle}</p>
-        <h1 className="text-display font-semibold text-text">{SITE.name}</h1>
-        <p className="mt-6 max-w-prose text-h3 text-muted">{SITE.heroText}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button to="/sprints">Bekijk de sprints</Button>
-          <Button to="/over-mij#contact" variant="secondary">
-            Contact
-          </Button>
-        </div>
-      </section>
+      <Hero />
 
       <WhatIsThis />
 

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { SCREENSHOT_TEXT as TEXT } from '../content/index';
 import type { Screenshot } from '../content/index';
+import { Hint } from './ui/Hint';
 
 const NAV_BUTTON =
   'inline-flex size-11 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:text-accent';
@@ -94,7 +95,7 @@ export function ScreenshotGallery({ shots, inventedData }: { shots: Screenshot[]
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
-      <p className="mb-4 text-small text-muted">{TEXT.intro}</p>
+      <Hint text={TEXT.intro} touch={TEXT.introTouch} className="mb-4" />
       <ul className={`grid gap-x-4 gap-y-6 ${shots.length % 3 === 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         {shots.map((shot, i) => (
           <li key={shot.file}>
