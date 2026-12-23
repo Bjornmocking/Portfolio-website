@@ -1,7 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router';
 import { Briefcase, Compass, Hammer, Scale, Wrench, type LucideIcon } from 'lucide-react';
 import { LEARNING_OUTCOMES, getOutcomeProgress, type LearningOutcome, type LearningOutcomeId, type OutcomeProgress } from '../content/index';
+import { useReveal } from '../lib/use-reveal';
+import { CountUp } from './ui/CountUp';
+import { Reveal } from './ui/Reveal';
 import { Tag } from './ui/Tag';
 
 const ICONS: Record<LearningOutcomeId, LucideIcon> = {
@@ -17,8 +20,7 @@ const ICONS: Record<LearningOutcomeId, LucideIcon> = {
  * drawn as a second, thinner arc outside the full circle. Decorative: the card text
  * carries the meaning.
  *
- * The prerendered ring shows the final state. The draw-in (`data-ring`) is only armed
- * after hydration, for rings below the fold, and not under prefers-reduced-motion.
+ * The prerendered ring shows the final state; CSS draws it at load, or in view (lib/use-reveal).
  */
 function ProgressRing({ id, achieved, required }: OutcomeProgress) {
   const ref = useRef<HTMLDivElement>(null);
@@ -26,28 +28,7 @@ function ProgressRing({ id, achieved, required }: OutcomeProgress) {
   const base = Math.min(1, achieved / required) * 100;
   const extra = Math.min(1, Math.max(0, achieved - required) / required) * 100;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (!('IntersectionObserver' in window)) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return; // already in view
-
-    el.dataset.ring = 'pending';
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          el.dataset.ring = 'shown';
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      delete el.dataset.ring;
-    };
-  }, []);
+  useReveal(ref, 'ring', { threshold: 0.6 });
 
   return (
     <div ref={ref} aria-hidden="true" className="outcome-ring relative -ml-1 size-20 shrink-0 lg:size-24">
@@ -89,16 +70,16 @@ function ProgressRing({ id, achieved, required }: OutcomeProgress) {
  * On wide screens the five cards share their rows (subgrid), so every part starts at the same height.
  * On smaller screens the ring stands beside the name and the cards are stacked.
  */
-function OutcomeCard({ outcome, progress }: { outcome: LearningOutcome; progress: OutcomeProgress }) {
+function OutcomeCard({ outcome, progress, index }: { outcome: LearningOutcome; progress: OutcomeProgress; index: number }) {
   return (
-    <li className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 rounded-lg border border-border bg-surface p-4 lg:row-span-6 lg:grid-cols-1 lg:grid-rows-subgrid lg:items-start lg:gap-y-0">
+    <Reveal as="li" index={index} className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 rounded-lg border border-border bg-surface p-4 lg:row-span-6 lg:grid-cols-1 lg:grid-rows-subgrid lg:items-start lg:gap-y-0">
       <ProgressRing {...progress} />
       <h3 className="flex flex-col items-start gap-1.5 font-semibold leading-snug text-text lg:mt-4">
         <Tag id={outcome.id} /> {outcome.title}
       </h3>
       <p className="col-span-full mt-4 text-h3 font-medium leading-snug text-text lg:mt-3">{outcome.question}</p>
       <p className="col-span-full mt-3 text-small text-accent">
-        {progress.achieved} keer aangetoond, minimaal{'\u00a0'}{progress.required}
+        <CountUp value={progress.achieved} /> keer aangetoond, minimaal{'\u00a0'}{progress.required}
       </p>
       <p className="col-span-full mt-3 border-t border-border pt-3 text-small text-muted">
         <span className="block text-subtle">Voorbeeld</span>
@@ -112,7 +93,7 @@ function OutcomeCard({ outcome, progress }: { outcome: LearningOutcome; progress
         {outcome.example.label}
         <span aria-hidden="true" className="ml-1">→</span>
       </Link>
-    </li>
+    </Reveal>
   );
 }
 
@@ -121,8 +102,8 @@ export function OutcomeCards() {
   const progress = getOutcomeProgress();
   return (
     <ul className="grid grid-cols-1 gap-4 max-lg:auto-rows-fr lg:grid-cols-5 lg:gap-x-3 lg:gap-y-0">
-      {LEARNING_OUTCOMES.map((outcome) => (
-        <OutcomeCard key={outcome.id} outcome={outcome} progress={progress.find((p) => p.id === outcome.id)!} />
+      {LEARNING_OUTCOMES.map((outcome, i) => (
+        <OutcomeCard key={outcome.id} index={i} outcome={outcome} progress={progress.find((p) => p.id === outcome.id)!} />
       ))}
     </ul>
   );

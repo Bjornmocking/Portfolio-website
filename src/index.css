@@ -180,17 +180,51 @@ h3 {
   }
 }
 
-/* Reveal on scroll: armed only after hydration so prerendered HTML is visible without JS. */
+/* Reveal on scroll: armed only after hydration so prerendered HTML is visible without JS (lib/use-reveal). */
 [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(16px);
 }
 [data-reveal="shown"] {
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--duration-base) var(--ease-out-soft),
-    transform var(--duration-base) var(--ease-out-soft);
+    opacity 400ms var(--ease-out-soft),
+    transform 400ms var(--ease-out-soft);
+}
+/* Cards in a row follow each other; stacked cards on a phone do not wait. */
+@media (min-width: 48rem) {
+  [data-reveal="shown"] {
+    transition-delay: calc(var(--reveal-i, 0) * 60ms);
+  }
+}
+
+/* Numbers that count up (ui/CountUp). At rest they show the end value. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.count-up::after {
+  --count: var(--to);
+  counter-reset: count var(--count);
+  content: counter(count);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .count-up::after {
+    animation: count-up 600ms ease-out backwards;
+  }
+}
+@media screen {
+  .count-up[data-count="pending"]::after {
+    --count: 0;
+    animation: none;
+  }
+}
+@keyframes count-up {
+  from {
+    --count: 0;
+  }
 }
 
 /* Hero: each line rises once from behind a mask. The extra padding keeps descenders (g, j) whole. */
@@ -288,15 +322,25 @@ body[data-scroll-locked] {
   overflow: hidden;
 }
 
-/* === Outcome cards: progress ring draw-in (armed after hydration) === */
-.outcome-ring[data-ring="pending"] .outcome-arc {
-  stroke-dashoffset: 101;
+/* === Outcome cards: the ring draws itself, at load or when scrolled into view === */
+@media (prefers-reduced-motion: no-preference) {
+  .outcome-arc {
+    animation: ring-draw 450ms ease-out backwards;
+  }
+  .outcome-arc-extra {
+    animation: ring-draw 200ms ease-out 350ms backwards;
+  }
 }
-.outcome-ring[data-ring="shown"] .outcome-arc {
-  transition: stroke-dashoffset 700ms ease-out;
+@media screen {
+  .outcome-ring[data-ring="pending"] .outcome-arc {
+    animation: none;
+    stroke-dashoffset: 101;
+  }
 }
-.outcome-ring[data-ring="shown"] .outcome-arc-extra {
-  transition: stroke-dashoffset 400ms ease-out 500ms;
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: 101;
+  }
 }
 /* === End outcome cards === */
 
@@ -317,6 +361,14 @@ body[data-scroll-locked] {
   ::view-transition-new(*) {
     animation: none !important;
   }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Paper gets everything, also what was never scrolled into view. */
+@media print {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;

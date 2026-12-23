@@ -96,12 +96,15 @@ export default function Home() {
           <TechSphereSection />
         </Reveal>
 
-        <Reveal as="section">
+        {/* The cards come in one by one, so only the heading is revealed here. */}
+        <section>
           <div id="leeruitkomsten" className="scroll-mt-28">
-            <SectionHeading title="Leeruitkomsten in één oogopslag" href="/leeruitkomsten" />
+            <Reveal>
+              <SectionHeading title="Leeruitkomsten in één oogopslag" href="/leeruitkomsten" />
+            </Reveal>
             <OutcomeCards />
           </div>
-        </Reveal>
+        </section>
 
         <Reveal as="section">
           <div id="chatbot" className="scroll-mt-28">

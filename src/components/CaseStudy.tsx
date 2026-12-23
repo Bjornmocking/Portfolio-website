@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { ExplainedText } from './glossary/ExplainedText';
+import { Reveal } from './ui/Reveal';
 import { SectionHeading } from './ui/SectionHeading';
 import { isFilled } from '../content/index';
 import { splitTerms } from '../lib/glossary';
@@ -37,10 +38,10 @@ export function Paragraphs({ text, className = '' }: { text: string; className?:
 /** Case-study section with a heading and a stable anchor id. */
 export function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 border-t border-border pt-8 sm:pt-12">
+    <Reveal as="section" id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 border-t border-border pt-8 sm:pt-12">
       <SectionHeading id={`${id}-heading`} title={title} />
       {children}
-    </section>
+    </Reveal>
   );
 }
 

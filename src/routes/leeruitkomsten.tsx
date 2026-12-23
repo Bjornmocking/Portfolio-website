@@ -6,6 +6,7 @@ import { OutcomeCards } from '../components/OutcomeCards';
 import { OutcomeMatrix } from '../components/OutcomeMatrix';
 import { ExplainedText } from '../components/glossary/ExplainedText';
 import { NextStep } from '../components/ui/NextStep';
+import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
@@ -27,12 +28,12 @@ export default function Leeruitkomsten() {
         <OutcomeCards />
       </section>
 
-      <section aria-labelledby="matrix">
+      <Reveal as="section" aria-labelledby="matrix">
         <SectionHeading id="matrix" title="Overzicht per sprint" />
         <OutcomeMatrix />
-      </section>
+      </Reveal>
 
-      <section aria-labelledby="omschrijvingen" className="mt-16">
+      <Reveal as="section" aria-labelledby="omschrijvingen" className="mt-16">
         <SectionHeading id="omschrijvingen" title="De officiële omschrijving" />
         <dl className="divide-y divide-border border-y border-border">
           {LEARNING_OUTCOMES.map((lo) => (
@@ -44,7 +45,7 @@ export default function Leeruitkomsten() {
             </div>
           ))}
         </dl>
-      </section>
+      </Reveal>
 
       <NextStep step={NEXT_STEPS.outcomes} />
     </div>

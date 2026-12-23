@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { SCREENSHOT_TEXT as TEXT } from '../content/index';
 import type { Screenshot } from '../content/index';
 import { Hint } from './ui/Hint';
+import { Reveal } from './ui/Reveal';
 
 const NAV_BUTTON =
   'inline-flex size-11 items-center justify-center rounded-md text-muted transition-colors duration-150 hover:text-accent';
@@ -93,12 +94,13 @@ function Lightbox({ shots, start, onClose }: { shots: Screenshot[]; start: numbe
 /** Thumbnails of a project; a click opens the large image. */
 export function ScreenshotGallery({ shots, inventedData }: { shots: Screenshot[]; inventedData: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
+  const columns = shots.length % 3 === 0 ? 3 : 2;
   return (
     <>
       <Hint text={TEXT.intro} touch={TEXT.introTouch} className="mb-4" />
-      <ul className={`grid gap-x-4 gap-y-6 ${shots.length % 3 === 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+      <ul className={`grid gap-x-4 gap-y-6 ${columns === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         {shots.map((shot, i) => (
-          <li key={shot.file}>
+          <Reveal as="li" index={i % columns} key={shot.file}>
             <figure>
               <button
                 type="button"
@@ -118,7 +120,7 @@ export function ScreenshotGallery({ shots, inventedData }: { shots: Screenshot[]
               </button>
               <figcaption className="mt-2 text-small text-muted">{shot.caption}</figcaption>
             </figure>
-          </li>
+          </Reveal>
         ))}
       </ul>
       {inventedData && <p className="mt-6 text-small text-muted">{TEXT.inventedData}</p>}

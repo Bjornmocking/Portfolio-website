@@ -74,6 +74,10 @@ export const getOutcomeProgress = (): OutcomeProgress[] =>
     required: REQUIRED_COUNTS[id],
   }));
 
+/** Outcomes that reached their minimum. */
+export const countOutcomesShown = (): number =>
+  getOutcomeProgress().filter((p) => p.achieved >= p.required).length;
+
 export const getTotalAchieved = (): number =>
   getOutcomeProgress().reduce((sum, p) => sum + p.achieved, 0);
 
