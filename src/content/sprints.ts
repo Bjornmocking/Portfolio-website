@@ -369,7 +369,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als gebruiker van mijn eigen dashboard, wil ik mijn geld, training, school en taken op één plek zien. Ook wil ik elke dag een briefing met een dagbedrag krijgen. Zo weet ik snel wat ik vandaag kan uitgeven en moet doen. En ik heb minder losse apps nodig.',
         details:
-          'Acceptatiecriteria:\n1. Tab Geld uitgebreid met een maandoverzicht (Kas en Budget), vaste lasten, uitschieters, een stortadvies met opbouw en een aparte categorie voor contant geld.\n2. Gym en planning verbeterd: kaarten en volgorde slepen, verhoging in verhouding, totaalgewicht met het gewicht per kant, en niet afgevinkte sets blijven bewaard na herladen, ook offline.\n3. Nieuwe tabs voor school, taken en een zondagroutine, naast de bestaande tabs.\n4. Tab Vandaag met een briefingkaart met dagbedrag: als het salaris nog niet binnen is geldt de mediaan van de laatste vier salarissen, de reservering voor beleggen gaat eraf en een uitklap toont hoe het bedrag is berekend.\n5. Bewust opgeschoond: de Agenda-tab en de Whoop-pagina staan niet meer in de navigatie.\n\nKwaliteitscriteria:\n1. Elk bedrag is uitlegbaar: stortadvies en dagbedrag hebben een uitklapbare berekening, zodat ik zie waarom een getal zo is.\n2. Per onderdeel een eigen testset, onder andere geld, bank, chat, taken, school, training en zondag.\n3. Elke wijziging eerst op een eigen branch met een preview, daarna pas naar main.\n4. Ik ben zelf opdrachtgever en gebruiker.\n\nIn de app staan mijn eigen gegevens. Er staan daarom geen schermafbeeldingen op deze site.',
+          'Acceptatiecriteria:\n1. Tab Geld uitgebreid met een maandoverzicht (Kas en Budget), vaste lasten, uitschieters, een stortadvies met opbouw en een aparte categorie voor contant geld.\n2. Gym en planning verbeterd: kaarten en volgorde slepen, verhoging in verhouding, totaalgewicht met het gewicht per kant, en niet afgevinkte sets blijven bewaard na herladen, ook offline.\n3. Nieuwe tabs voor school, taken en een zondagroutine, naast de bestaande tabs.\n4. Tab Vandaag met een briefingkaart met dagbedrag: als het salaris nog niet binnen is geldt de mediaan van de laatste vier salarissen, de reservering voor beleggen gaat eraf en een uitklap toont hoe het bedrag is berekend.\n5. Bewust opgeschoond: de Agenda-tab en de Whoop-pagina staan niet meer in de navigatie.\n\nKwaliteitscriteria:\n1. Elk bedrag is uitlegbaar: stortadvies en dagbedrag hebben een uitklapbare berekening, zodat ik zie waarom een getal zo is.\n2. Per onderdeel een eigen testset, onder andere geld, bank, chat, taken, school, training en zondag.\n3. Elke wijziging eerst op een eigen branch met een preview, daarna pas naar main.\n4. Ik ben zelf opdrachtgever en gebruiker.\n\nIn de app staan mijn eigen gegevens. De schermafbeeldingen op deze site heb ik daarom met verzonnen gegevens gemaakt.',
       },
     ],
     evidenceLinks: [
@@ -562,6 +562,13 @@ export const SPRINTS: Sprint[] = [
       },
     ],
     evidenceLinks: [
+      {
+        id: 's7-ev-1',
+        title: 'Beveiliging van de zoeklijst-app',
+        url: 'https://claude.ai/artifact/QHkPqRrBqSScfeasXTEapP',
+        type: 'document',
+        description: 'Welke maatregelen ik nam om de gegevens in de app te beschermen.',
+      },
       {
         id: 's7-ev-2',
         title: 'Document: Hoeveel klanten passen in één Supabase project',

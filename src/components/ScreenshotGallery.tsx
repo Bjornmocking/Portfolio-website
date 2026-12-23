@@ -90,7 +90,7 @@ function Lightbox({ shots, start, onClose }: { shots: Screenshot[]; start: numbe
 }
 
 /** Thumbnails of a project; a click opens the large image. */
-export function ScreenshotGallery({ shots }: { shots: Screenshot[] }) {
+export function ScreenshotGallery({ shots, inventedData }: { shots: Screenshot[]; inventedData: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
@@ -120,6 +120,7 @@ export function ScreenshotGallery({ shots }: { shots: Screenshot[] }) {
           </li>
         ))}
       </ul>
+      {inventedData && <p className="mt-6 text-small text-muted">{TEXT.inventedData}</p>}
       {open !== null && <Lightbox shots={shots} start={open} onClose={() => setOpen(null)} />}
     </>
   );

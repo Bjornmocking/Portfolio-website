@@ -16,6 +16,7 @@ import {
   getProjectStories,
   getRelatedProjects,
   getScreenshots,
+  hasInventedData,
   hasReflection,
   isFilled,
   sprintShortTitle,
@@ -106,7 +107,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
 
         {shots.length > 0 && (
           <CaseSection id="beelden" title={SCREENSHOT_TEXT.title}>
-            <ScreenshotGallery key={project.slug} shots={shots} />
+            <ScreenshotGallery key={project.slug} shots={shots} inventedData={hasInventedData(project.slug)} />
           </CaseSection>
         )}
 

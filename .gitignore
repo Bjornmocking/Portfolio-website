@@ -10,3 +10,5 @@ coverage/
 public/og/
 public/sitemap.xml
 public/robots.txt
+# Original PNG screenshots; only the WebP versions in public/screenshots are published.
+/screenshots/

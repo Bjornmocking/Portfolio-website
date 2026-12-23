@@ -8,8 +8,6 @@ const REMOVED = [
   ['zoeklijst-app.vercel.app', /zoeklijst-app\.vercel\.app/i],
   ['dagboek-ten.vercel.app', /dagboek-ten\.vercel\.app/i],
   ['a private GitHub repository', /github\.com\/Bjornmocking\/(?!Portfolio-website(?![\w-]))/i],
-  // This repo is public, so only the start of the id of the security report is here.
-  ['the security report', /QHkPqRrB/],
   ['"op aanvraag"', /op\s+aanvraag/i],
   ['"Privé repository"', /priv(?:é|e|\\u00e9|\\xe9|&eacute;)\s+repository/i],
   ['"Achter login"', /achter\s+(?:een\s+)?login/i],
