@@ -7,7 +7,7 @@ import {
   areaDeviation,
   budgetDeviation,
 } from '../lib/matchscore';
-import type { District, Match, Property, Seeker, Use } from '../lib/matchscore';
+import type { District, Match, Move, Property, Seeker, Use } from '../lib/matchscore';
 
 export const USE_LABELS: Record<Use, string> = { winkel: 'Winkel', horeca: 'Horeca', kantoor: 'Kantoor' };
 export const DISTRICTS: District[] = ['Centrum', 'Noord', 'Oost', 'Zuid', 'West'];
@@ -15,7 +15,13 @@ export const DISTRICTS: District[] = ['Centrum', 'Noord', 'Oost', 'Zuid', 'West'
 export const AREA_RANGE = { min: 30, max: 300, step: 5 };
 export const RENT_RANGE = { min: 1000, max: 6000, step: 100 };
 
-export const DEFAULT_PROPERTY: Property = { use: 'winkel', area: 110, rent: 3000, district: 'Centrum' };
+/** Ready-made examples. The first one is on when the playground loads. */
+export const PRESETS: { label: string; property: Property }[] = [
+  { label: 'Klein winkelpand in Centrum', property: { use: 'winkel', area: 80, rent: 2800, district: 'Centrum' } },
+  { label: 'Groot kantoor in Oost', property: { use: 'kantoor', area: 200, rent: 4200, district: 'Oost' } },
+  { label: 'Horeca in Zuid', property: { use: 'horeca', area: 100, rent: 3000, district: 'Zuid' } },
+];
+export const DEFAULT_PROPERTY: Property = PRESETS[0].property;
 
 /** Invented seekers. The names were checked with a web search: no existing company came up. */
 export const SEEKERS: Seeker[] = [
@@ -43,22 +49,40 @@ const lastContact = (weeks: number): string =>
 
 /** Texts inside the playground. */
 export const PLAYGROUND_TEXT = {
+  presets: 'Kies een pand',
   propertyTitle: 'Het pand',
+  /** Opens the controls on a phone. */
+  adjust: 'Zelf een pand instellen',
   use: 'Bestemming',
   area: 'Oppervlakte',
   rent: 'Huur per maand',
   district: 'Gebied',
   contactToggle: 'Laatste contact meetellen',
   reset: 'Zet alles terug',
-  matchesTitle: 'Zoekers op volgorde',
-  rejectedTitle: 'Afgevallen',
+  matchesTitle: 'Bedrijven op volgorde',
+  best: 'Beste match',
+  points: 'Bekijk de punten',
+  noMatch: 'Past niet',
+  /** Next to a name, after a change. */
+  move: (move: Move): string =>
+    move.kind === 'up' ? `${move.places} omhoog` : move.kind === 'down' ? `${move.places} omlaag` : move.kind === 'in' ? 'nieuw' : 'valt af',
+  /** What a visitor can do, shown until something changes. */
+  start: 'Kies een ander pand. Dan zie je wie er stijgt en wie er daalt.',
+  /** One line on who went up and who went down the most. */
+  change: (up: { name: string; to: number } | undefined, down: { name: string; to?: number } | undefined): string => {
+    const parts = [
+      up && `${up.name} stijgt naar plek ${up.to}.`,
+      down && (down.to ? `${down.name} daalt naar plek ${down.to}.` : `${down.name} valt af.`),
+    ].filter(Boolean);
+    return parts.length > 0 ? parts.join(' ') : 'De volgorde blijft gelijk.';
+  },
   budget: 'Huur',
   contactFactor: 'Laatste contact',
   score: (score: number) => `${score} van 100`,
   areaValue: (area: number) => `${area} m²`,
   wishes: (s: Seeker) =>
     `Zoekt ${uses(s)}, ${s.minArea} tot ${s.maxArea} m², tot ${formatEuro(s.budget)} per maand, in ${list(s.districts)}. Laatste contact: ${lastContact(s.weeksSinceContact)}.`,
-  rejected: (s: Seeker, property: Property) => `Zoekt ${uses(s)}. Dit pand is bestemd als ${property.use}.`,
+  rejected: (s: Seeker, property: Property) => `Zoekt ${uses(s)}. Dit pand is ${property.use === 'winkel' ? 'een winkel' : property.use === 'kantoor' ? 'een kantoor' : 'horeca'}.`,
   /** One sentence on why a seeker is high or low, built from the same numbers as the score. */
   explain: ({ seeker, area, budget, district, factor }: Match, property: Property): string => {
     const good: string[] = [];

@@ -47,12 +47,8 @@ export type EvidenceType = 'app' | 'document' | 'video' | 'code' | 'other';
 export interface EvidenceLink {
   id: string;
   title: string;
-  /** Missing only when there is nothing to link to; then `accessNote` says why. */
-  url?: string;
-  /** Shown instead of a link, for example for an app that is only open to a client. */
-  accessNote?: string;
-  /** Private repository: the url stays in the data but is never rendered as a link. */
-  private?: boolean;
+  /** Must open for everyone, without logging in. */
+  url: string;
   type: EvidenceType;
   description?: string;
 }

@@ -123,3 +123,35 @@ export const biggestDrop = (property: Property, seekers: Seeker[]): { name: stri
   });
   return result;
 };
+
+/** How a seeker moved in the list after a change. "in" and "out" are about the hard requirement on use. */
+export type Move = { kind: 'up' | 'down'; places: number } | { kind: 'in' | 'out' };
+
+/** Place in the list (1 is the best) of every seeker that matches. */
+export const placesOf = (matches: Match[]): Map<string, number> => new Map(matches.map((m, i) => [m.seeker.id, i + 1]));
+
+/** Everyone that moved between two lists. */
+export const movesBetween = (before: Map<string, number>, after: Map<string, number>): Map<string, Move> => {
+  const moves = new Map<string, Move>();
+  for (const [id, to] of after) {
+    const from = before.get(id);
+    if (from === undefined) moves.set(id, { kind: 'in' });
+    else if (from !== to) moves.set(id, { kind: from > to ? 'up' : 'down', places: Math.abs(from - to) });
+  }
+  for (const id of before.keys()) if (!after.has(id)) moves.set(id, { kind: 'out' });
+  return moves;
+};
+
+/** The seekers to name after a change: the biggest climber (or the best newcomer) and the biggest faller (or the best one that left). */
+export const highlights = (before: Map<string, number>, after: Map<string, number>): { up?: string; down?: string } => {
+  const moves = [...movesBetween(before, after)];
+  // A newcomer counts as coming from below the list, and someone who leaves as going there.
+  const below = Math.max(before.size, after.size) + 1;
+  const climb = ([id]: [string, Move]) => (before.get(id) ?? below) - (after.get(id) ?? below);
+  const sorted = moves.sort((a, b) => climb(b) - climb(a));
+  const [first, last] = [sorted[0], sorted[sorted.length - 1]];
+  return {
+    ...(first && climb(first) > 0 ? { up: first[0] } : {}),
+    ...(last && climb(last) < 0 ? { down: last[0] } : {}),
+  };
+};

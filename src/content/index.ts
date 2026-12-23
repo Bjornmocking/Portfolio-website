@@ -17,6 +17,7 @@ export * from './chat';
 export * from './glossary';
 export * from './connections';
 export * from './project-page';
+export * from './screenshots';
 export * from './next-steps';
 
 /** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
@@ -95,22 +96,17 @@ export const getProjectStories = (project: Project): ProjectStory[] =>
     return sprint && story ? [{ sprint, story }] : [];
   });
 
-/** Evidence links of a project, de-duplicated by URL, or by title when there is no URL. */
+/** Evidence links of a project, de-duplicated by URL. */
 export const getProjectEvidence = (project: Project): EvidenceLink[] => {
   const all = SPRINTS.flatMap((s) => s.evidenceLinks);
   const seen = new Set<string>();
   return project.evidenceIds.flatMap((id) => {
     const link = all.find((l) => l.id === id);
-    const key = link?.url ?? link?.title;
-    if (!link || !key || seen.has(key)) return [];
-    seen.add(key);
+    if (!link || seen.has(link.url)) return [];
+    seen.add(link.url);
     return [link];
   });
 };
-
-/** Text that replaces the link of an evidence item, or undefined when it can be opened. */
-export const evidenceNote = (link: EvidenceLink): string | undefined =>
-  link.accessNote ?? (link.private ? 'Privé repository, op aanvraag' : undefined);
 
 /** Outcomes the project's stories are labelled with ("Past bij", not an assessment). */
 export const getProjectOutcomes = (project: Project): LearningOutcomeId[] => {

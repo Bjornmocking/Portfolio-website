@@ -60,7 +60,7 @@ export default function OverMij() {
                 <dd>
                   <a
                     href={`mailto:${SITE.contact.email}`}
-                    className="text-accent transition-colors duration-150 hover:text-accent-hover"
+                    className="inline-flex min-h-8 items-center text-accent underline underline-offset-4 transition-colors duration-150 hover:text-accent-hover"
                   >
                     {SITE.contact.email}
                   </a>

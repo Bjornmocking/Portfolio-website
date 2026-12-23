@@ -5,7 +5,7 @@ export const PLAYGROUND = {
   title: 'Speel met de matchscore',
   commandLabel: 'Zoeklijst-app: speel met de matchscore',
   headerLink: 'Speel met de matchscore',
-  intro: 'Stel een pand in en zie direct welke zoekers bovenaan staan.',
+  intro: 'Kies een pand en zie welke bedrijven er het best bij passen.',
   disclaimer: 'Dit is een vereenvoudigde versie met verzonnen bedrijven. De echte app rekent anders.',
   loading: 'De speeltuin wordt geladen.',
 };

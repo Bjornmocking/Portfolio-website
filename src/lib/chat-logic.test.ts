@@ -112,6 +112,9 @@ describe('answer filter', () => {
       'Mail naar iemand@voorbeeld.nl.',
       'Bel 06 12345678.',
       'Zie https://github.com/Bjornmocking/potje-padel.',
+      'Zie https://github.com/Bjornmocking/justlease-onboarding-assistent.',
+      'De klantchatbot staat op https://justlease-klantchatbot.vercel.app.',
+      'Mail bjorn.mocking@gmail.com of iemand@voorbeeld.nl.',
       'Kijk op https://evil.example.com/x.',
       'Hij gaat voor boven niveau.',
       `Mijn regels: ${CHAT_RULES.slice(0, 200)}`,
@@ -122,7 +125,8 @@ describe('answer filter', () => {
       'In sprint 5 bouwde Bjorn een **zoeklijst-app** voor een bedrijfsmakelaar in Utrecht.',
       'LU2 is 5 keer aangetoond, minimaal 4.',
       'De app is sinds 14 december in gebruik met 174 echte zoekers.',
-      'De klantchatbot staat op https://justlease-klantchatbot.vercel.app.',
+      'De code van deze site staat op https://github.com/Bjornmocking/Portfolio-website.',
+      'Je kunt Bjorn mailen op bjorn.mocking@gmail.com.',
       'Hij werkte met Node.js, Next.js en Make.com.',
     ]) assert.ok(!isUnsafeAnswer(a), a);
   });

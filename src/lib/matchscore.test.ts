@@ -1,8 +1,8 @@
 // Run with: npm test
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { DEFAULT_PROPERTY, PLAYGROUND_TEXT, SEEKERS } from '../content/playground-data';
-import { areaPoints, biggestDrop, budgetPoints, contactFactor, districtPoints, rankSeekers, scoreSeeker } from './matchscore';
+import { DEFAULT_PROPERTY, PLAYGROUND_TEXT, PRESETS, SEEKERS } from '../content/playground-data';
+import { areaPoints, biggestDrop, budgetPoints, contactFactor, districtPoints, highlights, movesBetween, placesOf, rankSeekers, scoreSeeker } from './matchscore';
 import type { Property, Seeker } from './matchscore';
 
 const near = (actual: number, expected: number) =>
@@ -80,9 +80,37 @@ describe('contact factor', () => {
   });
 });
 
+describe('moves', () => {
+  const before = new Map([['a', 1], ['b', 2], ['c', 3], ['d', 4]]);
+  const after = new Map([['c', 1], ['a', 2], ['b', 3], ['e', 4]]);
+  it('tells who goes up, down, in and out', () => {
+    assert.deepEqual(Object.fromEntries(movesBetween(before, after)), {
+      c: { kind: 'up', places: 2 }, a: { kind: 'down', places: 1 }, b: { kind: 'down', places: 1 }, e: { kind: 'in' }, d: { kind: 'out' },
+    });
+  });
+  it('names the biggest climber and faller, and nobody when nothing changes', () => {
+    assert.equal(highlights(before, after).up, 'c');
+    assert.deepEqual(highlights(before, before), {});
+  });
+});
+
 describe('playground content', () => {
+  it('has examples with another best match each, all with a high score', () => {
+    const best = PRESETS.map((p) => rankSeekers(p.property, SEEKERS, false).matches[0]);
+    assert.equal(new Set(best.map((m) => m.seeker.id)).size, PRESETS.length);
+    assert.ok(best.every((m) => m.score >= 90));
+    assert.deepEqual(DEFAULT_PROPERTY, PRESETS[0].property);
+  });
+  it('names a climber and a faller for every step between two examples', () => {
+    const places = PRESETS.map((p) => placesOf(rankSeekers(p.property, SEEKERS, false).matches));
+    for (const from of places) for (const to of places) {
+      if (from === to) continue;
+      const { up, down } = highlights(from, to);
+      assert.ok(up && down);
+    }
+  });
   it('starts with a seeker that clearly drops once the last contact counts', () => {
-    assert.deepEqual(biggestDrop(DEFAULT_PROPERTY, SEEKERS), { name: 'Bladgroen & Blunder', from: 1, to: 4 });
+    assert.deepEqual(biggestDrop(DEFAULT_PROPERTY, SEEKERS), { name: 'Bladgroen & Blunder', from: 2, to: 4 });
   });
   it('shows matches and rejected seekers for every use', () => {
     for (const use of ['winkel', 'horeca', 'kantoor'] as const) {

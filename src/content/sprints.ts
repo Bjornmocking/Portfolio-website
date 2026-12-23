@@ -137,20 +137,6 @@ export const SPRINTS: Sprint[] = [
     ],
     evidenceLinks: [
       {
-        id: 's2-ev-1',
-        title: 'Live: JustLease onboarding-assistent',
-        url: 'https://justlease-onboarding-assistent.vercel.app/',
-        type: 'app',
-        description: 'Kennisbank met AI-assistent, verkoopdraaiboek en kennisquiz voor nieuwe salesmedewerkers. Studentenproject op basis van openbare documenten.',
-      },
-      {
-        id: 's2-ev-2',
-        title: 'GitHub: Onboarding-assistent',
-        url: 'https://github.com/Bjornmocking/justlease-onboarding-assistent',
-        type: 'code',
-        description: 'Broncode van de onboarding-assistent.',
-      },
-      {
         id: 's2-ev-3',
         title: 'Live portfolio-website',
         url: 'https://portfolio-website-azure-psi-52.vercel.app/',
@@ -247,37 +233,7 @@ export const SPRINTS: Sprint[] = [
           'Wat ik verwerkte na feedback:\n• Ik voegde de servicepakketten toe en maakte van de uitleg over het proces één geheel.\n• Ik paste de regels van de quiz aan en maakte de quiz korter. Een gekozen antwoord kun je weer uitzetten.\n• Ik zette afbeeldingen bij Over JustLease.\n\nWat ik toevoegde:\n• Informatie over toelatingseisen, een tweede contractant en kilometerbundels.\n• Meer teksten van de openbare website, omdat een nieuwe medewerker die ook nodig heeft.\n• Een automatische test van de chatbot die ik kan stoppen en weer kan starten.\n• Een regel onderaan de site dat dit een studentenproject is.',
       },
     ],
-    evidenceLinks: [
-      {
-        id: 's3-ev-1',
-        title: 'Live: JustLease klantchatbot',
-        url: 'https://justlease-klantchatbot.vercel.app',
-        type: 'app',
-        description: 'De klantchatbot voor vragen over private lease.',
-      },
-      {
-        id: 's3-ev-2',
-        title: 'GitHub: JustLease klantchatbot',
-        url: 'https://github.com/Bjornmocking/justlease-klantchatbot',
-        private: true,
-        type: 'code',
-        description: 'Broncode van de klantchatbot.',
-      },
-      {
-        id: 's3-ev-3',
-        title: 'Live: JustLease onboarding-assistent',
-        url: 'https://justlease-onboarding-assistent.vercel.app/',
-        type: 'app',
-        description: 'De onboarding-assistent, met de aanvullingen uit deze sprint.',
-      },
-      {
-        id: 's3-ev-4',
-        title: 'GitHub: Onboarding-assistent',
-        url: 'https://github.com/Bjornmocking/justlease-onboarding-assistent',
-        type: 'code',
-        description: 'Broncode van de onboarding-assistent.',
-      },
-    ],
+    evidenceLinks: [],
     demonstratedOutcomes: ['LU2', 'LU3', 'LU4'],
     assessmentNote:
       'Beoordeeld door Gert op 14 oktober: LU2, LU3 en LU4 voldoende.',
@@ -309,7 +265,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Een persoonlijke app die mijn eigen data van Whoop, Google Agenda, Gmail en Trading 212 combineert, met een ochtendkrant met AI-redactie.',
         details:
-          'Een persoonlijke app die mijn eigen data van Whoop, Google Agenda, Gmail en Trading 212 combineert in één overzicht.\n\nOnderdelen:\n• Een ochtendkrant met AI-redactie.\n• Een trainingscockpit.\n• Voeding loggen met AI.\n• Agenda, mail en een weekoverzicht.\n\nHoe het is gebouwd: met Claude Code (49 commits, van 20 oktober tot en met 2 november), Next.js, Supabase en Vercel. Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nWat ik leerde: OAuth2 met refresh tokens, webhooks, paginering, cron en de Claude API.\n\nBewuste keuzes over data:\n• Alleen nieuwskoppen en maaltijden gaan naar de AI. Geen gezondheidsdata en geen mail.\n• Trading 212 is alleen lezen.\n\nDe app staat online achter een login en de repository is privé.',
+          'Een persoonlijke app die mijn eigen data van Whoop, Google Agenda, Gmail en Trading 212 combineert in één overzicht.\n\nOnderdelen:\n• Een ochtendkrant met AI-redactie.\n• Een trainingscockpit.\n• Voeding loggen met AI.\n• Agenda, mail en een weekoverzicht.\n\nHoe het is gebouwd: met Claude Code (49 commits, van 20 oktober tot en met 2 november), Next.js, Supabase en Vercel. Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nWat ik leerde: OAuth2 met refresh tokens, webhooks, paginering, cron en de Claude API.\n\nBewuste keuzes over data:\n• Alleen nieuwskoppen en maaltijden gaan naar de AI. Geen gezondheidsdata en geen mail.\n• Trading 212 is alleen lezen.',
       },
       {
         id: 's4-story-3',
@@ -319,7 +275,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen. De app boekt zelf niets.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons.',
         details:
-          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen: Playtomic, KNLTB Meet & Play, FOYS, Bookaball en BaanReserveren.\n\nFuncties: filters en delen via WhatsApp met een peiling. De app boekt zelf niets.\n\nHoe het is gebouwd: met Claude Code (56 commits, van 15 tot en met 20 oktober). Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons. Daarom zit hij achter een toegangscode.\n\nGebruik: 8 unieke apparaten in de week van 19 oktober en 100 zoekopdrachten.',
+          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen: Playtomic, KNLTB Meet & Play, FOYS, Bookaball en BaanReserveren.\n\nFuncties: filters en delen via WhatsApp met een peiling. De app boekt zelf niets.\n\nHoe het is gebouwd: met Claude Code (56 commits, van 15 tot en met 20 oktober). Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons.\n\nGebruik: 8 unieke apparaten in de week van 19 oktober en 100 zoekopdrachten.',
       },
       {
         id: 's4-story-4',
@@ -339,43 +295,6 @@ export const SPRINTS: Sprint[] = [
         url: 'https://claude.ai/artifact/CBnr9rZrAfTboH4YuNTiGa',
         type: 'document',
         description: 'Het onderzoeksrapport bij story 1.',
-      },
-      {
-        id: 's4-ev-2',
-        title: 'Live: bjorn-dashboard',
-        url: 'https://bjorn-dashboard.vercel.app',
-        type: 'app',
-        description: 'Persoonlijk dashboard. Achter login, dus alleen voor mij te openen.',
-      },
-      {
-        id: 's4-ev-3',
-        title: 'GitHub: bjorn-dashboard',
-        url: 'https://github.com/Bjornmocking/bjorn-dashboard',
-        private: true,
-        type: 'code',
-        description: 'Broncode van het dashboard.',
-      },
-      {
-        id: 's4-ev-4',
-        title: 'Live: Potje Padel',
-        url: 'https://potjepadel.vercel.app',
-        type: 'app',
-        description: 'Overzicht van vrije padelbanen. Achter een toegangscode, alleen voor mij en mijn vrienden.',
-      },
-      {
-        id: 's4-ev-5',
-        title: 'Potje Padel: statuspagina',
-        url: 'https://potjepadel.vercel.app/status',
-        type: 'app',
-        description: 'Statuspagina van de app. Ook achter de toegangscode.',
-      },
-      {
-        id: 's4-ev-6',
-        title: 'GitHub: Potje Padel',
-        url: 'https://github.com/Bjornmocking/potje-padel',
-        private: true,
-        type: 'code',
-        description: 'Broncode van Potje Padel.',
       },
     ],
     demonstratedOutcomes: ['LU2', 'LU4', 'LU5'],
@@ -450,32 +369,10 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als gebruiker van mijn eigen dashboard, wil ik mijn geld, training, school en taken op één plek zien. Ook wil ik elke dag een briefing met een dagbedrag krijgen. Zo weet ik snel wat ik vandaag kan uitgeven en moet doen. En ik heb minder losse apps nodig.',
         details:
-          'Acceptatiecriteria:\n1. Tab Geld uitgebreid met een maandoverzicht (Kas en Budget), vaste lasten, uitschieters, een stortadvies met opbouw en een aparte categorie voor contant geld.\n2. Gym en planning verbeterd: kaarten en volgorde slepen, verhoging in verhouding, totaalgewicht met het gewicht per kant, en niet afgevinkte sets blijven bewaard na herladen, ook offline.\n3. Nieuwe tabs voor school, taken en een zondagroutine, naast de bestaande tabs.\n4. Tab Vandaag met een briefingkaart met dagbedrag: als het salaris nog niet binnen is geldt de mediaan van de laatste vier salarissen, de reservering voor beleggen gaat eraf en een uitklap toont hoe het bedrag is berekend.\n5. Bewust opgeschoond: de Agenda-tab en de Whoop-pagina staan niet meer in de navigatie.\n\nKwaliteitscriteria:\n1. Elk bedrag is uitlegbaar: stortadvies en dagbedrag hebben een uitklapbare berekening, zodat ik zie waarom een getal zo is.\n2. Per onderdeel een eigen testset, onder andere geld, bank, chat, taken, school, training en zondag.\n3. Elke wijziging eerst op een eigen branch met een preview, daarna pas naar main.\n4. Ik ben zelf opdrachtgever en gebruiker en de app staat achter login.\n\nDe app staat achter login en de repository is privé. Er staan daarom geen schermafbeeldingen op deze site.',
+          'Acceptatiecriteria:\n1. Tab Geld uitgebreid met een maandoverzicht (Kas en Budget), vaste lasten, uitschieters, een stortadvies met opbouw en een aparte categorie voor contant geld.\n2. Gym en planning verbeterd: kaarten en volgorde slepen, verhoging in verhouding, totaalgewicht met het gewicht per kant, en niet afgevinkte sets blijven bewaard na herladen, ook offline.\n3. Nieuwe tabs voor school, taken en een zondagroutine, naast de bestaande tabs.\n4. Tab Vandaag met een briefingkaart met dagbedrag: als het salaris nog niet binnen is geldt de mediaan van de laatste vier salarissen, de reservering voor beleggen gaat eraf en een uitklap toont hoe het bedrag is berekend.\n5. Bewust opgeschoond: de Agenda-tab en de Whoop-pagina staan niet meer in de navigatie.\n\nKwaliteitscriteria:\n1. Elk bedrag is uitlegbaar: stortadvies en dagbedrag hebben een uitklapbare berekening, zodat ik zie waarom een getal zo is.\n2. Per onderdeel een eigen testset, onder andere geld, bank, chat, taken, school, training en zondag.\n3. Elke wijziging eerst op een eigen branch met een preview, daarna pas naar main.\n4. Ik ben zelf opdrachtgever en gebruiker.\n\nIn de app staan mijn eigen gegevens. Er staan daarom geen schermafbeeldingen op deze site.',
       },
     ],
     evidenceLinks: [
-      {
-        id: 's5-ev-4',
-        title: 'Live: bjorn-dashboard',
-        url: 'https://bjorn-dashboard.vercel.app',
-        type: 'app',
-        description: 'Persoonlijk dashboard. Achter login, dus alleen voor mij te openen.',
-      },
-      {
-        id: 's5-ev-5',
-        title: 'GitHub: bjorn-dashboard',
-        url: 'https://github.com/Bjornmocking/bjorn-dashboard',
-        private: true,
-        type: 'code',
-        description: 'Broncode van het dashboard.',
-      },
-      {
-        id: 's5-ev-3',
-        title: 'Zoeklijst-app: de zoeklijst van vandaag',
-        accessNote: 'Live bij de klant, achter login',
-        type: 'app',
-        description: 'De zoeklijst in de app, voor de makelaar.',
-      },
       {
         id: 's5-ev-1',
         title: 'Slimmer omgaan met tokens: wat ik deed en wat het opleverde',
@@ -540,7 +437,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als makelaar bij een bedrijfsmakelaar in Utrecht, wil ik de zoeklijst-app kunnen gebruiken om bij elk vrijgekomen pand direct de juiste zoeker te bellen, zodat ik niet meer met losse lijsten werk.\n\nIn deze sprint werd de app getest met testgegevens. Ik maakte de demogegevens actueel en bereidde een demo van vijf minuten voor.',
         details:
-          'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo verteld wat de volgende stap is: echte klantgegevens, na akkoord van de opdrachtgever.\n\nVerder:\n• De leadbronnen en de export voor Mailchimp bouwde ik in sprint 5.\n• In deze sprint stonden er alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.\n\nDe app staat achter login.',
+          'Ik noem de app nu een soort CRM systeem, want je ziet waar de leads binnenkomen en waar ze zijn.\n\nWat ik deze sprint deed:\n• De demogegevens in de app actueel gemaakt, zodat taken, leads en matchlijsten kloppen op de dag van de Show & Grow.\n• Een demo van vijf minuten voorbereid: het probleem, de lijst van vandaag, de matchlijst bij een vrijgekomen pand met een WhatsApp bericht, bellen, nieuwe leads via een QR code en het zoekformulier, en de export voor Mailchimp.\n• In de demo verteld wat de volgende stap is: echte klantgegevens, na akkoord van de opdrachtgever.\n\nVerder:\n• De leadbronnen en de export voor Mailchimp bouwde ik in sprint 5.\n• In deze sprint stonden er alleen testgegevens in.\n• Rijbeveiliging (RLS) staat aan op alle 26 tabellen en de database staat in Frankfurt.',
       },
       {
         id: 's6-story-2',
@@ -581,13 +478,6 @@ export const SPRINTS: Sprint[] = [
         url: 'https://claude.ai/artifact/KmZVHex188e5HgkYxPHJzT',
         type: 'document',
         description: 'Het onderzoeksverslag bij story 3.',
-      },
-      {
-        id: 's6-ev-4',
-        title: 'Zoeklijst-app: de zoeklijst van vandaag',
-        accessNote: 'Live bij de klant, achter login',
-        type: 'app',
-        description: 'De zoeklijst in de app, voor de makelaar.',
       },
     ],
     demonstratedOutcomes: ['LU1', 'LU3', 'LU5'],
@@ -672,13 +562,6 @@ export const SPRINTS: Sprint[] = [
       },
     ],
     evidenceLinks: [
-      {
-        id: 's7-ev-1',
-        // No public link on purpose: the report is only shared on request.
-        title: 'Beveiligingsrapport, op aanvraag',
-        accessNote: 'Niet openbaar',
-        type: 'document',
-      },
       {
         id: 's7-ev-2',
         title: 'Document: Hoeveel klanten passen in één Supabase project',

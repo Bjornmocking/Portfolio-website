@@ -1,6 +1,6 @@
 // Everything the chatbot endpoint decides without the model: validation, limits, page choice and answer filter.
 // Pure functions, tested in src/lib/chat-logic.test.ts.
-import { CHAT_LIMITS, CHAT_PAGES, CHAT_REPLIES, CHAT_RULES, SYSTEM_CONTEXT } from './_context.js';
+import { CHAT_CONTACT_EMAIL, CHAT_LIMITS, CHAT_PAGES, CHAT_REPLIES, CHAT_RULES, SYSTEM_CONTEXT } from './_context.js';
 import { containsConfidentialName } from './_confidential.js';
 
 const MAX_SENTENCES = 3;
@@ -8,9 +8,9 @@ const MAX_LIST_ITEMS = 6;
 const MAX_ASSISTANT_LENGTH = 1200;
 const NO_PAGE = 'geen';
 
-const PRIVATE_REPO = /github\.com\/bjornmocking\/(?!portfolio-website|justlease-onboarding-assistent)/i;
+const PRIVATE_REPO = /github\.com\/bjornmocking\/(?!portfolio-website(?![\w-]))/i;
 const AMOUNT = /[€$£]\s*\d|\b\d[\d.,]*\s*(?:euro|eur|dollar|usd)\b/i;
-const EMAIL = /[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
+const EMAIL = /[\w.+-]+@[\w-]+\.[a-z]{2,}/gi;
 const PHONE = /(?:\+31|\b0)[\s-]?\d(?:[\s-]?\d){7,}/;
 const HIGHER_LEVEL = /boven[\s*_-]*niveau/i;
 
@@ -167,6 +167,9 @@ const leaksRules = (text) => {
   return all.some((_, i) => ruleParts.has(all.slice(i, i + RULE_WORDS).join(' ')));
 };
 const URLS = /(?:https?:\/\/|www\.)[^\s)>\]"']+|\b[\w-]+(?:\.[\w-]+)*\.(?:app|com|nl|ai|io|dev|org|net)\b(?:\/[^\s)>\]"']*)?/gi;
+/** Only the address that is on the site itself may be in an answer. */
+const hasUnknownEmail = (text) =>
+  (text.match(EMAIL) ?? []).some((email) => email.toLowerCase() !== CHAT_CONTACT_EMAIL);
 const hasUnknownUrl = (text) =>
   (text.match(URLS) ?? []).some((url) => !SYSTEM_CONTEXT.toLowerCase().includes(url.toLowerCase().replace(/[.,;:!?*/]+$/, '')));
 
@@ -175,7 +178,7 @@ export const isUnsafeAnswer = (text) =>
   containsConfidentialName(text) ||
   PRIVATE_REPO.test(text) ||
   AMOUNT.test(text) ||
-  EMAIL.test(text) ||
+  hasUnknownEmail(text) ||
   PHONE.test(text) ||
   HIGHER_LEVEL.test(text) ||
   leaksRules(text) ||

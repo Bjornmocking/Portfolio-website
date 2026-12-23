@@ -14,7 +14,7 @@ describe('slides', () => {
       const titles = slides.map((x) => x.title);
       assert.equal(slides[0].kind, 'title');
       assert.deepEqual(titles.slice(1), [
-        'Doel', ...s.stories.map((x) => x.title), 'Resultaat', 'Bewijsstukken', 'Leeruitkomsten', 'Wat ik leerde',
+        'Doel', ...s.stories.map((x) => x.title), 'Resultaat', ...(s.evidenceLinks.length > 0 ? ['Bewijsstukken'] : []), 'Leeruitkomsten', 'Wat ik leerde',
       ]);
     }
   });
