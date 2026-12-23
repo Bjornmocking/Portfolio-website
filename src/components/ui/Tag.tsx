@@ -4,7 +4,7 @@ import type { LearningOutcomeId } from '../../content/index';
 export type TagVariant = 'achieved' | 'submitted' | 'fitting' | 'neutral';
 
 const STYLES: Record<TagVariant, string> = {
-  achieved: 'border-accent/40 bg-accent-soft text-accent',
+  achieved: 'border-accent/50 bg-accent-soft text-accent shadow-[0_0_10px] shadow-accent/25',
   submitted: 'border-dashed border-muted text-muted',
   fitting: 'border-dotted border-subtle text-muted',
   neutral: 'border-border text-muted',

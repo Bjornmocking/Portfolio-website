@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router';
-import { Menu, Search, X } from 'lucide-react';
-import { SITE } from '../content/index';
+import { Menu, MessageCircle, Search, X } from 'lucide-react';
+import { CHAT_TEXT, SITE } from '../content/index';
 import { Container } from './ui/Container';
 
 export const NAV_ITEMS = [
@@ -144,9 +144,18 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent('open-chat'))}
+            aria-label={CHAT_TEXT.openShort}
+            className="press inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-accent px-3 text-small font-semibold text-bg hover:bg-accent-hover min-[1200px]:hidden"
+          >
+            <MessageCircle className="size-5" aria-hidden="true" />
+            <span className="max-[359px]:hidden">{CHAT_TEXT.short}</span>
+          </button>
+          <button
+            type="button"
             onClick={openCommandMenu}
             aria-label="Zoeken en snel navigeren"
-            className="inline-flex min-h-9 items-center gap-2 rounded-md border border-border px-3 text-small text-muted press hover:border-accent hover:text-accent"
+            className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3.5 text-small text-muted press hover:border-accent hover:text-accent"
           >
             <Search className="size-4" aria-hidden="true" />
             <kbd className="hidden font-sans text-label sm:inline" aria-hidden="true">

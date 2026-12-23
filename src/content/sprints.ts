@@ -251,7 +251,6 @@ export const SPRINTS: Sprint[] = [
         id: 's4-story-1',
         type: 'research',
         title: 'AI-chatbots in klantcontact bij leasebedrijven',
-        outcomes: ['LU1', 'LU3'],
         summary:
           'Onderzoek naar hoe Nederlandse leasebedrijven AI-chatbots inzetten, welke risico\'s dat heeft en wat dat betekent voor mijn werk in sales bij JustLease.',
         details:
@@ -261,7 +260,7 @@ export const SPRINTS: Sprint[] = [
         id: 's4-story-2',
         type: 'learning',
         title: 'Persoonlijk dashboard (bjorn-dashboard)',
-        outcomes: ['LU2', 'LU3', 'LU4', 'LU5'],
+        outcomes: ['LU2', 'LU4', 'LU5'],
         summary:
           'Een persoonlijke app die mijn eigen data van Whoop, Google Agenda, Gmail en Trading 212 combineert, met een ochtendkrant met AI-redactie.',
         details:
@@ -271,7 +270,7 @@ export const SPRINTS: Sprint[] = [
         id: 's4-story-3',
         type: 'user',
         title: 'Potje Padel',
-        outcomes: ['LU3', 'LU4', 'LU5'],
+        outcomes: ['LU4', 'LU5'],
         summary:
           'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen. De app boekt zelf niets.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons.',
         details:
@@ -549,7 +548,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als bouwer van een app met echte klantgegevens wil ik leren hoe ik die beveilig, zodat ik weet wat ik moet regelen voordat de makelaar ermee werkt.',
         details:
-          'Acceptatiecriteria:\n1. Maatregelen doorgevoerd die in Supabase en Vercel te zien zijn: rollen, het loggen van exports, een inlogbeperking, bot controle op het openbare formulier, mails achter een schakelaar en echte data vergrendeld tegen de demo reset\n2. De beveiligingscheck van Supabase doorlopen, met per punt de uitkomst\n3. Een eigen lijst gemaakt van wat geregeld is\n\nKwaliteitscriteria:\n1. Per maatregel genoteerd wat het beschermt\n2. Geen claim dat de app veilig is, alleen wat er geregeld is',
+          'Acceptatiecriteria:\n1. Maatregelen doorgevoerd die in Supabase en Vercel te zien zijn: rollen, het loggen van exports, een inlogbeperking, mails achter een schakelaar en echte data vergrendeld tegen de demo reset\n2. De beveiligingscheck van Supabase doorlopen, met per punt de uitkomst\n3. Een eigen lijst gemaakt van wat geregeld is\n\nKwaliteitscriteria:\n1. Per maatregel genoteerd wat het beschermt\n2. Geen claim dat de app veilig is, alleen wat er geregeld is',
       },
       {
         id: 's7-story-3',
@@ -592,11 +591,11 @@ export const SPRINTS: Sprint[] = [
         date: '16-12-2026',
         from: 'Docent (Gert), Show & Grow sprint 7',
         comment:
-          'LU2: Makelaars app is live, nu met echte data. Functionaliteit verder verbeterd. Beoordeling: voldoende. LU3: Echt de diepte in gegaan, benodigd voor de makelaars app. Ook goed gekeken naar security. Beoordeling: voldoende. LU4: Cloudflare Turnstile voor security en dieper gebruik van bestaande tools. Beoordeling: voldoende. LU5: Weer hele mooie voortgang gemaakt en wat gaaf dat je product in productie is gegaan. Beoordeling: voldoende.',
+          'LU2: Makelaars app is live, nu met echte data. Functionaliteit verder verbeterd. Beoordeling: voldoende. LU3: Echt de diepte in gegaan, benodigd voor de makelaars app. Ook goed gekeken naar security. Beoordeling: voldoende. LU4: [...] dieper gebruik van bestaande tools. Beoordeling: voldoende. LU5: Weer hele mooie voortgang gemaakt en wat gaaf dat je product in productie is gegaan. Beoordeling: voldoende.',
         parts: [
           { outcome: 'LU2', text: "LU2: Makelaars app is live, nu met echte data. Functionaliteit verder verbeterd. Beoordeling: voldoende." },
           { outcome: 'LU3', text: "LU3: Echt de diepte in gegaan, benodigd voor de makelaars app. Ook goed gekeken naar security. Beoordeling: voldoende." },
-          { outcome: 'LU4', text: "LU4: Cloudflare Turnstile voor security en dieper gebruik van bestaande tools. Beoordeling: voldoende." },
+          { outcome: 'LU4', text: "LU4: [...] dieper gebruik van bestaande tools. Beoordeling: voldoende." },
           { outcome: 'LU5', text: "LU5: Weer hele mooie voortgang gemaakt en wat gaaf dat je product in productie is gegaan. Beoordeling: voldoende." },
         ],
         action: '',
@@ -605,7 +604,7 @@ export const SPRINTS: Sprint[] = [
     outcomeNotes: {
       LU2: 'Ik heb de demoversie van de zoeklijst-app vervangen door echte klantgegevens van de makelaar. Die heb ik veilig bewaard in een aparte map op mijn laptop, zodat ze niet door een taalmodel gaan. Ik heb accounts gemaakt voor de medewerkers, met een wachtwoord van minimaal twaalf tekens. De makelaar vond de app mooi en ging er meteen mee aan de slag. Op de eerste dag hadden al klanten het zoekformulier ingevuld. Ik paste een paar woorden aan hun vakjargon aan, want ik zit zelf niet in het vak.',
       LU3: 'Voordat de echte gegevens in de app kwamen, heb ik een verwerkersovereenkomst opgesteld en met de makelaar afgesloten. Zij zijn de verwerkingsverantwoordelijke en ik ben de verwerker. In de privacyverklaring staat dat zoekers op elk moment kunnen vragen om hun gegevens te wissen, en dat doen we dan. Vorige sprint stelde ik tweestapsverificatie en een automatische bewaartermijn voor. Ik besprak de beveiligingsmaatregelen met de makelaar en we kozen samen wat past bij hoe zij werken.',
-      LU4: 'Ik gebruik Supabase om mijn gegevens te verzamelen en op te slaan. De klantgegevens uit hun Excel heb ik niet in een AI model gezet, maar los in een map op mijn laptop bewaard, waar Supabase de data vandaan haalt. Medewerkers loggen in met een wachtwoord van minimaal twaalf tekens. Via Cloudflare heb ik een bot controle op het zoekformulier gezet, zodat bots het niet kunnen volspammen.',
+      LU4: 'Ik gebruik Supabase om mijn gegevens te verzamelen en op te slaan. De klantgegevens uit hun Excel heb ik niet in een AI model gezet, maar los in een map op mijn laptop bewaard, waar Supabase de data vandaan haalt. Medewerkers loggen in met een wachtwoord van minimaal twaalf tekens.',
       LU5: 'De makelaar is mijn eerste klant. Ik wilde niet meteen een groot bedrag vragen voor de overname van de app. Ik blijf hem daarom zelf hosten, zodat ik maandelijks inkomsten heb en dingen kan aanpassen als zij dat willen. Ik koos voor een proefmaand, zodat ze zien wat de app toevoegt aan hun dagelijkse werk en na een maand kunnen inschatten wat hij waard is. Ik denk dat ik zo maandelijks meer verdien dan als ik ze meteen in het diepe gooi.',
     },
     reflection: {

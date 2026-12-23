@@ -2,6 +2,8 @@
 export const CHAT_TEXT = {
   title: 'Vraag het de chatbot',
   open: 'Open de chatbot',
+  short: 'Vraag',
+  openShort: 'Vraag het de chatbot',
   close: 'Sluit de chatbot',
   log: 'Gesprek met de chatbot',
   welcome:

@@ -7,7 +7,7 @@
     "dev": "react-router dev --port 3002 --host 0.0.0.0",
     "prebuild": "tsx scripts/generate-chat-context.ts && tsx scripts/generate-og.ts",
     "build": "react-router build",
-    "postbuild": "node scripts/postbuild.mjs",
+    "postbuild": "node scripts/postbuild.mjs && tsx scripts/check-outcomes.ts",
     "preview": "vite preview --outDir build/client",
     "test": "tsx --test src/lib/*.test.ts",
     "check:content": "tsx scripts/check-content.ts",

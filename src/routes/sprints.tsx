@@ -8,6 +8,7 @@ import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { ToggleChip } from '../components/ui/ToggleChip';
 import { pageMeta } from '../lib/meta';
+import { shortPeriod } from '../lib/period';
 
 export const meta = () => pageMeta('/sprints');
 
@@ -28,7 +29,7 @@ export default function Sprints() {
         <ExplainedText text="Ik werk in sprints van een paar weken. Per sprint zie je wat ik deed, wat het opleverde en welke leeruitkomsten ik aantoonde." />
       </p>
 
-      <div role="group" aria-label="Filter op leeruitkomst" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filter op leeruitkomst" className="grid grid-cols-6 gap-1.5 sm:flex sm:gap-2">
         <ToggleChip pressed={!filter} onClick={() => select()}>
           Alle
         </ToggleChip>
@@ -55,7 +56,7 @@ export default function Sprints() {
               meta={
                 <>
                   <span className="block font-medium text-muted">Sprint {sprint.number}</span>
-                  <span className="block">{sprint.period}</span>
+                  <span className="block">{shortPeriod(sprint.period)}</span>
                 </>
               }
               title={sprintShortTitle(sprint)}

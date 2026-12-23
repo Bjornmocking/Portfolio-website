@@ -9,7 +9,7 @@ export interface LearningOutcome {
   color: string;
   /** What the outcome means, as one question in plain language. */
   question: string;
-  /** One example from my own work, with the page that shows it. */
+  /** One example from my own work, with the page that shows it. At most two lines on a narrow card (about 40 characters). */
   example: { text: string; to: string; label: string };
 }
 

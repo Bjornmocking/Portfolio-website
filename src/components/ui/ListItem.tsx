@@ -13,22 +13,19 @@ export function ListItem({
   meta,
   description,
   aside,
-  footer,
 }: {
   to: string;
   title: ReactNode;
   meta?: ReactNode;
   description?: ReactNode;
   aside?: ReactNode;
-  /** Rendered under the row link, outside it, so it can hold links of its own. */
-  footer?: ReactNode;
 }) {
   return (
     <li>
       <Link
         to={to}
         viewTransition
-        className="group grid gap-x-8 gap-y-1 rounded-none px-1 py-5 transition-colors duration-150 active:bg-surface sm:grid-cols-[9rem_1fr_auto] sm:items-baseline"
+        className="group grid gap-x-8 gap-y-1 rounded-none py-5 transition-colors duration-150 active:bg-surface sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:items-baseline lg:grid-cols-[9.5rem_minmax(0,1fr)_14rem]"
       >
         <span className="text-small text-subtle">{meta}</span>
         <span className="min-w-0">
@@ -38,9 +35,8 @@ export function ListItem({
           </span>
           {description && <span className="mt-1 block max-w-prose text-small text-muted">{description}</span>}
         </span>
-        {aside && <span className="mt-2 flex flex-wrap gap-1.5 sm:mt-0 sm:justify-end">{aside}</span>}
+        {aside && <span className="mt-2 flex flex-wrap gap-1.5 sm:col-start-2 lg:col-start-3 lg:mt-0 lg:justify-end">{aside}</span>}
       </Link>
-      {footer}
     </li>
   );
 }
