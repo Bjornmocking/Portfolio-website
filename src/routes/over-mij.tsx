@@ -47,7 +47,6 @@ export default function OverMij() {
                     href={SITE.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="LinkedIn-profiel van Bjorn Mocking"
                     className="text-accent transition-colors duration-150 hover:text-accent-hover"
                   >
                     Mijn LinkedIn-profiel

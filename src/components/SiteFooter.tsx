@@ -5,7 +5,7 @@ import { NAV_ITEMS } from './SiteHeader';
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border py-12">
+    <footer className="mt-24 border-t border-border pb-24 pt-12">
       <Container className="grid gap-10 sm:grid-cols-[1fr_auto]">
         <div>
           <p className="font-semibold text-text">{SITE.name}</p>

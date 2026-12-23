@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
+import { LoaderCircle } from 'lucide-react';
 import { PLAYGROUND } from '../content/index';
 import { CaseSection } from './CaseStudy';
 
@@ -34,7 +35,7 @@ export function MatchPlaygroundSection() {
   }, [hash, key]);
 
   // Same height as the loaded block (default property), so the sections below barely move.
-  const placeholder = <p className="min-h-[160rem] text-small text-subtle sm:min-h-[113rem] md:min-h-[106rem]">{PLAYGROUND.loading}</p>;
+  const placeholder = <p className="min-h-[160rem] text-small text-subtle sm:min-h-[113rem] md:min-h-[106rem]"><LoaderCircle className="mr-2 inline size-4 animate-spin text-accent motion-reduce:animate-none" aria-hidden="true" />{PLAYGROUND.loading}</p>;
 
   return (
     <CaseSection id={PLAYGROUND.anchor} title={PLAYGROUND.title}>

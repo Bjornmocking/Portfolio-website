@@ -7,6 +7,10 @@ export interface LearningOutcome {
   shortDesc: string;
   fullDesc: string;
   color: string;
+  /** What the outcome means, as one question in plain language. */
+  question: string;
+  /** One example from my own work, with the page that shows it. */
+  example: { text: string; to: string; label: string };
 }
 
 export type StoryType = 'research' | 'user' | 'learning';
@@ -35,8 +39,6 @@ export interface Story {
   outcomes?: LearningOutcomeId[];
   /** Label before the outcomes, for stories that only "fit" outcomes (not submitted, not assessed). */
   outcomesPrefix?: string;
-  /** Short text for a placeholder where screenshots will come. */
-  screenshotPlaceholder?: string;
   chart?: ShareChart;
 }
 
@@ -114,6 +116,12 @@ export interface Project {
   /** One-line description, taken from existing story text. */
   description: string;
   featured: boolean;
+  /** Case study in plain language, summarised from the stories below. */
+  problem: string;
+  solution: string;
+  howItWorks: string;
+  /** Techniques used, as ids of glossary entries. */
+  techniques: string[];
   /** Stories this project is built from; text is never copied. */
   stories: Reference[];
   /** Evidence links belonging to this project (ids of sprint evidence links). */
@@ -124,13 +132,24 @@ export interface Project {
   reflection?: SprintReflection;
 }
 
+export type ConnectionKind = 'builds-on' | 'technique' | 'sprint';
+
+export interface ProjectConnection {
+  /** Project slugs. For "builds-on", `from` is the later project. */
+  from: string;
+  to: string;
+  kind: ConnectionKind;
+  /** The shared sprint, only for kind "sprint". */
+  sprint?: number;
+  reason: string;
+}
+
 export interface SiteInfo {
   name: string;
   role: string;
   subheading: string;
   portfolioTitle: string;
   minorTitle: string;
-  introText: string;
   /** Short hero line, condensed from the bio. */
   heroText: string;
   bio: string;

@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router';
 import { LEARNING_OUTCOMES, OUTCOME_IDS, visibleSprints, firstSentence, hasContent, isFilled, sprintShortTitle } from '../content/index';
 import type { LearningOutcomeId } from '../content/index';
+import { ExplainedText } from '../components/glossary/ExplainedText';
 import { ItemList, ListItem } from '../components/ui/ListItem';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
@@ -21,9 +22,9 @@ export default function Sprints() {
 
   return (
     <div>
-      <SectionHeading as="h1" eyebrow="Minor Futureproof met AI!" title="Sprints" />
+      <SectionHeading as="h1" eyebrow="Minor Futureproof met AI" title="Sprints" />
       <p className="-mt-4 mb-10 max-w-prose text-muted">
-        Acht sprints van twee weken. Per sprint zie je wat ik deed, wat het opleverde en welke leeruitkomsten zijn aangetoond.
+        <ExplainedText text="Ik werk in sprints van een paar weken. Per sprint zie je wat ik deed, wat het opleverde en welke leeruitkomsten ik aantoonde." />
       </p>
 
       <div role="group" aria-label="Filter op leeruitkomst" className="flex flex-wrap gap-2">

@@ -2,10 +2,10 @@
 // 1. Copy the prerendered 404 page to build/client/404.html so Vercel serves the styled page for unknown URLs.
 // 2. Guard: fail the build when placeholders, private repository URLs or the removed practice app leak into the output.
 // 3. Guard: fail the build when a confidential name appears in any text file of build/client or in api/_context.js.
-import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { GUARD_EXEMPT_LINES, NAVIGATION_TARGETS, SYSTEM_CONTEXT } from '../api/_context.js';
+import { containsConfidentialName } from '../api/_confidential.js';
 
 const source = 'build/client/404/index.html';
 if (!existsSync(source)) {
@@ -41,33 +41,6 @@ const scannedContext = [
   ...NAVIGATION_TARGETS,
 ].join('\n');
 
-// Confidential names. This repository is public, so only a hash is stored here, never the name itself.
-// To add a name: lowercase it, drop everything except a-z and 0-9, and store the length and the SHA-256 of the result.
-// Spaces, hyphens, capitals, markup and escapes between the letters therefore make no difference.
-const CONFIDENTIAL_NAMES = [
-  { length: 8, sha256: '0d4e09a6f42617a84f363efb02a26dd1a11ba806464afd75a6eda98a3a7e3a77' },
-];
-const normalize = (text) =>
-  text
-    .replace(/<!--\s*-->|<\/?[a-z][a-z0-9]*>/gi, '')
-    .replace(/&(?:#x?[0-9a-f]+|nbsp|shy|amp);/gi, '')
-    .replace(/\\(?:u[0-9a-f]{4}|x[0-9a-f]{2}|[nrt])/gi, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '');
-const containsConfidentialName = (text) => {
-  const normalized = normalize(text);
-  return CONFIDENTIAL_NAMES.some(({ length, sha256 }) => {
-    const seen = new Set();
-    for (let i = 0; i + length <= normalized.length; i += 1) {
-      const part = normalized.slice(i, i + length);
-      if (seen.has(part)) continue;
-      seen.add(part);
-      if (createHash('sha256').update(part).digest('hex') === sha256) return true;
-    }
-    return false;
-  });
-};
-
 const TEXT_FILE = /\.(?:html|js|css|txt|xml|json|data|svg)$/;
 const textFiles = [];
 const htmlFiles = [];
@@ -95,6 +68,14 @@ for (const file of [...htmlFiles, 'api/_context.js']) {
     if (text.includes(repo)) problems.push(`${file}: contains private repository URL ${repo}`);
   }
 }
+
+// The site only shows how often an outcome is achieved and its minimum. The higher level is never mentioned,
+// not in the pages, the scripts or the chat context. Markup and spaces between the words make no difference.
+const FORBIDDEN_LEVEL = /boven(?:<[^>]*>|&nbsp;|\\u00a0|\\n|[\s-])*niveau/i;
+for (const file of [...textFiles, 'api/_context.js']) {
+  if (FORBIDDEN_LEVEL.test(readFileSync(file, 'utf8'))) problems.push(`${file}: mentions the higher assessment level`);
+}
+if (SYSTEM_CONTEXT.includes('Futureproof met AI!')) problems.push('api/_context.js: the minor title has an exclamation mark');
 
 // The message leaves the name out on purpose, because build logs can be shared.
 for (const file of [...textFiles, 'api/_context.js']) {

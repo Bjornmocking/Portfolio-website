@@ -1,9 +1,16 @@
 // Sanity checks for the content in src/content. Run with: npx tsx scripts/check-content.ts
 import { execSync } from 'node:child_process';
 import {
+  GLOSSARY,
+  LEARNING_OUTCOMES,
   PROJECTS,
+  PROJECT_CONNECTIONS,
   SPRINTS,
+  getAllPaths,
+  getGlossaryEntry,
   getOutcomeProgress,
+  getProjectSprints,
+  getProject,
   getProjectStories,
   getTotalAchieved,
   visibleFeedback,
@@ -82,6 +89,23 @@ for (const link of SPRINTS.flatMap((s) => s.evidenceLinks)) {
   if (!link.url && !link.accessNote) fail(`${link.id}: evidence has neither a URL nor an access note`);
 }
 if (visibleSprints().some((s) => s.stories.length === 0)) fail('a sprint without stories is visible');
+
+// 7. Connections, glossary and examples point to things that exist, and a "sprint" connection is a really shared sprint.
+const pairs = new Set<string>();
+for (const c of PROJECT_CONNECTIONS) {
+  const [a, b] = [getProject(c.from), getProject(c.to)];
+  const pair = [c.from, c.to].sort().join(' + ');
+  if (!a || !b || a === b) fail(`connection ${pair}: unknown project`);
+  else if (c.kind === 'sprint' && ![a, b].every((p) => c.sprint && getProjectSprints(p).includes(c.sprint))) fail(`connection ${pair}: sprint is not shared`);
+  if (pairs.has(pair)) fail(`connection ${pair}: listed twice`);
+  pairs.add(pair);
+}
+if (new Set(GLOSSARY.map((g) => g.id)).size !== GLOSSARY.length) fail('glossary: duplicate id');
+for (const p of PROJECTS) for (const id of p.techniques) if (!getGlossaryEntry(id)) fail(`${p.slug}: unknown technique ${id}`);
+const anchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => `/sprints/${s.number}#${st.anchor ?? st.id}`)));
+for (const lo of LEARNING_OUTCOMES) {
+  if (!getAllPaths().includes(lo.example.to) && !anchors.has(lo.example.to)) fail(`${lo.id}: example links to unknown page ${lo.example.to}`);
+}
 
 if (errors.length) {
   console.error(errors.join('\n'));

@@ -2,6 +2,8 @@ import { Outlet } from 'react-router';
 import { SiteHeader } from '../components/SiteHeader';
 import { CommandMenu } from '../components/CommandMenu';
 import { SiteFooter } from '../components/SiteFooter';
+import { ChatWidget } from '../components/chat/ChatWidget';
+import { GlossaryPopover } from '../components/glossary/GlossaryPopover';
 import { Container } from '../components/ui/Container';
 
 export default function Layout() {
@@ -16,6 +18,8 @@ export default function Layout() {
       </Container>
       <SiteFooter />
       <CommandMenu />
+      <GlossaryPopover />
+      <ChatWidget />
     </>
   );
 }

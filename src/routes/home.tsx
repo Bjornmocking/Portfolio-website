@@ -1,17 +1,17 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
-  ABOVE_LEVEL_MINIMUM,
+  CHAT_TEXT,
   SITE,
   firstSentence,
   getProjectOutcomes,
+  getProjectSprints,
   sprintShortTitle,
   getFeaturedProjects,
   getLatestSprints,
-  getOutcomeProgress,
-  getTotalAchieved,
 } from '../content/index';
-import { GeminiChatbot } from '../components/GeminiChatbot';
+import { OutcomeCards } from '../components/OutcomeCards';
+import { WhatIsThis } from '../components/WhatIsThis';
 import { HomeSectionNav } from '../components/HomeSectionNav';
 import { Button } from '../components/ui/Button';
 import { ItemList, ListItem } from '../components/ui/ListItem';
@@ -45,12 +45,9 @@ export default function Home() {
     if (target) navigate(target, { replace: true });
   }, [hash, navigate]);
 
-  const progress = getOutcomeProgress();
-  const total = getTotalAchieved();
-
   return (
     <div>
-      <section id="hero" className="pb-16 pt-4 sm:pb-24">
+      <section id="hero" className="pb-12 pt-4 sm:pb-16">
         <p className="mb-4 text-label font-medium uppercase text-subtle">{SITE.minorTitle}</p>
         <h1 className="text-display font-semibold text-text">{SITE.name}</h1>
         <p className="mt-6 max-w-prose text-h3 text-muted">{SITE.heroText}</p>
@@ -61,6 +58,8 @@ export default function Home() {
           </Button>
         </div>
       </section>
+
+      <WhatIsThis />
 
       <HomeSectionNav />
 
@@ -100,6 +99,7 @@ export default function Home() {
                   <ListItem
                     key={project.slug}
                     to={`/projecten/${project.slug}`}
+                    meta={`${getProjectSprints(project).length > 1 ? 'Sprints' : 'Sprint'} ${getProjectSprints(project).join(', ')}`}
                     title={project.title}
                     description={project.description}
                     aside={outcomes.map((id) => (
@@ -115,32 +115,15 @@ export default function Home() {
         <Reveal as="section">
           <div id="leeruitkomsten" className="scroll-mt-28">
             <SectionHeading title="Leeruitkomsten in één oogopslag" href="/leeruitkomsten" />
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-5">
-              {progress.map((p) => (
-                <li key={p.id}>
-                  <Tag id={p.id} />
-                  <p className="mt-2 text-h2 font-semibold text-text">
-                    {p.achieved}
-                    <span className="text-body font-normal text-muted"> van {p.required}</span>
-                  </p>
-                  <p className="text-small text-subtle">{p.achieved >= p.required ? 'aangetoond' : `nog ${p.required - p.achieved} te gaan`}</p>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 max-w-prose text-muted">
-              Totaal {total} voldoendes
-              {total < ABOVE_LEVEL_MINIMUM
-                ? `, nog ${ABOVE_LEVEL_MINIMUM - total} te gaan voor Boven niveau.`
-                : ', genoeg voor Boven niveau.'}{' '}
-              Alleen beoordeelde voldoendes tellen mee.
-            </p>
+            <OutcomeCards compact />
           </div>
         </Reveal>
 
         <Reveal as="section">
           <div id="chatbot" className="scroll-mt-28">
-            <SectionHeading title="Vraag het de chatbot" />
-            <GeminiChatbot />
+            <SectionHeading title={CHAT_TEXT.title} />
+            <p className="mb-6 max-w-prose text-muted">{CHAT_TEXT.homeIntro}</p>
+            <Button onClick={() => window.dispatchEvent(new CustomEvent('open-chat'))}>{CHAT_TEXT.homeButton}</Button>
           </div>
         </Reveal>
       </div>

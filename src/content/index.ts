@@ -1,4 +1,8 @@
-import { LEARNING_OUTCOMES, REQUIRED_COUNTS, ABOVE_LEVEL_MINIMUM } from './outcomes';
+import { PROJECT_KEYWORDS } from './chat';
+import { BASIS_LABEL, CONNECTION_LABELS, PROJECT_CONNECTIONS } from './connections';
+import { GLOSSARY } from './glossary';
+import { LEARNING_OUTCOMES, REQUIRED_COUNTS } from './outcomes';
+import { PLAYGROUND } from './playground';
 import { SPRINTS } from './sprints';
 import { PROJECTS } from './projects';
 import type { EvidenceLink, LearningOutcomeId, Project, Sprint, SprintFeedback, Story } from './types';
@@ -9,6 +13,10 @@ export * from './sprints';
 export * from './projects';
 export * from './site';
 export * from './playground';
+export * from './chat';
+export * from './glossary';
+export * from './connections';
+export * from './project-page';
 
 /** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
 /** True when at least one part of a reflection has real text. */
@@ -65,8 +73,6 @@ export const getOutcomeProgress = (): OutcomeProgress[] =>
 export const getTotalAchieved = (): number =>
   getOutcomeProgress().reduce((sum, p) => sum + p.achieved, 0);
 
-export { ABOVE_LEVEL_MINIMUM };
-
 /** First sentence of a text, used as a short result line. */
 export const firstSentence = (text: string): string => {
   const match = text.match(/^.*?[.!?](?=\s|$)/s);
@@ -115,6 +121,27 @@ export const getProjectOutcomes = (project: Project): LearningOutcomeId[] => {
 export const getProjectSprints = (project: Project): number[] =>
   Array.from(new Set(project.stories.map((r) => r.sprint))).sort((a, b) => a - b);
 
+export interface RelatedProject {
+  project: Project;
+  /** Kind of connection, seen from the given project. */
+  label: string;
+  reason: string;
+}
+
+/** Projects connected to the given one, with the reason of every connection. */
+export const getRelatedProjects = (slug: string): RelatedProject[] =>
+  PROJECT_CONNECTIONS.flatMap((c) => {
+    const other = c.from === slug ? c.to : c.to === slug ? c.from : undefined;
+    const project = other && getProject(other);
+    return project ? [{ project, label: c.kind === 'builds-on' && c.to === slug ? BASIS_LABEL : CONNECTION_LABELS[c.kind], reason: c.reason }] : [];
+  });
+
+export const getGlossaryEntry = (id: string) => GLOSSARY.find((g) => g.id === id);
+
+/** Sprints in which an outcome is assessed as voldoende. */
+export const getSprintsOfOutcome = (id: LearningOutcomeId): Sprint[] =>
+  visibleSprints().filter((s) => s.demonstratedOutcomes.includes(id));
+
 /** Projects that contain a story of the given sprint. */
 export const getProjectsOfSprint = (sprintNumber: number): Project[] =>
   PROJECTS.filter((p) => p.stories.some((r) => r.sprint === sprintNumber));
@@ -128,6 +155,32 @@ export const getAllPaths = (): string[] => [
   ...PROJECTS.map((p) => `/projecten/${p.slug}`),
   '/leeruitkomsten',
   '/over-mij',
+];
+
+export interface ChatPage {
+  path: string;
+  /** Fits in "Ik heb je naar ... gebracht." */
+  label: string;
+  /** Lowercase words that point to this page. */
+  keywords: string[];
+  /** Overview pages lose from a more specific page in the same question. */
+  overview?: boolean;
+}
+
+/** The fixed list of pages the chatbot can open. */
+export const getChatPages = (): ChatPage[] => [
+  { path: '/', label: 'de homepage', keywords: ['homepage', 'home', 'startpagina'], overview: true },
+  { path: '/sprints', label: 'het overzicht van de sprints', keywords: ['sprints'], overview: true },
+  ...visibleSprints().map((s) => ({ path: `/sprints/${s.number}`, label: `sprint ${s.number}`, keywords: [`sprint ${s.number}`] })),
+  { path: '/projecten', label: 'de projecten', keywords: ['projecten'], overview: true },
+  ...PROJECTS.map((p) => ({
+    path: `/projecten/${p.slug}`,
+    label: `het project ${p.title}`,
+    keywords: [p.title.toLowerCase(), ...(PROJECT_KEYWORDS[p.slug] ?? [])],
+  })),
+  { path: `/projecten/${PLAYGROUND.projectSlug}#${PLAYGROUND.anchor}`, label: 'de speeltuin', keywords: ['speeltuin', 'matchscore'] },
+  { path: '/leeruitkomsten', label: 'de leeruitkomsten', keywords: ['leeruitkomst', 'leeruitkomsten'], overview: true },
+  { path: '/over-mij', label: 'de pagina Over mij', keywords: ['over mij', 'over bjorn', 'contact'], overview: true },
 ];
 
 /** Sprint title without the "Sprint N: " prefix (the number is shown separately). */
