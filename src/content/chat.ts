@@ -35,6 +35,7 @@ export const CHAT_REPLIES = {
   pageOnly: (page: string) => `Hier vind je meer over ${page}.`,
   alreadyThere: 'Je bent al op de goede pagina.',
   unknown: 'Dat weet ik niet. Vraag me gerust iets over Bjorns sprints, projecten of leeruitkomsten.',
+  level: 'Op de pagina met leeruitkomsten zie je hoe vaak Bjorn elke leeruitkomst heeft aangetoond, en hoe vaak dat minimaal moet.',
   empty: 'Typ eerst een vraag.',
   tooLong: 'Je vraag is te lang. Gebruik maximaal 500 tekens.',
   tooMany: 'Je hebt veel vragen achter elkaar gesteld. Wacht even en probeer het dan opnieuw.',

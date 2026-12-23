@@ -71,6 +71,15 @@ export const isBlockedQuestion = (text) => {
   return ABUSE.test(simple) || TRICKS.some((pattern) => pattern.test(simple));
 };
 
+const ASKS_HIGHER_LEVEL = /\b(boven|hoger|hogere|hoogste)( \w+)? niveau\b/;
+
+/** The site makes no statement about a higher assessment level: a fixed answer without asking the model, or null. */
+export const levelReply = ({ messages, currentPath }) => {
+  if (!ASKS_HIGHER_LEVEL.test(simplify(messages[messages.length - 1].text))) return null;
+  const page = pageOf('/leeruitkomsten');
+  return { answer: CHAT_REPLIES.level, ...(page && page.path !== currentPath ? { page } : {}) };
+};
+
 /** The one page a text clearly points to, or null when there is none or more than one. */
 export const findPage = (text) => {
   const padded = ` ${simplify(text)} `;

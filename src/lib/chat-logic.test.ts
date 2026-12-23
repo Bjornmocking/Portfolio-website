@@ -208,6 +208,14 @@ describe('endpoint', () => {
     assert.equal(sent.length, 0);
     assert.ok(CHAT_REPLIES.offTopic.includes(r.body.answer!));
   });
+  it('makes no statement about a higher level and does not ask the model', async () => {
+    model(output('Zeker weten!'));
+    for (const q of ['Haalt Bjorn Boven niveau?', 'Zit hij boven het niveau?', 'Haalt hij een hoger niveau?']) {
+      const r = await call({ messages: [user(q)] });
+      assert.deepEqual([r.body.answer, r.body.page?.path], [CHAT_REPLIES.level, '/leeruitkomsten']);
+    }
+    assert.equal(sent.length, 0);
+  });
   it('gives a plain error when the model fails, without details', async () => {
     model('', false);
     const r = await call({ messages: [user('Wat is RAG?')] });
