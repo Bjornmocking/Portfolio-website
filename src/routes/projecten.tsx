@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
-import { NETWORK_TEXT, PROJECTS, getProjectOutcomes, getProjectSprints, getRelatedProjects } from '../content/index';
+import { NETWORK_TEXT, NEXT_STEPS, PROJECTS, getProjectOutcomes, getProjectSprints, getRelatedProjects } from '../content/index';
 import { ProjectNetworkSection } from '../components/ProjectNetworkSection';
 import { ItemList, ListItem } from '../components/ui/ListItem';
+import { NextStep } from '../components/ui/NextStep';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
@@ -15,7 +16,7 @@ export default function Projecten() {
   return (
     <div>
       <SectionHeading as="h1" eyebrow="Wat ik bouwde" title="Projecten" />
-      <p className="-mt-4 mb-10 max-w-prose text-muted">
+      <p className="-mt-2 mb-10 max-w-prose text-muted">
         Dit bouwde ik tijdens de minor. Per project lees je welk probleem ik wilde oplossen, hoe het werkt en wat ik ervan leerde.
       </p>
       <ProjectNetworkSection />
@@ -42,7 +43,7 @@ export default function Projecten() {
               footer={
                 related.length > 0 && (
                   <p className="flex flex-wrap items-center gap-x-4 px-1 pb-3 text-small text-subtle sm:hidden">
-                    <span>{NETWORK_TEXT.related}:</span>
+                    <span className="w-full">{NETWORK_TEXT.related}:</span>
                     {related.map((r) => (
                       <Link
                         key={r.project.slug}
@@ -70,6 +71,7 @@ export default function Projecten() {
           );
         })}
       </ItemList>
+      <NextStep step={NEXT_STEPS.projects} />
     </div>
   );
 }

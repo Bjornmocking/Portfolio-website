@@ -14,22 +14,22 @@ export function PrevNext({ prev, next }: { prev?: PrevNextLink; next?: PrevNextL
           to={prev.to}
           viewTransition
           rel="prev"
-          className="group flex min-h-11 flex-col rounded-md border border-border px-4 py-3 press hover:border-accent"
+          className="group flex min-h-11 flex-col rounded-lg border border-border bg-surface px-4 py-3 press hover:border-accent"
         >
-          <span className="text-label uppercase text-subtle">← Vorige</span>
+          <span className="text-label font-medium uppercase text-subtle">← Vorige</span>
           <span className="mt-1 text-text group-hover:text-accent">{prev.label}</span>
         </Link>
       ) : (
-        <span />
+        <span className="hidden sm:block" />
       )}
       {next && (
         <Link
           to={next.to}
           viewTransition
           rel="next"
-          className="group flex min-h-11 flex-col rounded-md border border-border px-4 py-3 text-left press hover:border-accent sm:text-right"
+          className="group flex min-h-11 flex-col rounded-lg border border-border bg-surface px-4 py-3 text-left press hover:border-accent sm:text-right"
         >
-          <span className="text-label uppercase text-subtle">Volgende →</span>
+          <span className="text-label font-medium uppercase text-subtle">Volgende →</span>
           <span className="mt-1 text-text group-hover:text-accent">{next.label}</span>
         </Link>
       )}

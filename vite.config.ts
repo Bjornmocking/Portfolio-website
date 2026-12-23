@@ -53,6 +53,8 @@ const localApiPlugin = (): Plugin => ({
 export default defineConfig(() => {
   return {
     plugins: [tailwindcss(), reactRouter(), localApiPlugin()],
+    // Join very small shared files, so a page needs fewer requests on a slow phone.
+    build: { rollupOptions: { output: { experimentalMinChunkSize: 6000 } } },
     // Pre-bundle React and the router in one pass. Without this Vite re-optimizes
     // mid-session and loads two React copies ("Invalid hook call" in dev).
     optimizeDeps: {

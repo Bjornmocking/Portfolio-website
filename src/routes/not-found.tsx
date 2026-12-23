@@ -28,7 +28,7 @@ export default function NotFound() {
   return (
     <div>
       <SectionHeading as="h1" eyebrow="404" title="Pagina niet gevonden" />
-      <p className="-mt-4 max-w-prose text-h3 text-muted">Deze pagina bestaat niet of is verplaatst.</p>
+      <p className="-mt-2 max-w-prose text-h3 text-muted">Deze pagina bestaat niet of is verplaatst.</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Button to="/">Terug naar de homepage</Button>
         <Button to="/sprints" variant="secondary">

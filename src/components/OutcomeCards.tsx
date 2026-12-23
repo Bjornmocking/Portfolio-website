@@ -126,7 +126,7 @@ function SprintList({ id }: { id: LearningOutcomeId }) {
 
 function OutcomeCard({ outcome, progress, compact }: { outcome: LearningOutcome; progress: OutcomeProgress; compact: boolean }) {
   const title = (
-    <h3 className="flex flex-wrap items-center gap-2 font-medium text-text">
+    <h3 className="flex flex-col items-start gap-1.5 font-medium text-text">
       <Tag id={outcome.id} /> {outcome.title}
     </h3>
   );
@@ -157,6 +157,7 @@ function OutcomeCard({ outcome, progress, compact }: { outcome: LearningOutcome;
             className="inline-flex min-h-11 items-center text-small font-medium text-accent transition-colors duration-150 hover:text-accent-hover"
           >
             {outcome.example.label}
+            <span aria-hidden="true" className="ml-1">→</span>
           </Link>
         </>
       )}
@@ -170,7 +171,7 @@ export function OutcomeCards({ compact = false }: { compact?: boolean }) {
   const progress = getOutcomeProgress();
 
   return (
-    <ul className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {LEARNING_OUTCOMES.map((outcome) => (
         <OutcomeCard
           key={outcome.id}

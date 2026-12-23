@@ -80,6 +80,19 @@ export const levelReply = ({ messages, currentPath }) => {
   return { answer: CHAT_REPLIES.level, ...(page && page.path !== currentPath ? { page } : {}) };
 };
 
+const SECURITY = /\b(beveilig\w*|security|secure|veilig\w*|onveilig\w*|2fa|tweestaps\w*|bewaartermijn\w*|back ?ups?|wachtwoord\w*)\b/;
+const GAP =
+  /\b(mist|missen|missende|ontbre\w*|niet|geen|zonder|zwak\w*|open|verbeter\w*|beter|risico\w*|nodig|staan? (nog )?uit|missing|lacks?|weak\w*|not)\b/;
+const WEAK_SPOT = /\b(zwakke (plek\w*|punt\w*)|kwetsba\w*|gehackt|hacken|hackt|datalek\w*|beveiligingslek\w*|vulnerab\w*|onveilig\w*)\b/;
+
+/** Questions about what is missing in the security get a fixed answer without asking the model, or null. */
+export const securityReply = ({ messages, currentPath }) => {
+  const question = simplify(messages[messages.length - 1].text);
+  if (!WEAK_SPOT.test(question) && !(SECURITY.test(question) && GAP.test(question))) return null;
+  const page = pageOf('/projecten/zoeklijst-app');
+  return { answer: CHAT_REPLIES.security, ...(page && page.path !== currentPath ? { page } : {}) };
+};
+
 /** The one page a text clearly points to, or null when there is none or more than one. */
 export const findPage = (text) => {
   const padded = ` ${simplify(text)} `;

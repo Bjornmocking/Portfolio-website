@@ -1,6 +1,7 @@
 import type { Route } from './+types/sprint';
 import {
   LEARNING_OUTCOMES,
+  NEXT_STEPS,
   firstSentence,
   getProjectsOfSprint,
   getVisibleSprint,
@@ -17,11 +18,11 @@ import type { TocItem } from '../components/CaseStudy';
 import { EvidenceList } from '../components/EvidenceList';
 import { PresentButton } from '../components/PresentButton';
 import { StoryBlock } from '../components/StoryBlock';
+import { Button } from '../components/ui/Button';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { PrevNext } from '../components/ui/PrevNext';
 import { Tag } from '../components/ui/Tag';
 import type { TagVariant } from '../components/ui/Tag';
-import { Link } from 'react-router';
 import { pageMeta } from '../lib/meta';
 import NotFound from './not-found';
 
@@ -94,17 +95,18 @@ export default function SprintPage({ params }: Route.ComponentProps) {
               ))}
             </div>
             {projects.length > 0 && (
-              <p className="mt-10 text-small text-muted">
-                Projecten uit deze sprint:{' '}
-                {projects.map((p, i) => (
-                  <span key={p.slug}>
-                    {i > 0 && ', '}
-                    <Link to={`/projecten/${p.slug}`} viewTransition className="text-accent underline underline-offset-4">
-                      {p.title}
-                    </Link>
-                  </span>
-                ))}
-              </p>
+              <div className="mt-10">
+                <h3 className="mb-3 font-medium text-text">Projecten uit deze sprint</h3>
+                <ul className="flex flex-wrap gap-2">
+                  {projects.map((p) => (
+                    <li key={p.slug}>
+                      <Button to={`/projecten/${p.slug}`} variant="secondary">
+                        {p.title} <span aria-hidden="true">→</span>
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </CaseSection>
         )}
@@ -127,7 +129,7 @@ export default function SprintPage({ params }: Route.ComponentProps) {
 
         {outcomeRows.length > 0 && (
           <CaseSection id="leeruitkomsten" title="Leeruitkomsten">
-            <ul className="space-y-10">
+            <ul className="space-y-8 sm:space-y-10">
               {outcomeRows.map(({ lo, status, note }) => (
                 <li key={lo.id} id={`lu-${lo.id}`} className="scroll-mt-24">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -150,7 +152,23 @@ export default function SprintPage({ params }: Route.ComponentProps) {
                   <p className="text-small text-subtle">
                     {item.from} · {item.date}
                   </p>
-                  <p className="text-muted">{item.comment}</p>
+                  {item.parts ? (
+                    <ul className="space-y-3">
+                      {item.parts.map((part) => (
+                        <li key={part.text} className="flex items-start gap-3 text-muted">
+                          {part.outcome && (
+                            <span className="mt-1 shrink-0">
+                              <Tag id={part.outcome} statusLabel={false} />
+                            </span>
+                          )}
+                          {/* The label replaces "LU2: " at the start of the quote. */}
+                          <span>{part.text.replace(/^LU\d: /, '')}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <Paragraphs text={item.comment} />
+                  )}
                   {item.action && (
                     <p className="text-small text-muted">
                       <span className="text-subtle">Mijn actie: </span>
@@ -166,7 +184,9 @@ export default function SprintPage({ params }: Route.ComponentProps) {
         {sprint.adjustment && (
           <CaseSection id="bijgestuurd" title="Bijgestuurd">
             <div className="max-w-prose space-y-3">
-              <h3 className="text-h3 font-semibold text-text">{sprint.adjustment.title}</h3>
+              {sprint.adjustment.title !== 'Bijgestuurd' && (
+                <h3 className="text-h3 font-semibold text-text">{sprint.adjustment.title}</h3>
+              )}
               {sprint.adjustment.outcomes && (
                 <p className="flex flex-wrap items-center gap-1.5 text-small text-muted">
                   Past bij
@@ -188,7 +208,11 @@ export default function SprintPage({ params }: Route.ComponentProps) {
 
         <PrevNext
           prev={prev && { to: `/sprints/${prev.number}`, label: `Sprint ${prev.number}: ${sprintShortTitle(prev)}` }}
-          next={next && { to: `/sprints/${next.number}`, label: `Sprint ${next.number}: ${sprintShortTitle(next)}` }}
+          next={
+            next
+              ? { to: `/sprints/${next.number}`, label: `Sprint ${next.number}: ${sprintShortTitle(next)}` }
+              : { to: NEXT_STEPS.sprints.to, label: NEXT_STEPS.sprints.title }
+          }
         />
       </CaseLayout>
     </article>

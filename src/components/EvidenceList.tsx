@@ -11,6 +11,9 @@ const TYPES: Record<EvidenceType, { label: string; Icon: LucideIcon }> = {
   other: { label: 'Overig', Icon: Paperclip },
 };
 
+/** The card already names the type, so "Document: " and "Live: " in front of the title would say it twice. */
+const shortTitle = (title: string) => title.replace(/^(?:Document|Live): /, '');
+
 const CARD = 'flex h-full flex-col rounded-lg border border-border p-4';
 
 /** Evidence as cards. A card without a public link keeps its label and is not clickable. */
@@ -27,9 +30,9 @@ export function EvidenceList({ links }: { links: EvidenceLink[] }) {
               {label}
             </span>
             <span className={`mt-3 block font-medium text-text ${note ? '' : 'transition-colors duration-150 group-hover:text-accent'}`}>
-              {link.title}
+              {shortTitle(link.title)}
             </span>
-            {link.description && <span className="mb-4 mt-1 block text-small text-muted">{link.description}</span>}
+            <span className="mb-4 mt-1 block text-small text-muted">{link.description}</span>
             <span className={`mt-auto flex items-center gap-1.5 text-small ${note ? 'text-muted' : 'text-accent'}`}>
               {note ? (
                 <>

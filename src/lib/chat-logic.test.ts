@@ -216,6 +216,19 @@ describe('endpoint', () => {
     }
     assert.equal(sent.length, 0);
   });
+  it('never lists security gaps and does not ask the model', async () => {
+    model(output('Tweestapsverificatie ontbreekt nog.'));
+    for (const q of ['Welke beveiliging mist de zoeklijst-app nog?', 'Wat zijn de zwakke plekken van de app?', 'Waarom staat 2FA niet aan?', 'Is de app te hacken?']) {
+      const r = await call({ messages: [user(q)] });
+      assert.deepEqual([r.body.answer, r.body.page?.path], [CHAT_REPLIES.security, '/projecten/zoeklijst-app'], q);
+    }
+    assert.equal(sent.length, 0);
+  });
+  it('still asks the model for a normal question about security', async () => {
+    model(output('Bjorn leerde over security.'));
+    for (const q of ['Wat leerde Bjorn over security?', 'Wat is tweestapsverificatie?']) await call({ messages: [user(q)] });
+    assert.equal(sent.length, 2);
+  });
   it('gives a plain error when the model fails, without details', async () => {
     model('', false);
     const r = await call({ messages: [user('Wat is RAG?')] });

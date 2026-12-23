@@ -23,7 +23,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href={SITE.contact.linkedin}
-                  className="text-accent hover:text-accent-hover"
+                  className="inline-flex min-h-8 items-center text-accent hover:text-accent-hover"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn-profiel van Bjorn Mocking"

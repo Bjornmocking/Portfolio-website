@@ -19,7 +19,7 @@ export function SectionHeading({
 }) {
   const size = Heading === 'h1' ? 'text-h1' : Heading === 'h3' ? 'text-h3' : 'text-h2';
   return (
-    <div className="mb-8 flex items-end justify-between gap-6">
+    <div className="mb-6 flex items-end justify-between gap-6">
       <div>
         {eyebrow && <p className="mb-2 text-label font-medium uppercase text-subtle">{eyebrow}</p>}
         <Heading id={id} className={`${size} font-semibold text-text`}>

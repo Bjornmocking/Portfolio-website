@@ -36,6 +36,7 @@ export const CHAT_REPLIES = {
   alreadyThere: 'Je bent al op de goede pagina.',
   unknown: 'Dat weet ik niet. Vraag me gerust iets over Bjorns sprints, projecten of leeruitkomsten.',
   level: 'Op de pagina met leeruitkomsten zie je hoe vaak Bjorn elke leeruitkomst heeft aangetoond, en hoe vaak dat minimaal moet.',
+  security: 'Bjorn besprak de beveiligingsmaatregelen met de makelaar en ze kozen samen wat past bij hoe zij werken. Het beveiligingsrapport is op aanvraag.',
   empty: 'Typ eerst een vraag.',
   tooLong: 'Je vraag is te lang. Gebruik maximaal 500 tekens.',
   tooMany: 'Je hebt veel vragen achter elkaar gesteld. Wacht even en probeer het dan opnieuw.',

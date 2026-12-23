@@ -17,6 +17,7 @@ export * from './chat';
 export * from './glossary';
 export * from './connections';
 export * from './project-page';
+export * from './next-steps';
 
 /** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
 /** True when at least one part of a reflection has real text. */
@@ -199,5 +200,5 @@ export const visibleFeedback = (sprint: Sprint): SprintFeedback[] =>
     const parts = (f.parts ?? []).filter((p) => p.outcome && sprint.demonstratedOutcomes.includes(p.outcome));
     if (parts.length === 0) return [];
     const hideAction = !!f.actionOutcome && !sprint.demonstratedOutcomes.includes(f.actionOutcome);
-    return [{ ...f, comment: parts.map((p) => p.text).join(' '), action: hideAction ? '' : f.action }];
+    return [{ ...f, comment: parts.map((p) => p.text).join(' '), parts, action: hideAction ? '' : f.action }];
   });

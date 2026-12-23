@@ -34,6 +34,7 @@ export function ListItem({
         <span className="min-w-0">
           <span className="block font-medium text-text transition-colors duration-150 group-hover:text-accent group-focus-visible:text-accent">
             {title}
+            <span aria-hidden="true" className="ml-2 text-subtle transition-colors duration-150 group-hover:text-accent">→</span>
           </span>
           {description && <span className="mt-1 block max-w-prose text-small text-muted">{description}</span>}
         </span>

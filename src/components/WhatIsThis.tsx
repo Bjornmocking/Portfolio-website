@@ -1,6 +1,7 @@
 import { GraduationCap, ListChecks, Repeat } from 'lucide-react';
 import { WHAT_IS_THIS } from '../content/index';
 import { ExplainedText } from './glossary/ExplainedText';
+import { SectionHeading } from './ui/SectionHeading';
 
 const ICONS = [GraduationCap, Repeat, ListChecks];
 
@@ -8,9 +9,7 @@ const ICONS = [GraduationCap, Repeat, ListChecks];
 export function WhatIsThis() {
   return (
     <section aria-labelledby="wat-is-dit" className="pb-12 sm:pb-16">
-      <h2 id="wat-is-dit" className="mb-6 text-h2 font-semibold text-text">
-        {WHAT_IS_THIS.title}
-      </h2>
+      <SectionHeading id="wat-is-dit" title={WHAT_IS_THIS.title} />
       <ol className="grid gap-4 md:grid-cols-3">
         {WHAT_IS_THIS.steps.map((step, i) => {
           const Icon = ICONS[i];

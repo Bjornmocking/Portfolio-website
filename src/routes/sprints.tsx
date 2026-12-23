@@ -1,8 +1,9 @@
 import { useSearchParams } from 'react-router';
-import { LEARNING_OUTCOMES, OUTCOME_IDS, visibleSprints, firstSentence, hasContent, isFilled, sprintShortTitle } from '../content/index';
+import { LEARNING_OUTCOMES, NEXT_STEPS, OUTCOME_IDS, visibleSprints, firstSentence, hasContent, isFilled, sprintShortTitle } from '../content/index';
 import type { LearningOutcomeId } from '../content/index';
 import { ExplainedText } from '../components/glossary/ExplainedText';
 import { ItemList, ListItem } from '../components/ui/ListItem';
+import { NextStep } from '../components/ui/NextStep';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { ToggleChip } from '../components/ui/ToggleChip';
@@ -23,7 +24,7 @@ export default function Sprints() {
   return (
     <div>
       <SectionHeading as="h1" eyebrow="Minor Futureproof met AI" title="Sprints" />
-      <p className="-mt-4 mb-10 max-w-prose text-muted">
+      <p className="-mt-2 mb-10 max-w-prose text-muted">
         <ExplainedText text="Ik werk in sprints van een paar weken. Per sprint zie je wat ik deed, wat het opleverde en welke leeruitkomsten ik aantoonde." />
       </p>
 
@@ -72,6 +73,8 @@ export default function Sprints() {
           Geen sprints gevonden waarin {filter} is aangetoond.
         </p>
       )}
+
+      <NextStep step={NEXT_STEPS.sprints} />
     </div>
   );
 }

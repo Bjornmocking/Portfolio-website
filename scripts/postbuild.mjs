@@ -77,6 +77,12 @@ for (const file of [...textFiles, 'api/_context.js']) {
 }
 if (SYSTEM_CONTEXT.includes('Futureproof met AI!')) problems.push('api/_context.js: the minor title has an exclamation mark');
 
+// The security report is only shared on request: its address must not be in any file.
+// This repo is public, so only the start of its id is here.
+for (const file of [...textFiles, 'api/_context.js']) {
+  if (readFileSync(file, 'utf8').includes('QHkPqRrB')) problems.push(`${file}: links to the security report`);
+}
+
 // The message leaves the name out on purpose, because build logs can be shared.
 for (const file of [...textFiles, 'api/_context.js']) {
   if (containsConfidentialName(readFileSync(file, 'utf8'))) problems.push(`${file}: contains a confidential name`);

@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import type { Route } from './+types/project';
 import {
   NETWORK_TEXT,
+  NEXT_STEPS,
   PLAYGROUND,
   PROJECTS,
   PROJECT_TEXT as TEXT,
@@ -23,6 +24,7 @@ import { EvidenceList } from '../components/EvidenceList';
 import { MatchPlaygroundSection } from '../components/MatchPlaygroundSection';
 import { RelatedProjects } from '../components/RelatedProjects';
 import { ExplainedText, Term } from '../components/glossary/ExplainedText';
+import { Disclosure } from '../components/ui/Disclosure';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { PrevNext } from '../components/ui/PrevNext';
 import { Tag } from '../components/ui/Tag';
@@ -115,11 +117,8 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
             </>
           )}
           {technical.length > 0 && (
-            <details className="mt-6">
-              <summary className="press inline-flex min-h-11 cursor-pointer items-center rounded-md border border-border px-4 text-small text-text hover:border-accent hover:text-accent">
-                {TEXT.moreTech}
-              </summary>
-              <div className="mt-6 space-y-8 border-l border-border pl-4">
+            <Disclosure label={TEXT.moreTech} className="mt-6">
+              <div className="space-y-8">
                 {technical.map(({ sprint, story }) => (
                   <div key={story.id}>
                     <p className="text-small text-subtle">Sprint {sprint.number}</p>
@@ -128,7 +127,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
                   </div>
                 ))}
               </div>
-            </details>
+            </Disclosure>
           )}
         </CaseSection>
 
@@ -163,9 +162,8 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
                   {items.map(({ story }) => (
                     <li key={story.id}>
                       <p className="font-medium text-text">{story.title}</p>
-                      <p className="mt-1 max-w-prose whitespace-pre-line text-small text-muted">
-                        <ExplainedText text={story.summary} />
-                      </p>
+                      {/* A project with one story has the same text at the top of the page. */}
+                      {!story.summary.startsWith(project.description) && <Paragraphs text={story.summary} className="mt-1 text-small" />}
                     </li>
                   ))}
                 </ul>
@@ -216,7 +214,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
 
         <PrevNext
           prev={prev && { to: `/projecten/${prev.slug}`, label: prev.title }}
-          next={next && { to: `/projecten/${next.slug}`, label: next.title }}
+          next={next ? { to: `/projecten/${next.slug}`, label: next.title } : { to: NEXT_STEPS.projects.to, label: NEXT_STEPS.projects.title }}
         />
       </CaseLayout>
     </article>

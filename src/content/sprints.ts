@@ -317,9 +317,9 @@ export const SPRINTS: Sprint[] = [
         title: 'Potje Padel',
         outcomes: ['LU3', 'LU4', 'LU5'],
         summary:
-          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen. De app boekt zelf niets.',
+          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen. De app boekt zelf niets.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons.',
         details:
-          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen: Playtomic, KNLTB Meet & Play, FOYS, Bookaball en BaanReserveren.\n\nFuncties: filters en delen via WhatsApp met een peiling. De app boekt zelf niets.\n\nHoe het is gebouwd: met Claude Code (56 commits, van 15 tot en met 20 oktober). Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nEthiek:\n• Er zijn geen officiële API\'s en geen toestemming van de platforms.\n• Ik heb de voorwaarden gelezen en haal zuinig op, met cache en onder de rate limit.\n• Ik heb Sportclub Houten om toestemming gevraagd.\n• Daarom blijft de app besloten achter een toegangscode.\n\nGebruik: 8 unieke apparaten in de week van 19 oktober en 100 zoekopdrachten.',
+          'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen: Playtomic, KNLTB Meet & Play, FOYS, Bookaball en BaanReserveren.\n\nFuncties: filters en delen via WhatsApp met een peiling. De app boekt zelf niets.\n\nHoe het is gebouwd: met Claude Code (56 commits, van 15 tot en met 20 oktober). Claude Code bouwde, ik was opdrachtgever, product owner en tester.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons. Daarom zit hij achter een toegangscode.\n\nGebruik: 8 unieke apparaten in de week van 19 oktober en 100 zoekopdrachten.',
       },
       {
         id: 's4-story-4',
@@ -360,14 +360,14 @@ export const SPRINTS: Sprint[] = [
         title: 'Live: Potje Padel',
         url: 'https://potjepadel.vercel.app',
         type: 'app',
-        description: 'Overzicht van vrije padelbanen. Achter een toegangscode.',
+        description: 'Overzicht van vrije padelbanen. Achter een toegangscode, alleen voor mij en mijn vrienden.',
       },
       {
         id: 's4-ev-5',
         title: 'Potje Padel: statuspagina',
         url: 'https://potjepadel.vercel.app/status',
         type: 'app',
-        description: 'Statuspagina van de app.',
+        description: 'Statuspagina van de app. Ook achter de toegangscode.',
       },
       {
         id: 's4-ev-6',
@@ -386,7 +386,7 @@ export const SPRINTS: Sprint[] = [
       'Beoordeeld door Gert op de Show & Grow van 4 november: LU2, LU4 en LU5 voldoende.',
     reflection: {
       learned:
-        'Ik leerde dat ik zelf moet testen, ook op mijn iPhone, want de AI meldde meerdere keren dat iets klaar was. Ook leerde ik dat data die online staat niet automatisch gebruikt mag worden.',
+        'Ik leerde dat ik zelf moet testen, ook op mijn iPhone, want de AI meldde meerdere keren dat iets klaar was.',
       keep: 'Zelf testen en om bewijs vragen, en bewust kiezen welke data naar een AI-model gaat.',
       change: 'Volgende keer wil ik aan het begin van de sprint een story voor LU2 plannen.',
     },
@@ -552,7 +552,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als bouwer van de zoeklijst-app voor een bedrijfsmakelaar, wil ik onderzoeken wat de AVG vraagt zodra er echte klantgegevens in de app staan. Ook wil ik weten wat dat betekent voor het gebruik van AI. Zo kan ik de opdrachtgever onderbouwd adviseren. En ik weet welke maatregelen nodig zijn voordat ik live ga.\n\nClaude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.',
         details:
-          'Bronnen: de Autoriteit Persoonsgegevens, de Autoriteit Consument en Markt en de documentatie van Supabase, Vercel en Mailchimp. Claude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.\n\nMijn conclusies:\n• Rollen: de opdrachtgever is verwerkingsverantwoordelijke, ik ben verwerker. Daarvoor is een verwerkersovereenkomst nodig.\n• Mailchimp: de opdrachtgever mag alleen mensen mailen die zich hebben aangemeld voor de nieuwsbrief en die al iets met het bedrijf te maken hebben.\n• Bewaartermijn: de AVG noemt geen vaste termijn. Mijn voorstel om te bespreken: na 12 maanden zonder contact vragen of iemand nog zoekt, na 24 maanden zonder contact verwijderen.\n• AI en klantgegevens: alles wat ik naar Claude stuur gaat naar Anthropic, daarom komt er nooit klantdata in een Claude chat. In de database zijn geen AI functies gevonden.\n• Eerlijkheid van de matchscore: de score wordt lager naarmate iemand langer niet gesproken is, waardoor wie weinig gebeld wordt misschien nog minder gebeld wordt. Een puntentelling is misschien eerlijker en makkelijker uit te leggen aan de makelaar.\n• Nulmeting Supabase (30 november): rijbeveiliging aan op alle 26 tabellen en de database staat in Frankfurt. Ik maakte ook een lijst met punten om verder te verbeteren, zoals tweestapsverificatie, back-ups en de privacyverklaring.\n\nMijn stappenplan in deze sprint: eerst regelt de opdrachtgever een verwerkersovereenkomst, een privacyverklaring, bewaartermijnen en de grondslag per contact in Mailchimp. Daarna regel ik mijn kant: een apart schoon project zonder demofuncties, eigen accounts met tweestapsverificatie, de bewaartermijn automatisch laten uitvoeren en betaalde abonnementen voor Supabase en Vercel.\n\nEen jurist moet de grondslag voor het zoekprofiel en voor de mailing bekijken. Ook moet die bekijken of een zoeker die nooit iets heeft afgenomen onder de klantuitzondering valt. Daarnaast gaat het om de tekst van de verwerkersovereenkomst en de privacyverklaring, en om de bewaartermijnen. De laatste vraag is of Anthropic als subverwerker genoemd moet worden.',
+          'Bronnen: de Autoriteit Persoonsgegevens, de Autoriteit Consument en Markt en de documentatie van Supabase, Vercel en Mailchimp. Claude zocht de bronnen en vatte ze samen, de conclusies zijn van mij. Ik ben geen jurist.\n\nMijn conclusies:\n• Rollen: de opdrachtgever is verwerkingsverantwoordelijke, ik ben verwerker. Daarvoor is een verwerkersovereenkomst nodig.\n• Mailchimp: de opdrachtgever mag alleen mensen mailen die zich hebben aangemeld voor de nieuwsbrief en die al iets met het bedrijf te maken hebben.\n• Bewaartermijn: de AVG noemt geen vaste termijn. Mijn voorstel om te bespreken: na 12 maanden zonder contact vragen of iemand nog zoekt, na 24 maanden zonder contact verwijderen.\n• AI en klantgegevens: alles wat ik naar Claude stuur gaat naar Anthropic, daarom komt er nooit klantdata in een Claude chat. In de database zijn geen AI functies gevonden.\n• Eerlijkheid van de matchscore: de score wordt lager naarmate iemand langer niet gesproken is, waardoor wie weinig gebeld wordt misschien nog minder gebeld wordt. Een puntentelling is misschien eerlijker en makkelijker uit te leggen aan de makelaar.\n• Nulmeting Supabase (30 november): rijbeveiliging aan op alle 26 tabellen en de database staat in Frankfurt.\n\nMijn stappenplan in deze sprint: eerst regelt de opdrachtgever een verwerkersovereenkomst, een privacyverklaring, bewaartermijnen en de grondslag per contact in Mailchimp. Daarna regel ik mijn kant: een apart schoon project zonder demofuncties, eigen accounts met tweestapsverificatie, de bewaartermijn automatisch laten uitvoeren en betaalde abonnementen voor Supabase en Vercel.\n\nEen jurist moet de grondslag voor het zoekprofiel en voor de mailing bekijken. Ook moet die bekijken of een zoeker die nooit iets heeft afgenomen onder de klantuitzondering valt. Daarnaast gaat het om de tekst van de verwerkersovereenkomst en de privacyverklaring, en om de bewaartermijnen. De laatste vraag is of Anthropic als subverwerker genoemd moet worden.',
       },
       {
         id: 's6-story-3',
@@ -638,7 +638,7 @@ export const SPRINTS: Sprint[] = [
     id: 7,
     number: 7,
     title: 'Sprint 7: Live met echte klantgegevens',
-    period: '1 t/m 15 december 2026',
+    period: '3 t/m 15 december 2026',
     theme: 'De zoeklijst-app voor een bedrijfsmakelaar in Utrecht live zetten met echte gegevens, goed beveiligen en de proefmaand zelf sturen.',
     summary:
       'Deze sprint heb ik de zoeklijst-app bij een bedrijfsmakelaar in Utrecht live gezet met echte gegevens, geleerd hoe ik die beveilig en de afspraken over de proefmaand zelf gestuurd.',
@@ -659,7 +659,7 @@ export const SPRINTS: Sprint[] = [
         summary:
           'Als bouwer van een app met echte klantgegevens wil ik leren hoe ik die beveilig, zodat ik weet wat ik moet regelen voordat de makelaar ermee werkt.',
         details:
-          'Acceptatiecriteria:\n1. Maatregelen doorgevoerd die in Supabase en Vercel te zien zijn: rollen, het loggen van exports, een inlogbeperking, bot controle op het openbare formulier, mails achter een schakelaar en echte data vergrendeld tegen de demo reset\n2. De beveiligingscheck van Supabase doorlopen, met per punt de uitkomst\n3. Een eigen lijst gemaakt van wat geregeld is\n\nKwaliteitscriteria:\n1. Per maatregel genoteerd wat het beschermt\n2. Ook 2FA, de automatische bewaartermijn en de controle op gelekte wachtwoorden staan in de lijst\n3. Geen claim dat de app veilig is, alleen wat er geregeld is',
+          'Acceptatiecriteria:\n1. Maatregelen doorgevoerd die in Supabase en Vercel te zien zijn: rollen, het loggen van exports, een inlogbeperking, bot controle op het openbare formulier, mails achter een schakelaar en echte data vergrendeld tegen de demo reset\n2. De beveiligingscheck van Supabase doorlopen, met per punt de uitkomst\n3. Een eigen lijst gemaakt van wat geregeld is\n\nKwaliteitscriteria:\n1. Per maatregel genoteerd wat het beschermt\n2. Geen claim dat de app veilig is, alleen wat er geregeld is',
       },
       {
         id: 's7-story-3',
@@ -674,10 +674,10 @@ export const SPRINTS: Sprint[] = [
     evidenceLinks: [
       {
         id: 's7-ev-1',
-        title: 'Document: Beveiliging van de zoeklijst app',
-        url: 'https://claude.ai/artifact/QHkPqRrBqSScfeasXTEapP',
+        // No public link on purpose: the report is only shared on request.
+        title: 'Beveiligingsrapport, op aanvraag',
+        accessNote: 'Niet openbaar',
         type: 'document',
-        description: 'Per maatregel wat er geregeld is om de klantgegevens te beschermen.',
       },
       {
         id: 's7-ev-2',

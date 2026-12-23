@@ -78,16 +78,16 @@ export const PROJECTS: Project[] = [
       'Een web-app die in één overzicht laat zien welke padelbanen in de regio Utrecht nog vrij zijn, over vijf boekingssystemen heen. De app boekt zelf niets.',
     featured: true,
     problem: "In de regio Utrecht gebruiken padelclubs vijf verschillende boekingssystemen. Een vrije baan zoeken betekent dus op veel plekken kijken.",
-    solution: "Potje Padel zet de vrije banen bij elkaar in één overzicht. Je deelt ze met vrienden via WhatsApp.",
+    solution: "Potje Padel zet de vrije banen bij elkaar in één overzicht. Je deelt ze met vrienden via WhatsApp.\n\nIk bouwde Potje Padel voor mezelf en mijn vrienden. Ik maak de app niet openbaar, hij is alleen voor ons.",
     howItWorks: "De app haalt op welke banen vrij zijn en toont ze samen met de reistijd en het weer. Hij bewaart de gegevens even, zodat hij de andere websites niet te vaak bezoekt. De app boekt zelf niets.",
     techniques: ['claude-code', 'vercel'],
     stories: [{ sprint: 4, story: 's4-story-3' }],
     evidenceIds: ['s4-ev-4', 's4-ev-5', 's4-ev-6'],
     result: "Toont vrije padelbanen rond Houten van Playtomic, KNLTB Meet & Play en clubsites in één overzicht, met reistijd, weer en delen via WhatsApp. Mijn vriendengroep gebruikt hem.",
     reflection: {
-      learned: "Niet de techniek was het moeilijkst, maar toegang tot de data van andere partijen.",
-      keep: "Eerst met vrienden testen voordat ik groter ga.",
-      change: "Volgende keer wil ik eerder toestemming vragen aan clubs.",
+      learned: "Ik leerde dat ik zelf moet testen, ook als de AI zegt dat iets klaar is.",
+      keep: "Testen met mijn vrienden, want zij gebruiken de app.",
+      change: "",
     },
   },
   {
@@ -148,7 +148,10 @@ export const PROJECTS: Project[] = [
     // The clone is not online, so there is no link (stated in the story itself).
     evidenceIds: [],
     result: "Oefenopdracht uit de les in sprint 4 om te leren hoe een AI-assistent antwoordt op basis van eigen documenten.",
-    // TODO(owner): optional reflection on this project (learned / keep / change).
-    reflection: undefined,
+    reflection: {
+      learned: "Ik leerde hoe een chatbot zoekt op betekenis in plaats van op losse woorden.",
+      keep: "",
+      change: "",
+    },
   },
 ];

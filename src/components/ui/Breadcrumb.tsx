@@ -19,7 +19,7 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
                   {item.label}
                 </span>
               ) : (
-                <Link to={item.to} viewTransition className="transition-colors duration-150 hover:text-accent">
+                <Link to={item.to} viewTransition className="py-1 transition-colors duration-150 hover:text-accent">
                   {item.label}
                 </Link>
               )}

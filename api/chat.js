@@ -15,6 +15,7 @@ import {
   offTopicReply,
   readRequest,
   replyWithoutModel,
+  securityReply,
 } from './_chat-logic.js';
 
 const FETCH_TIMEOUT_MS = 12000;
@@ -65,8 +66,8 @@ export default async function handler(req, res) {
 
   const question = request.messages[request.messages.length - 1].text;
   if (isBlockedQuestion(question)) return res.status(200).json(offTopicReply());
-  const level = levelReply(request);
-  if (level) return res.status(200).json(level);
+  const fixed = levelReply(request) ?? securityReply(request);
+  if (fixed) return res.status(200).json(fixed);
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) console.error('chat: GEMINI_API_KEY is missing');

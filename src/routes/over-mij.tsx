@@ -1,6 +1,8 @@
 import profilePhoto from '../assets/linkedin-profielfoto.jpg';
-import { SITE, isFilled } from '../content/index';
+import { NEXT_STEPS, SITE, isFilled } from '../content/index';
+import { Paragraphs } from '../components/CaseStudy';
 import { Reveal } from '../components/ui/Reveal';
+import { NextStep } from '../components/ui/NextStep';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { pageMeta } from '../lib/meta';
 
@@ -11,7 +13,7 @@ export default function OverMij() {
     <div className="space-y-16">
       <header>
         <SectionHeading as="h1" title="Over mij" />
-        <div className="-mt-2 flex flex-col gap-8 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
           <img
             src={profilePhoto}
             alt={`Portret van ${SITE.name}`}
@@ -29,10 +31,8 @@ export default function OverMij() {
         </div>
       </header>
 
-      <Reveal as="section" className="max-w-prose space-y-4 text-muted">
-        {SITE.bio.split('\n\n').map((paragraph, i) => (
-          <p key={i}>{paragraph}</p>
-        ))}
+      <Reveal as="section">
+        <Paragraphs text={SITE.bio} />
       </Reveal>
 
       <Reveal as="section">
@@ -47,7 +47,7 @@ export default function OverMij() {
                     href={SITE.contact.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-accent transition-colors duration-150 hover:text-accent-hover"
+                    className="inline-flex min-h-8 items-center text-accent underline underline-offset-4 transition-colors duration-150 hover:text-accent-hover"
                   >
                     Mijn LinkedIn-profiel
                   </a>
@@ -70,6 +70,8 @@ export default function OverMij() {
           </dl>
         </div>
       </Reveal>
+
+      <NextStep step={NEXT_STEPS.about} />
     </div>
   );
 }

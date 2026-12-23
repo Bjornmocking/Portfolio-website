@@ -1,7 +1,9 @@
 import { Suspense, lazy } from 'react';
 import type { Story } from '../content/index';
+import { Paragraphs } from './CaseStudy';
+import { Disclosure } from './ui/Disclosure';
 import { Tag } from './ui/Tag';
-import { ExplainedText, Term } from './glossary/ExplainedText';
+import { Term } from './glossary/ExplainedText';
 // Recharts is large: load it only on pages that show a chart.
 const ShareBarChart = lazy(() => import('./ShareBarChart').then((m) => ({ default: m.ShareBarChart })));
 
@@ -19,9 +21,7 @@ export function StoryBlock({ story }: { story: Story }) {
         <Term id={`${story.type}-story`}>{TYPE_LABELS[story.type]}</Term>
       </p>
       <h3 className="text-h3 font-semibold text-text">{story.title}</h3>
-      <p className="max-w-prose whitespace-pre-line text-muted">
-        <ExplainedText text={story.summary} />
-      </p>
+      <Paragraphs text={story.summary} />
       {story.outcomes && story.outcomes.length > 0 && (
         <p className="flex flex-wrap items-center gap-1.5 text-small text-muted">
           {story.outcomesPrefix && <span>{story.outcomesPrefix}</span>}
@@ -31,24 +31,17 @@ export function StoryBlock({ story }: { story: Story }) {
         </p>
       )}
       {(story.details || story.flow || story.chart) && (
-        <details className="group/details">
-          <summary className="inline-flex min-h-8 cursor-pointer items-center text-small text-accent transition-colors duration-150 hover:text-accent-hover">
-            Lees meer
-          </summary>
-          <div className="mt-3 space-y-4 border-l border-border pl-4">
+        <Disclosure label="Lees meer">
+          <div className="space-y-4">
             {story.flow && <p className="text-small text-muted">{story.flow.join(' → ')}</p>}
-            {story.details && (
-              <p className="max-w-prose whitespace-pre-line text-muted">
-                <ExplainedText text={story.details} />
-              </p>
-            )}
+            {story.details && <Paragraphs text={story.details} />}
             {story.chart && (
               <Suspense fallback={<div className="h-80" aria-hidden="true" />}>
                 <ShareBarChart chart={story.chart} />
               </Suspense>
             )}
           </div>
-        </details>
+        </Disclosure>
       )}
     </article>
   );

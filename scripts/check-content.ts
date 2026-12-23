@@ -48,6 +48,8 @@ const REMOVED_URLS = new Set([
   'https://github.com/Bjornmocking/Dagboek.git',
   'https://zoeklijst-app.vercel.app/vandaag',
 ]);
+// The security report is only shared on request. This repo is public, so only the start of its id is here.
+for (const url of oldUrls) if (url.includes('/QHkPqRrB')) REMOVED_URLS.add(url);
 for (const url of oldUrls) if (!newUrls.has(url) && !REMOVED_URLS.has(url)) fail(`missing evidence URL: ${url}`);
 const oldAnchors = [...old.matchAll(/anchor:\s*'([^']+)'/g)].map((m) => m[1]);
 const newAnchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => st.anchor)));
