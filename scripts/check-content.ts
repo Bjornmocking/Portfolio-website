@@ -11,6 +11,9 @@ import {
   SCREENSHOTS,
   SITE,
   SPRINTS,
+  TECHNIQUE_KINDS,
+  TECH_NODES,
+  TECH_USES,
   getAllPaths,
   getGlossaryEntry,
   getOutcomeProgress,
@@ -106,6 +109,29 @@ const anchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => `/sprints/$
 for (const lo of LEARNING_OUTCOMES) {
   if (!getAllPaths().includes(lo.example.to) && !anchors.has(lo.example.to)) fail(`${lo.id}: example links to unknown page ${lo.example.to}`);
 }
+
+// 8. The sphere: every line goes from a project to a known node and has a source, and every node has a line.
+const nodeIds = new Set(TECH_NODES.map((n) => n.id));
+if (nodeIds.size !== TECH_NODES.length) fail('tech map: duplicate node');
+const usedNodes = new Set<string>();
+for (const project of PROJECTS) {
+  const uses = Object.entries(TECH_USES[project.slug] ?? {});
+  if (uses.length === 0) fail(`tech map: ${project.slug} has no lines`);
+  for (const [id, source] of uses) {
+    usedNodes.add(id);
+    if (!nodeIds.has(id)) fail(`tech map: ${project.slug} uses unknown node ${id}`);
+    if (!source.trim()) fail(`tech map: ${project.slug} - ${id} has no source`);
+    if (/https?:|www\.|€|\bsk-/.test(source)) fail(`tech map: ${project.slug} - ${id}: a source may not hold an address, key or amount`);
+    for (const [, story] of source.matchAll(/story (s\d+-story-\d+)/g)) {
+      if (!SPRINTS.some((s) => s.stories.some((st) => st.id === story))) fail(`tech map: unknown story ${story}`);
+    }
+  }
+  if (!uses.some(([id]) => TECH_NODES.find((n) => n.id === id)?.kind === 'for')) fail(`tech map: ${project.slug} is for nobody`);
+  for (const id of project.techniques) if (!TECHNIQUE_KINDS[id]) fail(`${project.slug}: technique ${id} has no kind`);
+}
+for (const slug of Object.keys(TECH_USES)) if (!getProject(slug)) fail(`tech map: unknown project ${slug}`);
+for (const id of nodeIds) if (!usedNodes.has(id)) fail(`tech map: ${id} has no line`);
+if (/\bbank|betaal|ideal|paypal|stripe|mollie/i.test(JSON.stringify([TECH_NODES, TECH_USES]))) fail('tech map: names a bank or payment service');
 
 if (errors.length) {
   console.error(errors.join('\n'));

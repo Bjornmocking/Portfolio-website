@@ -1,7 +1,7 @@
 import type { ConnectionKind, ProjectConnection } from './types';
 
 /**
- * Links between projects, shown as the network on /projecten and on the project pages.
+ * Links between projects, shown on the project pages.
  * Every reason is based on the stories in sprints.ts; scripts/check-content.ts checks the slugs and shared sprints.
  */
 export const PROJECT_CONNECTIONS: ProjectConnection[] = [
@@ -24,13 +24,5 @@ export const CONNECTION_LABELS: Record<ConnectionKind, string> = {
 /** Label seen from the earlier project of a "builds-on" connection. */
 export const BASIS_LABEL = 'Basis voor';
 
-export const NETWORK_TEXT = {
-  title: 'Hoe mijn projecten samenhangen',
-  intro: 'Elk bolletje is een project. Een lijn betekent dat twee projecten iets met elkaar te maken hebben. Wijs een bolletje aan om te zien wat.',
-  label: 'Netwerk van projecten',
-  hint: 'Wijs een project aan of tik erop om te zien waarmee het samenhangt.',
-  open: (project: string) => `Bekijk ${project}`,
-  listLabel: 'Alle verbanden tussen de projecten',
-  related: 'Hangt samen met',
-  listTitle: 'Alle projecten',
-};
+/** Heading above the related projects. */
+export const RELATED_TITLE = 'Hangt samen met';

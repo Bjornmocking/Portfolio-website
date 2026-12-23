@@ -5,6 +5,7 @@ import { LEARNING_OUTCOMES, REQUIRED_COUNTS } from './outcomes';
 import { PLAYGROUND } from './playground';
 import { SPRINTS } from './sprints';
 import { PROJECTS } from './projects';
+import { TECHNIQUE_KINDS, TECH_KINDS, TECH_NODES, TECH_USES, type TechKind } from './tech-map';
 import type { EvidenceLink, LearningOutcomeId, Project, Sprint, SprintFeedback, Story } from './types';
 
 export * from './types';
@@ -19,14 +20,15 @@ export * from './connections';
 export * from './project-page';
 export * from './screenshots';
 export * from './next-steps';
+export * from './tech-map';
 
-/** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
 /** True when at least one part of a reflection has real text. */
 import type { SprintReflection } from './types';
 
 export const hasReflection = (r: SprintReflection | undefined): r is SprintReflection =>
   !!r && [r.learned, r.keep, r.change].some((v) => isFilled(v));
 
+/** True when a content field has real text: not empty and not an [AANVULLEN...] placeholder. */
 export const isFilled = (value: string | null | undefined): value is string =>
   typeof value === 'string' && value.trim() !== '' && !value.includes('[AANVULLEN');
 
@@ -115,6 +117,15 @@ export const getProjectOutcomes = (project: Project): LearningOutcomeId[] => {
   return OUTCOME_IDS.filter((id) => ids.has(id));
 };
 
+/** Outcomes of the project's stories that were assessed as voldoende in the sprint of that story. */
+export const getProjectAchieved = (project: Project): LearningOutcomeId[] => {
+  const ids = new Set<LearningOutcomeId>();
+  getProjectStories(project).forEach(({ sprint, story }) =>
+    story.outcomes?.forEach((id) => sprint.demonstratedOutcomes.includes(id) && ids.add(id)),
+  );
+  return OUTCOME_IDS.filter((id) => ids.has(id));
+};
+
 export const getProjectSprints = (project: Project): number[] =>
   Array.from(new Set(project.stories.map((r) => r.sprint))).sort((a, b) => a - b);
 
@@ -132,6 +143,28 @@ export const getRelatedProjects = (slug: string): RelatedProject[] =>
     const project = other && getProject(other);
     return project ? [{ project, label: c.kind === 'builds-on' && c.to === slug ? BASIS_LABEL : CONNECTION_LABELS[c.kind], reason: c.reason }] : [];
   });
+
+export interface TechMapNode {
+  id: string;
+  label: string;
+  kind: TechKind;
+}
+
+/** All dots of the sphere: the projects first, then what they use. */
+export const getTechMapNodes = (): TechMapNode[] => [
+  ...PROJECTS.map((p) => ({ id: p.slug, label: p.title, kind: 'project' as const })),
+  ...TECH_NODES,
+];
+
+/** All lines of the sphere, from a project to something it uses. */
+export const getTechEdges = (): { from: string; to: string }[] =>
+  Object.entries(TECH_USES).flatMap(([from, uses]) => Object.keys(uses).map((to) => ({ from, to })));
+
+/** Techniques of a project with their kind, in the order of the legend. */
+export const getProjectTechniques = (project: Project): { id: string; term: string; kind: TechKind }[] =>
+  project.techniques
+    .map((id) => ({ id, term: getGlossaryEntry(id)?.term ?? id, kind: TECHNIQUE_KINDS[id] }))
+    .sort((a, b) => TECH_KINDS.findIndex((k) => k.id === a.kind) - TECH_KINDS.findIndex((k) => k.id === b.kind));
 
 export const getGlossaryEntry = (id: string) => GLOSSARY.find((g) => g.id === id);
 

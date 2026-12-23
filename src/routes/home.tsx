@@ -2,15 +2,16 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import {
   CHAT_TEXT,
+  PROJECTS,
   SITE,
   firstSentence,
-  getProjectOutcomes,
-  getProjectSprints,
   sprintShortTitle,
   getFeaturedProjects,
   getLatestSprints,
 } from '../content/index';
 import { OutcomeCards } from '../components/OutcomeCards';
+import { MoreProjectsCard, ProjectGrid } from '../components/ProjectCard';
+import { TechSphereSection } from '../components/TechSphereSection';
 import { WhatIsThis } from '../components/WhatIsThis';
 import { HomeSectionNav } from '../components/HomeSectionNav';
 import { Button } from '../components/ui/Button';
@@ -19,6 +20,7 @@ import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Tag } from '../components/ui/Tag';
 import { pageMeta } from '../lib/meta';
+import { shortPeriod } from '../lib/period';
 
 export const meta = () => pageMeta('/');
 
@@ -75,7 +77,7 @@ export default function Home() {
                   meta={
                     <>
                       <span className="block font-medium text-muted">Sprint {sprint.number}</span>
-                      <span className="block">{sprint.period}</span>
+                      <span className="block">{shortPeriod(sprint.period)}</span>
                     </>
                   }
                   title={sprintShortTitle(sprint)}
@@ -92,30 +94,20 @@ export default function Home() {
         <Reveal as="section">
           <div id="projecten" className="scroll-mt-28">
             <SectionHeading title="Uitgelichte projecten" href="/projecten" />
-            <ItemList>
-              {getFeaturedProjects().map((project) => {
-                const outcomes = getProjectOutcomes(project);
-                return (
-                  <ListItem
-                    key={project.slug}
-                    to={`/projecten/${project.slug}`}
-                    meta={`${getProjectSprints(project).length > 1 ? 'Sprints' : 'Sprint'} ${getProjectSprints(project).join(', ')}`}
-                    title={project.title}
-                    description={project.description}
-                    aside={outcomes.map((id) => (
-                      <Tag key={id} id={id} variant="fitting" statusLabel={false} />
-                    ))}
-                  />
-                );
-              })}
-            </ItemList>
+            <ProjectGrid projects={getFeaturedProjects()}>
+              <MoreProjectsCard projects={PROJECTS.filter((p) => !p.featured)} />
+            </ProjectGrid>
           </div>
+        </Reveal>
+
+        <Reveal as="section">
+          <TechSphereSection />
         </Reveal>
 
         <Reveal as="section">
           <div id="leeruitkomsten" className="scroll-mt-28">
             <SectionHeading title="Leeruitkomsten in één oogopslag" href="/leeruitkomsten" />
-            <OutcomeCards compact />
+            <OutcomeCards />
           </div>
         </Reveal>
 

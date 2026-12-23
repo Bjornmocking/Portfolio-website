@@ -40,7 +40,7 @@ export default function OverMij() {
           <SectionHeading as="h2" title="Contact" />
           <dl className="divide-y divide-border border-y border-border">
             {isFilled(SITE.contact.linkedin) && (
-              <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
+              <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-center">
                 <dt className="text-small text-subtle">LinkedIn</dt>
                 <dd>
                   <a
@@ -55,7 +55,7 @@ export default function OverMij() {
               </div>
             )}
             {isFilled(SITE.contact.email) && (
-              <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr]">
+              <div className="grid gap-1 py-4 sm:grid-cols-[9rem_1fr] sm:items-center">
                 <dt className="text-small text-subtle">E-mail</dt>
                 <dd>
                   <a

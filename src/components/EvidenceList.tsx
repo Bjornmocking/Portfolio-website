@@ -17,7 +17,7 @@ const shortTitle = (title: string) => title.replace(/^(?:Document|Live): /, '');
 /** Evidence as cards. Every card opens a page that works without logging in. */
 export function EvidenceList({ links }: { links: EvidenceLink[] }) {
   return (
-    <ul className="grid gap-4 sm:grid-cols-2">
+    <ul className="grid auto-rows-fr gap-4 sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
       {links.map((link) => {
         const { label, Icon } = TYPES[link.type];
         return (

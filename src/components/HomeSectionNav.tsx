@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
+import { TECH_MAP_ID, TECH_MAP_TEXT } from '../content/index';
 
 export const HOME_SECTIONS = [
   { id: 'sprints', label: 'Sprints' },
   { id: 'projecten', label: 'Projecten' },
+  { id: TECH_MAP_ID, label: TECH_MAP_TEXT.nav },
   { id: 'leeruitkomsten', label: 'Leeruitkomsten' },
   { id: 'chatbot', label: 'Chatbot' },
 ];
@@ -35,7 +37,7 @@ export function HomeSectionNav() {
       aria-label="Onderdelen van deze pagina"
       className="sticky top-16 z-30 -mx-5 hidden border-b border-border bg-bg/80 px-5 backdrop-blur-md sm:-mx-8 sm:px-8 md:block"
     >
-      <ul className="flex gap-1">
+      <ul className="-ml-3 flex gap-1">
         {HOME_SECTIONS.map((s) => (
           <li key={s.id}>
             <a

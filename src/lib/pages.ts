@@ -24,7 +24,7 @@ const STATIC_PAGES: Record<string, { title: string; description: string }> = {
   },
   '/projecten': {
     title: 'Projecten',
-    description: 'De projecten die ik bouwde tijdens de minor Futureproof met AI, en hoe ze samenhangen.',
+    description: 'De projecten die ik bouwde tijdens de minor Futureproof met AI, met per project de techniek en de sprints.',
   },
   '/leeruitkomsten': {
     title: 'Leeruitkomsten',

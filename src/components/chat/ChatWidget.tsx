@@ -8,8 +8,9 @@ import type { ChatMessage } from './ChatPanel';
 /** Keeps the chat out of the page transition of the rest of the site. */
 export const CHAT_LAYER = { viewTransitionName: 'chat' } as const;
 
+/** Only where there is free margin next to the page, so it never covers content. The header has a chat button below that width. */
 const FAB =
-  'fixed bottom-4 right-4 z-[45] inline-flex size-14 items-center justify-center rounded-full! bg-accent text-bg shadow-lg press hover:bg-accent-hover';
+  'fixed bottom-4 right-4 z-[45] hidden size-14 items-center justify-center rounded-full! bg-accent text-bg shadow-lg press hover:bg-accent-hover min-[1200px]:inline-flex';
 
 const loadPanel = () => import('./ChatPanel');
 const preload = () => void loadPanel().catch(() => {});

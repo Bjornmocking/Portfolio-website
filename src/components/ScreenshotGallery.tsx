@@ -95,7 +95,7 @@ export function ScreenshotGallery({ shots, inventedData }: { shots: Screenshot[]
   return (
     <>
       <p className="mb-4 text-small text-muted">{TEXT.intro}</p>
-      <ul className="grid gap-x-4 gap-y-6 sm:grid-cols-2">
+      <ul className={`grid gap-x-4 gap-y-6 ${shots.length % 3 === 0 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
         {shots.map((shot, i) => (
           <li key={shot.file}>
             <figure>

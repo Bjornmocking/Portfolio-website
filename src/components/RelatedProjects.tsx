@@ -7,7 +7,7 @@ export function RelatedProjects({ slug }: { slug: string }) {
   if (related.length === 0) return null;
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className="grid auto-rows-fr gap-4 sm:grid-cols-2 sm:[&>li:last-child:nth-child(odd)]:col-span-2">
       {related.map(({ project, label, reason }) => (
         <li key={project.slug}>
           <Link

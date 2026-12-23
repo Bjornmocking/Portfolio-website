@@ -1,15 +1,16 @@
 import { Link } from 'react-router';
 import type { Route } from './+types/project';
 import {
-  NETWORK_TEXT,
   NEXT_STEPS,
   PLAYGROUND,
   PROJECTS,
   PROJECT_TEXT as TEXT,
+  RELATED_TITLE,
   SCREENSHOT_TEXT,
   getGlossaryEntry,
   getOutcome,
   getProject,
+  getProjectAchieved,
   getProjectEvidence,
   getProjectOutcomes,
   getProjectSprints,
@@ -45,6 +46,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
   const evidence = getProjectEvidence(project);
   const shots = getScreenshots(project.slug);
   const outcomes = getProjectOutcomes(project);
+  const achieved = getProjectAchieved(project);
   const sprints = getProjectSprints(project);
   const index = PROJECTS.findIndex((p) => p.slug === project.slug);
   const prev = PROJECTS[index - 1];
@@ -73,7 +75,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
     ...(evidence.length > 0 ? [{ id: 'bewijsstukken', label: TEXT.evidence }] : []),
     ...(outcomes.length > 0 ? [{ id: 'leeruitkomsten', label: TEXT.outcomes }] : []),
     ...(hasReflection(project.reflection) ? [{ id: 'wat-ik-leerde', label: TEXT.learned }] : []),
-    ...(hasRelated ? [{ id: 'hangt-samen-met', label: NETWORK_TEXT.related }] : []),
+    ...(hasRelated ? [{ id: 'hangt-samen-met', label: RELATED_TITLE }] : []),
   ];
 
   return (
@@ -204,7 +206,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
             <ul className="space-y-3">
               {outcomes.map((id) => (
                 <li key={id} className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <Tag id={id} variant="fitting" statusLabel={false} />
+                  <Tag id={id} variant={achieved.includes(id) ? 'achieved' : 'neutral'} />
                   <span className="text-text">{getOutcome(id)?.title}</span>
                 </li>
               ))}
@@ -219,7 +221,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
         )}
 
         {hasRelated && (
-          <CaseSection id="hangt-samen-met" title={NETWORK_TEXT.related}>
+          <CaseSection id="hangt-samen-met" title={RELATED_TITLE}>
             <RelatedProjects slug={project.slug} />
           </CaseSection>
         )}
