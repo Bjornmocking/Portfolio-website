@@ -145,10 +145,11 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('open-chat'))}
-            aria-label={CHAT_TEXT.open}
-            className="press inline-flex size-11 items-center justify-center rounded-md bg-accent text-bg hover:bg-accent-hover min-[1200px]:hidden"
+            aria-label={CHAT_TEXT.openShort}
+            className="press inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-accent px-3 text-small font-semibold text-bg hover:bg-accent-hover min-[1200px]:hidden"
           >
             <MessageCircle className="size-5" aria-hidden="true" />
+            <span className="max-[359px]:hidden">{CHAT_TEXT.short}</span>
           </button>
           <button
             type="button"

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { getTechEdges, getTechMapNodes } from '../content/index';
-import { facing, layoutSphere, perspective, placeLabels, rotate, spherePoints } from './sphere';
+import { facing, layoutSphere, perspective, pickDot, placeLabels, rotate, spherePoints } from './sphere';
 
 const nodes = getTechMapNodes().map((n) => ({ id: n.id, hub: n.kind === 'project' }));
 const edges = getTechEdges();
@@ -59,5 +59,55 @@ describe('placeLabels', () => {
         });
       }
     }
+  });
+});
+
+describe('placeLabels for a chosen dot', () => {
+  it('gives every linked dot a label, also the ones at the back', () => {
+    // A phone and a desktop, with the space that the card leaves free.
+    for (const [width, height, letter, line] of [[335, 320, 5.9, 14], [320, 310, 5.9, 14], [800, 600, 7.2, 17]]) {
+      const radius = Math.min(width * 0.42, height * 0.42);
+      for (const node of getTechMapNodes()) {
+        const ids = new Set([node.id, ...edges.flatMap((e) => (e.from === node.id ? [e.to] : e.to === node.id ? [e.from] : []))]);
+        const { yaw, pitch } = facing(layout.get(node.id)!);
+        const items = getTechMapNodes().filter((n) => ids.has(n.id)).map((n) => {
+          const p = rotate(layout.get(n.id)!, yaw, pitch);
+          const k = perspective(p.z);
+          return { id: n.id, x: width / 2 + p.x * k * radius, y: height / 2 + p.y * k * radius, r: 6, width: n.label.length * letter, height: line };
+        });
+        const dots = items.map(({ x, y, r }) => ({ left: x - r, top: y - r, right: x + r, bottom: y + r, soft: true }));
+        const rects = [...placeLabels(items, { width, height }, dots, true).values()];
+        assert.equal(rects.length, items.length, `${node.label} on ${width}px`);
+        rects.forEach((a, i) => {
+          assert.ok(a.left >= 0 && a.top >= 0 && a.right <= width && a.bottom <= height);
+          for (const b of rects.slice(i + 1)) assert.ok(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top);
+        });
+      }
+    }
+  });
+});
+
+describe('pickDot', () => {
+  const front = { id: 'front', x: 100, y: 100, z: 0.8, r: 9 };
+  const back = { id: 'back', x: 110, y: 100, z: -0.8, r: 5 };
+  const none = new Map();
+
+  it('never picks a dot that has another one in front of it', () => {
+    for (let x = 80; x < 130; x += 1) assert.notEqual(pickDot([back, front], none, x, 100, 14), 'back');
+    assert.equal(pickDot([back, front], none, 113, 100, 14), 'front');
+  });
+
+  it('picks a dot at the back when nothing covers it', () => {
+    assert.equal(pickDot([{ ...back, x: 160 }, front], none, 160, 100, 14), 'back');
+  });
+
+  it('reaches further than the dot itself, but not everywhere', () => {
+    assert.equal(pickDot([front], none, 120, 100, 14), 'front');
+    assert.equal(pickDot([front], none, 130, 100, 14), null);
+  });
+
+  it('picks a dot by its label', () => {
+    const labels = new Map([['front', { left: 60, top: 130, right: 140, bottom: 147 }]]);
+    assert.equal(pickDot([front], labels, 65, 140, 14), 'front');
   });
 });

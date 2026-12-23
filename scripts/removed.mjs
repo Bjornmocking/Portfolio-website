@@ -12,6 +12,8 @@ const REMOVED = [
   ['"Privé repository"', /priv(?:é|e|\\u00e9|\\xe9|&eacute;)\s+repository/i],
   ['"Achter login"', /achter\s+(?:een\s+)?login/i],
   ['"toegangscode"', /toegangscode/i],
+  // The bot check of the search form is not switched on yet, so the site may not claim it.
+  ['the bot check', /turnstile|cloudflare|bot[\s-]?controle/i],
 ];
 
 /** Names of the removed addresses and labels that are in the text. */

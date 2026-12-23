@@ -103,12 +103,22 @@ export interface Rect {
   bottom: number;
 }
 
+/** A place that stays free of labels. A soft one may be covered when a label has no other spot nearby. */
+export type Blocked = Rect & { soft?: boolean };
+
 const overlaps = (a: Rect, b: Rect, gap: number) =>
   a.left < b.right + gap && b.left < a.right + gap && a.top < b.bottom + gap && b.top < a.bottom + gap;
 
-/** Places labels in order of importance. A label without a free spot around its dot is left out; `blocked` stays free. */
-export function placeLabels(items: LabelItem[], area: { width: number; height: number }, blocked: Rect[] = [], gap = 3): Map<string, Rect> {
+const contains = (r: Rect, x: number, y: number) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+
+/**
+ * Places labels in order of importance; `blocked` stays free. A label without a free spot around its dot is left
+ * out, unless `all` is set: then it gets the closest free spot in the area.
+ */
+export function placeLabels(items: LabelItem[], area: { width: number; height: number }, blocked: Blocked[] = [], all = false, gap = 3): Map<string, Rect> {
   const placed = new Map<string, Rect>();
+  const hard = blocked.filter((b) => !b.soft);
+  const free = (rect: Rect, strict: boolean) => ![...(strict ? blocked : hard), ...placed.values()].some((other) => overlaps(rect, other, gap));
   for (const { id, x, y, r, width, height } of items) {
     const left = Math.min(Math.max(x - width / 2, 0), area.width - width);
     const spots = [
@@ -117,13 +127,48 @@ export function placeLabels(items: LabelItem[], area: { width: number; height: n
       { left: x + r + 5, top: y - height / 2 },
       { left: x - r - 5 - width, top: y - height / 2 },
     ];
-    for (const spot of spots) {
-      const rect = { ...spot, right: spot.left + width, bottom: spot.top + height };
-      if (rect.left < 0 || rect.right > area.width || rect.top < 0 || rect.bottom > area.height) continue;
-      if ([...blocked, ...placed.values()].some((other) => overlaps(rect, other, gap))) continue;
-      placed.set(id, rect);
-      break;
-    }
+    const at = (spot: { left: number; top: number }): Rect => ({ ...spot, right: spot.left + width, bottom: spot.top + height });
+    const beside = (strict: boolean) =>
+      spots.map(at).find((rect) => rect.left >= 0 && rect.right <= area.width && rect.top >= 0 && rect.bottom <= area.height && free(rect, strict));
+    const nearest = (strict: boolean, within: number) => {
+      let best: Rect | undefined;
+      let closest = within;
+      for (let top = 0; top + height <= area.height; top += 4) {
+        for (let l = 0; l + width <= area.width; l += 6) {
+          const away = Math.hypot(l + width / 2 - x, (top + height / 2 - y) * 1.5);
+          if (away >= closest) continue;
+          const rect = at({ left: l, top });
+          if (free(rect, strict)) [best, closest] = [rect, away];
+        }
+      }
+      return best;
+    };
+    const found = beside(true) ?? (all ? (nearest(true, 80) ?? beside(false) ?? nearest(false, Infinity)) : undefined);
+    if (found) placed.set(id, found);
   }
   return placed;
+}
+
+export interface Dot {
+  id: string;
+  x: number;
+  y: number;
+  /** Towards the viewer is positive. */
+  z: number;
+  r: number;
+}
+
+/**
+ * The dot at a point on the screen: a dot under the pointer first, then a label, then the nearest dot within `reach`.
+ * A dot that is partly covered by one in front of it does not count, so nobody picks the wrong one by accident.
+ */
+export function pickDot(dots: Dot[], labels: Map<string, Rect>, x: number, y: number, reach: number): string | null {
+  const open = dots.filter((d) => !dots.some((f) => f.z > d.z && Math.hypot(f.x - d.x, f.y - d.y) < f.r + d.r));
+  const away = (d: Dot) => Math.max(Math.hypot(d.x - x, d.y - y) - d.r, 0);
+  const under = open.filter((d) => away(d) === 0).sort((a, b) => b.z - a.z)[0];
+  if (under) return under.id;
+  const named = open.find((d) => labels.has(d.id) && contains(labels.get(d.id)!, x, y));
+  if (named) return named.id;
+  const near = open.filter((d) => away(d) <= reach).sort((a, b) => away(a) - a.z * 2 - (away(b) - b.z * 2))[0];
+  return near?.id ?? null;
 }

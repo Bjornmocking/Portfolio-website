@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { Search } from 'lucide-react';
-import { PLAYGROUND, PROJECTS, visibleSprints, sprintShortTitle } from '../content/index';
+import { PLAYGROUND, PROJECTS, TECH_MAP_ID, TECH_MAP_TEXT, TECH_NODES, visibleSprints, sprintShortTitle } from '../content/index';
+import { chooseTech } from '../lib/tech-choice';
 import { NAV_ITEMS } from './SiteHeader';
 
 interface Command {
@@ -9,6 +10,8 @@ interface Command {
   group: string;
   label: string;
   to: string;
+  /** A dot of the sphere on the home page. */
+  tech?: string;
 }
 
 const COMMANDS: Command[] = [
@@ -26,9 +29,10 @@ const COMMANDS: Command[] = [
     label: PLAYGROUND.commandLabel,
     to: `/projecten/${PLAYGROUND.projectSlug}#${PLAYGROUND.anchor}`,
   },
+  ...TECH_NODES.map((n) => ({ id: `tech-${n.id}`, group: TECH_MAP_TEXT.search, label: n.label, to: `/#${TECH_MAP_ID}`, tech: n.id })),
 ];
 
-const GROUP_ORDER = ["Pagina's", 'Sprints', 'Projecten'];
+const GROUP_ORDER = ["Pagina's", 'Sprints', 'Projecten', TECH_MAP_TEXT.search];
 const FOCUSABLE = 'input, button:not([disabled]), a[href]';
 
 /** Strips accents and case so "leeruitkomst" and "Oriëntatie" match loosely. */
@@ -49,7 +53,7 @@ export function CommandMenu() {
 
   const results = useMemo(() => {
     const q = normalize(query.trim());
-    const matches = q ? COMMANDS.filter((c) => normalize(c.label).includes(q)) : COMMANDS;
+    const matches = q ? COMMANDS.filter((c) => normalize(c.label).includes(q)) : COMMANDS.filter((c) => !c.tech);
     return GROUP_ORDER.flatMap((group) => matches.filter((c) => c.group === group));
   }, [query]);
 
@@ -98,6 +102,7 @@ export function CommandMenu() {
   const go = (command: Command) => {
     navigate(command.to, { viewTransition: true });
     close();
+    if (command.tech) chooseTech(command.tech);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -151,8 +156,8 @@ export function CommandMenu() {
             aria-controls="cmd-listbox"
             aria-autocomplete="list"
             aria-activedescendant={results.length ? `cmd-option-${active}` : undefined}
-            aria-label="Zoek een pagina, sprint of project"
-            placeholder="Zoek een pagina, sprint of project..."
+            aria-label="Zoek een pagina, project of techniek"
+            placeholder="Zoek een pagina, project of techniek..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="min-h-12 flex-1 bg-transparent text-body text-text placeholder:text-subtle focus:outline-none"
