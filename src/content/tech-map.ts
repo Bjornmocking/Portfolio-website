@@ -243,3 +243,9 @@ export const TECH_MAP_TEXT = {
   link: 'Bekijk waar ik mee bouw',
   linkText: 'Een draaiende bol met al mijn projecten, de technieken en de apps die ik eraan koppelde.',
 };
+
+/** Button of the band with names under the hero. */
+export const TECH_BAND_TEXT = {
+  pause: 'Zet de band stil',
+  play: 'Laat de band lopen',
+};

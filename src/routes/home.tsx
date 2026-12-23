@@ -11,6 +11,7 @@ import {
 } from '../content/index';
 import { Hero } from '../components/Hero';
 import { OutcomeCards } from '../components/OutcomeCards';
+import { TechBand } from '../components/TechBand';
 import { TechSphereSection } from '../components/TechSphereSection';
 import { WhatIsThis } from '../components/WhatIsThis';
 import { WorkList } from '../components/WorkList';
@@ -51,6 +52,8 @@ export default function Home() {
   return (
     <div>
       <Hero />
+
+      <TechBand className="mb-12 sm:mb-16" />
 
       <WhatIsThis />
 

@@ -224,6 +224,43 @@ h3 {
   }
 }
 
+/* Band with names under the hero; a bit slower on a phone. */
+.band-view {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+.band-track {
+  animation: band calc(var(--band-names) * 3.6s) linear infinite;
+}
+@media (min-width: 48rem) {
+  .band-track {
+    animation-duration: calc(var(--band-names) * 2.8s);
+  }
+}
+.band-track[data-paused] {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .band-view:hover .band-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes band {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Without motion the band is a row that you scroll by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .band-view {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .band-track {
+    animation: none;
+  }
+}
+
 /* Page transitions (React Router `viewTransition`). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
