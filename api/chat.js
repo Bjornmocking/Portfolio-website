@@ -11,6 +11,7 @@ import {
   buildReply,
   createRateLimiter,
   isBlockedQuestion,
+  levelReply,
   offTopicReply,
   readRequest,
   replyWithoutModel,
@@ -64,6 +65,8 @@ export default async function handler(req, res) {
 
   const question = request.messages[request.messages.length - 1].text;
   if (isBlockedQuestion(question)) return res.status(200).json(offTopicReply());
+  const level = levelReply(request);
+  if (level) return res.status(200).json(level);
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) console.error('chat: GEMINI_API_KEY is missing');
