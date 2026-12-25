@@ -4,6 +4,7 @@ import { PROJECTS, TECH_KINDS, TECH_MAP_ID, TECH_MAP_TEXT, TECH_NODES, TECH_USES
 import type { TechKind } from '../content/index';
 import { onTechChoice } from '../lib/tech-choice';
 import { TechList } from './TechList';
+import { Hint } from './ui/Hint';
 import { SectionHeading } from './ui/SectionHeading';
 
 const TechSphere = lazy(() => import('./TechSphere').then((m) => ({ default: m.TechSphere })));
@@ -89,7 +90,6 @@ export function TechSphereSection() {
       <div className="lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8">
         <div className="-mt-2 mb-4 max-w-prose text-muted lg:mb-6">
           <p>{TECH_MAP_TEXT.intro}</p>
-          {!asList && <p className="mt-2">{TECH_MAP_TEXT.hint}</p>}
           <button
             type="button"
             onClick={() => {
@@ -114,8 +114,11 @@ export function TechSphereSection() {
                   </Suspense>
                 )}
               </div>
-              {/* The names of the locked kind. The row keeps its height, so nothing moves. */}
+              {/* The names of the locked kind, or else the hint. The row keeps its height, so nothing moves. */}
               <div data-names className="mt-2 h-11">
+                {!locked && (
+                  <Hint text={TECH_MAP_TEXT.hint} touch={TECH_MAP_TEXT.hintTouch} className="flex h-full items-center justify-center text-center" />
+                )}
                 {locked && (
                   <ul aria-label={TECH_MAP_TEXT.names} className="flex gap-1.5 overflow-x-auto pb-1">
                     {NODES.filter((n) => n.kind === locked).map((n) => (
@@ -138,31 +141,34 @@ export function TechSphereSection() {
             </>
           )}
         </div>
-        <div
-          role="group"
-          aria-label={TECH_MAP_TEXT.legend}
-          className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:mt-0 lg:grid-cols-1 lg:content-start"
-        >
-          {TECH_KINDS.map((k) => (
-            <button
-              key={k.id}
-              type="button"
-              aria-pressed={locked === k.id}
-              onClick={() => onLegend(k.id)}
-              onPointerEnter={(e) => e.pointerType === 'mouse' && setPreview(k.id)}
-              onPointerLeave={() => setPreview(null)}
-              className={`press flex min-h-11 items-center gap-2.5 rounded-md border px-3 text-left text-small leading-tight ${
-                k.id === 'for' ? 'max-sm:col-span-2 sm:max-lg:col-span-2' : ''
-              } ${locked === k.id ? 'border-subtle bg-surface-raised text-text' : 'border-border text-muted hover:border-subtle hover:text-text'}`}
-            >
-              <span
-                aria-hidden="true"
-                className="size-3 shrink-0 rounded-full"
-                style={{ backgroundColor: k.color, boxShadow: `0 0 10px ${k.color}80` }}
-              />
-              {k.label}
-            </button>
-          ))}
+        <div className="mt-2 lg:mt-0 lg:self-start">
+          <Hint text={TECH_MAP_TEXT.colorHint} touch={TECH_MAP_TEXT.colorHintTouch} className="mb-3" />
+          <div
+            role="group"
+            aria-label={TECH_MAP_TEXT.legend}
+            className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-1"
+          >
+            {TECH_KINDS.map((k) => (
+              <button
+                key={k.id}
+                type="button"
+                aria-pressed={locked === k.id}
+                onClick={() => onLegend(k.id)}
+                onPointerEnter={(e) => e.pointerType === 'mouse' && setPreview(k.id)}
+                onPointerLeave={() => setPreview(null)}
+                className={`press flex min-h-11 items-center gap-2.5 rounded-md border px-3 text-left text-small leading-tight ${
+                  k.id === 'for' ? 'max-sm:col-span-2 sm:max-lg:col-span-2' : ''
+                } ${locked === k.id ? 'border-subtle bg-surface-raised text-text' : 'border-border text-muted hover:border-subtle hover:text-text'}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="size-3 shrink-0 rounded-full"
+                  style={{ backgroundColor: k.color, boxShadow: `0 0 10px ${k.color}80` }}
+                />
+                {k.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
       {!asList && (

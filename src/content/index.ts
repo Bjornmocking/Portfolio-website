@@ -19,6 +19,7 @@ export * from './glossary';
 export * from './connections';
 export * from './project-page';
 export * from './screenshots';
+export * from './faq';
 export * from './next-steps';
 export * from './tech-map';
 
@@ -73,6 +74,10 @@ export const getOutcomeProgress = (): OutcomeProgress[] =>
     achieved: SPRINTS.filter((s) => s.demonstratedOutcomes.includes(id)).length,
     required: REQUIRED_COUNTS[id],
   }));
+
+/** Outcomes that reached their minimum. */
+export const countOutcomesShown = (): number =>
+  getOutcomeProgress().filter((p) => p.achieved >= p.required).length;
 
 export const getTotalAchieved = (): number =>
   getOutcomeProgress().reduce((sum, p) => sum + p.achieved, 0);

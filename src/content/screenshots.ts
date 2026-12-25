@@ -50,8 +50,11 @@ export const getScreenshots = (slug: string): Screenshot[] => SCREENSHOTS[slug] 
 
 export const SCREENSHOT_TEXT = {
   title: 'Zo ziet het eruit',
-  intro: 'Klik op een beeld om het groot te zien.',
+  intro: 'Klik op een beeld voor de grote versie',
+  introTouch: 'Tik op een beeld voor de grote versie',
   inventedData: 'Schermafbeeldingen met verzonnen gegevens.',
+  /** The same, as a hint under the small previews on the home page. */
+  inventedDataHint: 'Beelden met verzonnen gegevens',
   dialog: 'Schermafbeelding',
   close: 'Sluit het beeld',
   previous: 'Vorig beeld',

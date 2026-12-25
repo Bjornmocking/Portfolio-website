@@ -22,6 +22,8 @@ export const SITE: SiteInfo = {
 /** Short explanation for visitors who have never heard of the minor. */
 export const WHAT_IS_THIS = {
   title: 'Wat is dit?',
+  /** Labels of the three numbers under the steps. */
+  stats: { projects: 'projecten', sprints: 'sprints', outcomes: 'leeruitkomsten aangetoond' },
   steps: [
     { title: 'Een minor over AI', text: 'Futureproof met AI is een onderdeel van mijn studie. Ik leer er hoe ik AI kan gebruiken in mijn vak.' },
     { title: 'Werken in sprints', text: 'Ik werk in sprints van een paar weken. Elke sprint laat ik mijn werk zien aan mijn docent.' },

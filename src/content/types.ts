@@ -122,6 +122,13 @@ export interface Project {
   stories: Reference[];
   /** Evidence links belonging to this project (ids of sprint evidence links). */
   evidenceIds: string[];
+  /** Short facts for the list of selected work on the home page; required for featured projects. */
+  highlight?: {
+    kind: string;
+    fact: string;
+    /** Screenshot file name, without extension. */
+    preview: string;
+  };
   /** Result of the project; not rendered while empty (see isFilled). */
   result?: string;
   /** Reflection on the project; not rendered while empty (see isFilled). */

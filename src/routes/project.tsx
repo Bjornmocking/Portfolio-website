@@ -30,6 +30,7 @@ import { RelatedProjects } from '../components/RelatedProjects';
 import { ScreenshotGallery } from '../components/ScreenshotGallery';
 import { ExplainedText, Term } from '../components/glossary/ExplainedText';
 import { Disclosure } from '../components/ui/Disclosure';
+import { Hint } from '../components/ui/Hint';
 import { Breadcrumb } from '../components/ui/Breadcrumb';
 import { PrevNext } from '../components/ui/PrevNext';
 import { Tag } from '../components/ui/Tag';
@@ -148,7 +149,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
         {hasPlayground && <MatchPlaygroundSection />}
 
         <CaseSection id="techniek" title={TEXT.techniques}>
-          <p className="mb-4 text-small text-muted">{TEXT.techniquesIntro}</p>
+          <Hint text={TEXT.techniquesIntro} touch={TEXT.techniquesIntroTouch} className="mb-4" />
           <ul className="flex flex-wrap gap-2">
             {project.techniques.map((id) => (
               <li key={id}>

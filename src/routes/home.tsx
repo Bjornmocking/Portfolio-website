@@ -3,16 +3,19 @@ import { useLocation, useNavigate } from 'react-router';
 import {
   CHAT_TEXT,
   PROJECTS,
-  SITE,
   firstSentence,
   sprintShortTitle,
   getFeaturedProjects,
   getLatestSprints,
+  WORK_TEXT,
 } from '../content/index';
+import { Faq } from '../components/Faq';
+import { Hero } from '../components/Hero';
 import { OutcomeCards } from '../components/OutcomeCards';
-import { MoreProjectsCard, ProjectGrid } from '../components/ProjectCard';
+import { TechBand } from '../components/TechBand';
 import { TechSphereSection } from '../components/TechSphereSection';
 import { WhatIsThis } from '../components/WhatIsThis';
+import { WorkList } from '../components/WorkList';
 import { HomeSectionNav } from '../components/HomeSectionNav';
 import { Button } from '../components/ui/Button';
 import { ItemList, ListItem } from '../components/ui/ListItem';
@@ -49,17 +52,9 @@ export default function Home() {
 
   return (
     <div>
-      <section id="hero" className="pb-12 pt-4 sm:pb-16">
-        <p className="mb-4 text-label font-medium uppercase text-subtle">{SITE.minorTitle}</p>
-        <h1 className="text-display font-semibold text-text">{SITE.name}</h1>
-        <p className="mt-6 max-w-prose text-h3 text-muted">{SITE.heroText}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button to="/sprints">Bekijk de sprints</Button>
-          <Button to="/over-mij#contact" variant="secondary">
-            Contact
-          </Button>
-        </div>
-      </section>
+      <Hero />
+
+      <TechBand className="mb-12 sm:mb-16" />
 
       <WhatIsThis />
 
@@ -93,10 +88,8 @@ export default function Home() {
 
         <Reveal as="section">
           <div id="projecten" className="scroll-mt-28">
-            <SectionHeading title="Uitgelichte projecten" href="/projecten" />
-            <ProjectGrid projects={getFeaturedProjects()}>
-              <MoreProjectsCard projects={PROJECTS.filter((p) => !p.featured)} />
-            </ProjectGrid>
+            <SectionHeading title={WORK_TEXT.title} href="/projecten" hrefLabel={WORK_TEXT.all(PROJECTS.length)} />
+            <WorkList projects={getFeaturedProjects()} />
           </div>
         </Reveal>
 
@@ -104,18 +97,27 @@ export default function Home() {
           <TechSphereSection />
         </Reveal>
 
-        <Reveal as="section">
+        {/* The cards come in one by one, so only the heading is revealed here. */}
+        <section>
           <div id="leeruitkomsten" className="scroll-mt-28">
-            <SectionHeading title="Leeruitkomsten in één oogopslag" href="/leeruitkomsten" />
+            <Reveal>
+              <SectionHeading title="Leeruitkomsten in één oogopslag" href="/leeruitkomsten" />
+            </Reveal>
             <OutcomeCards />
           </div>
-        </Reveal>
+        </section>
 
         <Reveal as="section">
           <div id="chatbot" className="scroll-mt-28">
             <SectionHeading title={CHAT_TEXT.title} />
             <p className="mb-6 max-w-prose text-muted">{CHAT_TEXT.homeIntro}</p>
             <Button onClick={() => window.dispatchEvent(new CustomEvent('open-chat'))}>{CHAT_TEXT.homeButton}</Button>
+          </div>
+        </Reveal>
+
+        <Reveal as="section">
+          <div id="vragen" className="scroll-mt-28">
+            <Faq />
           </div>
         </Reveal>
       </div>

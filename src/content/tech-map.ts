@@ -222,7 +222,10 @@ export const TECH_MAP_TEXT = {
   title: 'Waar ik mee bouw',
   nav: 'Techniek',
   intro: 'Elk bolletje is een project of iets wat ik ervoor gebruik. Een lijn laat zien wat bij elkaar hoort.',
-  hint: 'Draai aan de bol of klik op een bolletje, dan komt het naar voren. Klik op een kleur om één soort te zien.',
+  hint: 'Sleep om te draaien · klik op een bolletje',
+  hintTouch: 'Sleep om te draaien · tik op een bolletje',
+  colorHint: 'Klik op een kleur voor één soort',
+  colorHintTouch: 'Tik op een kleur voor één soort',
   legend: 'Laat één soort zien',
   names: 'Kies een naam, dan komt het bolletje naar voren',
   asList: 'Toon als lijst',
@@ -239,4 +242,10 @@ export const TECH_MAP_TEXT = {
   list: 'Wat elk project gebruikt',
   link: 'Bekijk waar ik mee bouw',
   linkText: 'Een draaiende bol met al mijn projecten, de technieken en de apps die ik eraan koppelde.',
+};
+
+/** Button of the band with names under the hero. */
+export const TECH_BAND_TEXT = {
+  pause: 'Zet de band stil',
+  play: 'Laat de band lopen',
 };

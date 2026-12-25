@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Children } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 
 type Variant = 'primary' | 'secondary' | 'ghost';
@@ -23,10 +24,14 @@ export function Button(
 ) {
   const { variant = 'primary', className = '', children, ...rest } = props as Common & Record<string, unknown>;
   const cls = `${BASE} ${VARIANTS[variant]} ${className}`;
+  // Only the text gets the underline, not an icon or a key hint. Loose spaces stay as they are.
+  const content = Children.map(children, (child) =>
+    typeof child === 'string' && child.trim() ? <span className="link-line">{child}</span> : child,
+  );
   if ('to' in rest && typeof rest.to === 'string') {
     return (
       <Link viewTransition {...(rest as unknown as ComponentProps<typeof Link>)} className={cls}>
-        {children}
+        {content}
       </Link>
     );
   }
@@ -38,13 +43,13 @@ export function Button(
         {...(rest as ComponentProps<'a'>)}
         className={cls}
       >
-        {children}
+        {content}
       </a>
     );
   }
   return (
     <button type="button" {...(rest as ComponentProps<'button'>)} className={cls}>
-      {children}
+      {content}
     </button>
   );
 }

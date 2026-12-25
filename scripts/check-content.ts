@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs';
 import {
   CHAT_REPLIES,
   CHAT_TEXT,
+  FAQ,
   GLOSSARY,
   LEARNING_OUTCOMES,
   PROJECTS,
@@ -58,7 +59,7 @@ const newAnchors = new Set(SPRINTS.flatMap((s) => s.stories.map((st) => st.ancho
 for (const a of oldAnchors) if (!newAnchors.has(a)) fail(`missing story anchor: ${a}`);
 
 // 4. The content has no removed address or label, and every screenshot has its files and texts.
-const siteContent = { SPRINTS, PROJECTS, SITE, GLOSSARY, CHAT_REPLIES, CHAT_TEXT, SCREENSHOTS };
+const siteContent = { SPRINTS, PROJECTS, SITE, GLOSSARY, CHAT_REPLIES, CHAT_TEXT, SCREENSHOTS, FAQ };
 for (const name of findRemoved(JSON.stringify(siteContent))) fail(`content contains ${name}, which was removed on purpose`);
 for (const [slug, shots] of Object.entries(SCREENSHOTS)) {
   if (!getProject(slug)) fail(`screenshots: unknown project ${slug}`);
@@ -67,6 +68,23 @@ for (const [slug, shots] of Object.entries(SCREENSHOTS)) {
       if (!existsSync(`public/screenshots/${file}`)) fail(`screenshots: ${file} is missing`);
     }
     if (!shot.alt || !/^[^.]+\.$/.test(shot.caption)) fail(`screenshots: ${shot.file} needs an alt text and a caption of one sentence`);
+  }
+}
+
+// Selected work on the home page: every featured project has facts, and every number in them is recorded.
+for (const project of PROJECTS.filter((p) => p.featured)) {
+  const { highlight } = project;
+  if (!highlight) {
+    fail(`${project.slug}: featured project without highlight`);
+    continue;
+  }
+  if (!SCREENSHOTS[project.slug]?.some((s) => s.file === highlight.preview)) fail(`${project.slug}: preview ${highlight.preview} is not a screenshot of it`);
+  for (const [, n] of highlight.fact.matchAll(/Sprint (\d+)/g)) {
+    if (!getProjectSprints(project).includes(Number(n))) fail(`${project.slug}: highlight names sprint ${n}, which is not one of its sprints`);
+  }
+  const recorded = new Set(project.result?.match(/\d+/g));
+  for (const n of highlight.fact.replace(/Sprint \d+/g, '').match(/\d+/g) ?? []) {
+    if (!recorded.has(n)) fail(`${project.slug}: highlight number ${n} is not in the result`);
   }
 }
 
@@ -132,6 +150,14 @@ for (const project of PROJECTS) {
 for (const slug of Object.keys(TECH_USES)) if (!getProject(slug)) fail(`tech map: unknown project ${slug}`);
 for (const id of nodeIds) if (!usedNodes.has(id)) fail(`tech map: ${id} has no line`);
 if (/\bbank|betaal|ideal|paypal|stripe|mollie/i.test(JSON.stringify([TECH_NODES, TECH_USES]))) fail('tech map: names a bank or payment service');
+
+// 9. The questions on the home page are short and link to a real page; no dashes in them or in the project facts.
+if (FAQ.items.length !== 5) fail(`faq: expected 5 questions, got ${FAQ.items.length}`);
+for (const { q, a, link } of FAQ.items) {
+  if ((a.match(/[.!?](?=\s|$)/g) ?? []).length > 2) fail(`faq: answer of "${q}" has more than two sentences`);
+  if (link && !getAllPaths().includes(link.to.split('#')[0])) fail(`faq: "${q}" links to unknown page ${link.to}`);
+}
+if (/[–—]/.test(JSON.stringify([FAQ, PROJECTS.map((p) => p.highlight)]))) fail('faq or project facts: contains a dash');
 
 if (errors.length) {
   console.error(errors.join('\n'));

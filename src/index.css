@@ -26,9 +26,15 @@
   --color-accent-soft: #0f2f2d;
 
   /* Type scale (size / line-height / tracking). */
-  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
-  --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.03em;
+  --text-display: clamp(3.75rem, 2.6rem + 5.5vw, 7rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-lead: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.015em;
+  --text-work: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
+  --text-work--line-height: 1.15;
+  --text-work--letter-spacing: -0.03em;
   --text-h1: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem);
   --text-h1--line-height: 1.15;
   --text-h1--letter-spacing: -0.025em;
@@ -127,6 +133,31 @@ h3 {
   scale: 0.98;
 }
 
+/* Text links and buttons: the underline grows from left to right. Put on the label inside an <a> or <button>. */
+.link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--duration-slow) var(--ease-out-soft);
+}
+.link-arrow {
+  display: inline-block;
+  transition: translate var(--duration-slow) var(--ease-out-soft);
+}
+:is(a, button):focus-visible .link-line {
+  background-size: 100% 1px;
+}
+:is(a, button):focus-visible .link-arrow {
+  translate: 3px 0;
+}
+@media (hover: hover) {
+  :is(a, button):hover .link-line {
+    background-size: 100% 1px;
+  }
+  :is(a, button):hover .link-arrow {
+    translate: 3px 0;
+  }
+}
+
 /* Skip link: hidden until focused. */
 .skip-link {
   position: fixed;
@@ -154,24 +185,152 @@ h3 {
   transition: opacity var(--duration-base) var(--ease-out-soft);
 }
 
-/* Reveal on scroll: armed only after hydration so prerendered HTML is visible without JS. */
+/*
+ * Selected work: a mouse gets one preview that floats along, everyone else (phone, touch tablet,
+ * reduced motion) a small fixed image in each row. Exactly one of the two shows.
+ */
+.work-float {
+  display: none;
+  transition:
+    translate 250ms var(--ease-out-soft),
+    opacity var(--duration-base) var(--ease-out-soft),
+    scale var(--duration-base) var(--ease-out-soft);
+}
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .work-float {
+    display: block;
+  }
+  .work-thumb {
+    display: none;
+  }
+}
+
+/* Reveal on scroll: armed only after hydration so prerendered HTML is visible without JS (lib/use-reveal). */
 [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(16px);
 }
 [data-reveal="shown"] {
   opacity: 1;
   transform: none;
   transition:
-    opacity var(--duration-base) var(--ease-out-soft),
-    transform var(--duration-base) var(--ease-out-soft);
+    opacity 400ms var(--ease-out-soft),
+    transform 400ms var(--ease-out-soft);
+}
+/* Cards in a row follow each other; stacked cards on a phone do not wait. */
+@media (min-width: 48rem) {
+  [data-reveal="shown"] {
+    transition-delay: calc(var(--reveal-i, 0) * 60ms);
+  }
+}
+
+/* Numbers that count up (ui/CountUp). At rest they show the end value. */
+@property --count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+.count-up::after {
+  --count: var(--to);
+  counter-reset: count var(--count);
+  content: counter(count);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .count-up::after {
+    animation: count-up 600ms ease-out backwards;
+  }
+}
+@media screen {
+  .count-up[data-count="pending"]::after {
+    --count: 0;
+    animation: none;
+  }
+}
+@keyframes count-up {
+  from {
+    --count: 0;
+  }
+}
+
+/* Hero: each line rises once from behind a mask. The extra padding keeps descenders (g, j) whole. */
+.hero-mask {
+  display: block;
+  overflow: clip;
+  padding: 0 0.06em 0.14em;
+  margin: 0 -0.06em -0.14em;
+}
+.hero-mask-word {
+  display: inline-block;
+  vertical-align: top;
+}
+/* Room for the focus outline of the buttons. */
+.hero-mask-room {
+  padding: 0.375rem;
+  margin: -0.375rem;
+}
+span.hero-rise {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-hero="rise"] .hero-rise {
+    animation: hero-rise 500ms var(--ease-out-soft) backwards;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+}
+@keyframes hero-rise {
+  from {
+    transform: translateY(calc(100% + 0.5em));
+  }
+}
+
+/* Band with names under the hero; a bit slower on a phone. */
+.band-view {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+.band-track {
+  animation: band calc(var(--band-names) * 3.6s) linear infinite;
+}
+@media (min-width: 48rem) {
+  .band-track {
+    animation-duration: calc(var(--band-names) * 2.8s);
+  }
+}
+.band-track[data-paused] {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .band-view:hover .band-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes band {
+  to {
+    transform: translateX(-50%);
+  }
+}
+/* Without motion the band is a row that you scroll by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .band-view {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .band-track {
+    animation: none;
+  }
 }
 
 /* Page transitions (React Router `viewTransition`). */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: var(--duration-base);
   animation-timing-function: var(--ease-out-soft);
+}
+/* The old page leaves a little faster than the new one arrives. */
+::view-transition-old(root) {
+  animation-duration: 120ms;
+}
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
 }
 
 /* New slide in the presentation mode. */
@@ -194,15 +353,25 @@ body[data-scroll-locked] {
   overflow: hidden;
 }
 
-/* === Outcome cards: progress ring draw-in (armed after hydration) === */
-.outcome-ring[data-ring="pending"] .outcome-arc {
-  stroke-dashoffset: 101;
+/* === Outcome cards: the ring draws itself, at load or when scrolled into view === */
+@media (prefers-reduced-motion: no-preference) {
+  .outcome-arc {
+    animation: ring-draw 450ms ease-out backwards;
+  }
+  .outcome-arc-extra {
+    animation: ring-draw 200ms ease-out 350ms backwards;
+  }
 }
-.outcome-ring[data-ring="shown"] .outcome-arc {
-  transition: stroke-dashoffset 700ms ease-out;
+@media screen {
+  .outcome-ring[data-ring="pending"] .outcome-arc {
+    animation: none;
+    stroke-dashoffset: 101;
+  }
 }
-.outcome-ring[data-ring="shown"] .outcome-arc-extra {
-  transition: stroke-dashoffset 400ms ease-out 500ms;
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: 101;
+  }
 }
 /* === End outcome cards === */
 
@@ -223,6 +392,14 @@ body[data-scroll-locked] {
   ::view-transition-new(*) {
     animation: none !important;
   }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Paper gets everything, also what was never scrolled into view. */
+@media print {
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
